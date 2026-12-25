@@ -1,5 +1,17 @@
-<div class="d-flex justify-content-center">
-    <div class="rounded-4 border shadow-lg p-4">
+<div class="vu-auth">
+    <aside class="vu-hero">
+        <a class="vu-hero-site" href="{$smarty.const.NV_BASE_SITEURL}">{$GCONFIG.site_name}</a>
+        <div>
+            <span class="vu-hero-icon"><i class="fa-solid fa-link"></i></span>
+            <h2>{$LANG->getModule('vu_hello_active')}</h2>
+            <ul>
+                <li><i class="fa-solid fa-circle-check"></i> {$LANG->getModule('vu_point1')}</li>
+                <li><i class="fa-solid fa-circle-check"></i> {$LANG->getModule('vu_point2')}</li>
+                <li><i class="fa-solid fa-circle-check"></i> {$LANG->getModule('vu_point3')}</li>
+            </ul>
+        </div>
+    </aside>
+    <div class="vu-body">
         <div class="mb-2 d-flex justify-content-center">
             <div class="d-flex fw-40 fh-40 align-items-center rounded-circle justify-content-center bg-primary-subtle text-primary-emphasis">
                 <i class="fa-solid fa-link"></i>

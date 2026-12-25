@@ -1,5 +1,19 @@
-<div class="d-flex justify-content-center">
-    <div class="rounded-4 border shadow-lg p-4">
+<div class="vu-auth{if not empty($NV_HEADER)} vu-compact{/if}">
+    {if empty($NV_HEADER)}
+    <aside class="vu-hero">
+        <a class="vu-hero-site" href="{$smarty.const.NV_BASE_SITEURL}">{$GCONFIG.site_name}</a>
+        <div>
+            <span class="vu-hero-icon"><i class="fa-solid fa-right-to-bracket"></i></span>
+            <h2>{$LANG->getModule('vu_hello_login')}</h2>
+            <ul>
+                <li><i class="fa-solid fa-circle-check"></i> {$LANG->getModule('vu_point1')}</li>
+                <li><i class="fa-solid fa-circle-check"></i> {$LANG->getModule('vu_point2')}</li>
+                <li><i class="fa-solid fa-circle-check"></i> {$LANG->getModule('vu_point3')}</li>
+            </ul>
+        </div>
+    </aside>
+    {/if}
+    <div class="vu-body">
         {if not empty($NV_HEADER)}
         {* Hiển thị logo tại login box *}
         <div class="text-center mb-3">

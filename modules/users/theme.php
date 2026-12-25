@@ -920,6 +920,9 @@ function user_info($data, $array_field_config, $custom_fields, $types, $data_que
     }
     $tpl->assign('NAVS', $navs);
 
+    // Thẻ tài khoản ở cột trái, trưởng nhóm sửa thành viên khác thì không hiện
+    $tpl->assign('ACCOUNT', defined('ACCESS_EDITUS') ? [] : $user_info);
+
     return $tpl->fetch('info.tpl');
 }
 

@@ -16,9 +16,21 @@
     {$CHANGEEMAIL_INFO}
 </div>
 {/if}
-<h1 class="h3 mb-3">{$LANG->getModule('editinfo_pagetitle')}</h1>
-<div class="row g-3 mb-3">
+<div class="row g-3 mb-3 vu-account">
     <div class="col-md-4 col-lg-3">
+        <div class="vu-side">
+        {if not empty($ACCOUNT)}
+        <div class="vu-profile">
+            {if $ACCOUNT.avata}
+            <img src="{$ACCOUNT.avata}" alt="" width="72" height="72">
+            {else}
+            <span class="vu-letters" style="background-color:{$ACCOUNT.avatar_color}" aria-hidden="true">{$ACCOUNT.avatar_letters}</span>
+            {/if}
+            <strong>{$ACCOUNT.full_name}</strong>
+            <span>{$ACCOUNT.email}</span>
+        </div>
+        {/if}
+        <h1 class="vu-title">{$LANG->getModule('editinfo_pagetitle')}</h1>
         {* Màn hình nhỏ thu gọn danh sách tab thành nút bấm, màn hình lớn luôn hiển thị *}
         <button type="button" class="btn btn-outline-secondary w-100 d-flex d-md-none align-items-center justify-content-between gap-2" data-toggle="usersEditinfoNavToggle" data-bs-toggle="collapse" data-bs-target="#usersEditinfoNav" aria-expanded="false" aria-controls="usersEditinfoNav">
             <span class="text-truncate"><i class="fa-solid fa-bars"></i> <span data-area="usersEditinfoNavCurrent">{$ACTIVE_TITLE}</span></span>
@@ -100,6 +112,7 @@
                 </a>
                 {/if}
             </div>
+        </div>
         </div>
     </div>
     <div class="col-md-8 col-lg-9">

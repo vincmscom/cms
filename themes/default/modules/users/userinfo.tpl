@@ -8,37 +8,34 @@
     {$CHANGEEMAIL_INFO}
 </div>
 {/if}
-<div class="mb-3 shadow-lg bg-body rounded-4">
-    <div class="fh-60 text-bg-primary rounded-top-4 px-2 px-lg-3 pt-2 pt-lg-3">
-        <div class="position-relative h-100 text-white">
-            <div class="position-absolute top-100 start-0 translate-middle-y">
-                {if $IMG.src}
-                <img src="{$IMG.src}" alt="{$USER.username}" title="{$USER.username}" width="80" height="80" class="fw-80 fh-80 rounded-circle object-fit-cover">
-                {else}
-                <span class="avatar-letters avatar-letters-lg fw-80 fh-80" title="{$USER.username}" style="background-color:{$USER.avatar_color}" aria-hidden="true">{$USER.avatar_letters}</span>
-                {/if}
-                <a href="#" data-toggle="changeAvatar" data-url="{$URL_AVATAR}" data-action="upd" data-title="{$LANG->getModule('change_avatar')}" class="position-absolute end-0 bottom-0 d-flex align-items-center justify-content-center fw-25 fh-25 bg-body rounded-circle text-center text-decoration-none text-muted shadow-sm" title="{$LANG->getModule('change_avatar')}" aria-label="{$LANG->getModule('change_avatar')}">
-                    <i class="fa-solid fa-pencil small"></i>
-                </a>
+{assign var="vu_icons" value=['editinfo' => 'fa-user-pen', 'avatar' => 'fa-image', 'logout' => 'fa-right-from-bracket', 'groups' => 'fa-users', 'memberlist' => 'fa-address-book', 'privacy' => 'fa-shield-halved', 'security-privacy' => 'fa-user-shield', 'r2s' => 'fa-key', 'datadeletion' => 'fa-trash-can']}
+<div class="row g-3 mb-3 vu-account">
+    <div class="col-md-4 col-lg-3">
+        <div class="vu-side">
+            <div class="vu-profile">
+                <div class="vu-avatar">
+                    {if $IMG.src}
+                    <img src="{$IMG.src}" alt="{$USER.username}" width="72" height="72">
+                    {else}
+                    <span class="vu-letters" style="background-color:{$USER.avatar_color}" aria-hidden="true">{$USER.avatar_letters}</span>
+                    {/if}
+                    <a href="#" data-toggle="changeAvatar" data-url="{$URL_AVATAR}" data-action="upd" data-title="{$LANG->getModule('change_avatar')}" title="{$LANG->getModule('change_avatar')}" aria-label="{$LANG->getModule('change_avatar')}"><i class="fa-solid fa-camera"></i></a>
+                </div>
+                <h1>{$USER.full_name}</h1>
+                <span>{$USER.email}</span>
+                <span class="badge text-bg-secondary rounded-pill">{$USER.username}</span>
             </div>
+            {if not empty($NAVBARS)}
+            <nav class="nav flex-column nav-pills gap-1">
+                {foreach from=$NAVBARS key=func item=nav}
+                <a class="nav-link" href="{$nav.href}"><i class="fa-solid fa-fw {$vu_icons[$func]|default:'fa-angle-right'}"></i> {$nav.title}</a>
+                {/foreach}
+            </nav>
+            {/if}
         </div>
     </div>
-    <div class="d-flex">
-        <div class="ps-2 ps-lg-3 flex-shrink-0"></div>
-        <div class="fw-80 flex-shrink-0"></div>
-        <div class="flex-fill px-2 px-lg-3 py-2">
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                <h1 class="h3 mb-0">{$USER.full_name}</h1>
-                <span class="text-break badge text-bg-secondary rounded-pill mt-1">
-                    {$USER.username}
-                </span>
-            </div>
-            <div class="d-flex align-items-center gap-2 text-muted text-break mb-1">
-                <i class="fa-regular fa-envelope"></i> {$USER.email}
-            </div>
-        </div>
-    </div>
-    <div class="bg-body-tertiary rounded-bottom-4 border-top">
+    <div class="col-md-8 col-lg-9">
+<div class="card mb-3 vu-status">
         <div class="row g-0 align-items-center">
             <div class="col-lg-4">
                 <div class="p-2 p-lg-3">
@@ -81,7 +78,6 @@
             </div>
         </div>
     </div>
-</div>
 {if $SHOW_CHANGE_LOGIN_NOTE}
 <div class="alert alert-danger">
     <i class="fa-solid fa-triangle-exclamation"></i> {$USER.change_name_info}
@@ -169,10 +165,5 @@
     </div>
 </div>
 {/if}
-{if not empty($NAVBARS)}
-<ul class="list-inline">
-    {foreach from=$NAVBARS item=nav}
-    <li class="list-inline-item text-nowrap me-3"><a href="{$nav.href}"><i class="fa-solid fa-caret-right"></i> {$nav.title}</a></li>
-    {/foreach}
-</ul>
-{/if}
+    </div>
+</div>
