@@ -116,3 +116,11 @@ $(function() {
         }
     });
 });
+
+// Menu xổ trong bảng cuộn ngang không bị cắt
+document.addEventListener('click', function(e) {
+    var btn = e.target.closest('[class*=table-responsive] [data-bs-toggle="dropdown"]');
+    if (btn && !btn.hasAttribute('data-bs-popper-config')) {
+        btn.setAttribute('data-bs-popper-config', '{"strategy":"fixed"}');
+    }
+}, true);

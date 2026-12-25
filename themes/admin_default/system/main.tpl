@@ -201,12 +201,6 @@
                     <h2>{$LANG->getGlobal('vin_welcome')} {$VIN_HOME.name}</h2>
                     <p>{$GCONFIG.site_name}</p>
                 </div>
-                <div class="vin-hero-art" aria-hidden="true"><i class="fa-solid fa-newspaper"></i><i class="fa-solid fa-chart-column"></i><i class="fa-solid fa-users"></i></div>
-                <div class="vin-hero-btns">
-                    {foreach from=$VIN_HOME.quick item=q name=hero}{if $smarty.foreach.hero.index < 2}
-                    <a href="{$q.link}"><i class="{$q.icon}"></i> {$q.title}</a>
-                    {/if}{/foreach}
-                </div>
             </div>
             {/if}
             {$MODULE_CONTENT}

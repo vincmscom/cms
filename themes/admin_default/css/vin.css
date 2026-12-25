@@ -119,12 +119,9 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 .vin-top{background:var(--vin-bg);height:72px;border:0;margin:0 24px;padding:0;border-bottom:1px solid var(--vin-line)}
 .vin-search{background:var(--vin-card)}
 .vin-top .vin-actions .vin-btn,.vin-actions .main-icons>ul>li>a{border-radius:50%;background:var(--vin-card);border:1px solid var(--vin-line)}
-.vin-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:32px 36px;margin-bottom:24px;border-radius:14px;color:#fff;background:linear-gradient(115deg,#05408f,#0757c2 45%,#00b85c)}
-.vin-hero h2{color:#fff;font-size:26px;margin:0 0 4px}
+.vin-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:20px 28px;margin-bottom:20px;border-radius:14px;color:#fff;background:linear-gradient(115deg,#05439a,#0757c2 50%,#067d45)}
+.vin-hero h2{color:#fff;font-size:22px;margin:0 0 4px}
 .vin-hero p{margin:0;opacity:.9}
-.vin-hero-btns{display:flex;flex-wrap:wrap;gap:12px}
-.vin-hero-btns a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:9px 20px;font-weight:500}
-.vin-hero-btns a:hover{background:rgba(255,255,255,.18)}
 .vin-tone-blue,.widget:has(.fa-newspaper){--tone:#0757c2}
 .vin-tone-green,.widget:has(.fa-user){--tone:#00a152}
 .vin-tone-amber,.widget:has(.fa-phone){--tone:#d98200}
@@ -149,16 +146,7 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 .vin-side{inset-block:0;inset-inline-start:0;border-radius:0;width:min(312px,88vw)}
 .vin-main{margin-inline-start:0}
 }
-@media (max-width:575.98px){.vin-top{margin:0 10px}.vin-hero{padding:22px 20px}.vin-quick{gap:12px}}
-.vin-hero{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:center;min-height:240px}
-.vin-hero>*{position:relative;z-index:1}
-.vin-hero h2{font-size:32px}
-.vin-hero-btns a{display:flex;align-items:center;gap:10px;padding:6px 22px 6px 6px}
-.vin-hero-btns a i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#0757c2}
-.vin-hero>.vin-hero-art{position:absolute;z-index:0;inset-block:0;inset-inline-end:28px;display:flex;align-items:center;gap:16px}
-.vin-hero-art i{width:130px;height:160px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:52px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
-.vin-hero-art i:nth-child(2){height:200px}
-@media (max-width:1199.98px){.vin-hero>.vin-hero-art{display:none}}
+@media (max-width:575.98px){.vin-top{margin:0 10px}.vin-hero{padding:16px 18px}.vin-quick{gap:12px}}
 .vin-content .widget .card-body>.d-flex:has(.couter-icon){flex-direction:column-reverse;align-items:flex-start;gap:14px}
 .vin-content .widget .couter-icon>span{width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--tone,#0757c2)}
 .vin-content .widget .couter-icon i{font-size:22px}
@@ -177,3 +165,9 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 .vin-login .card-footer{padding:12px 32px;border-color:var(--vin-line);border-radius:0}
 @media (max-width:767.98px){.vin-login-box{flex-direction:column;max-width:420px}.vin-login-brand{align-items:center;text-align:center;gap:10px;padding:24px}.vin-login-brand img{width:170px}.vin-login-brand .vin-gradient-bar{display:none}.vin-login .card-login{width:100%}.vin-login .login-header{padding:24px 20px 0}.vin-login .card-body{padding:16px 20px 20px}.vin-login .card-footer{padding:12px 20px}}
 .vin-login .login-box{width:auto;max-width:none}
+
+/* Dien thoai: giu cot nut chuc nang o mep phai cua bang */
+@media (max-width:991.98px){
+[class*=table-responsive]>table:has(>tbody>tr>td:last-child .btn)>*>tr>:last-child:not([colspan]){position:sticky;inset-inline-end:0;z-index:2;background-color:var(--vin-card);box-shadow:-10px 0 12px -8px rgba(17,30,64,.28)}
+[class*=table-responsive]>table>*>tr>td:last-child:has(.show){z-index:3}
+}
