@@ -33,6 +33,7 @@ function nv_site_theme($step, $titletheme, $contenttheme)
         3 => $nv_Lang->getModule('license'),
         4 => $nv_Lang->getModule('check_server'),
         5 => $nv_Lang->getModule('config_database'),
+        '5.5' => $nv_Lang->getModule('ui_initdb'),
         6 => $nv_Lang->getModule('website_info'),
         7 => $nv_Lang->getModule('sample_data'),
         8 => $nv_Lang->getModule('done')
@@ -51,7 +52,11 @@ function nv_site_theme($step, $titletheme, $contenttheme)
         }
     }
 
+    $icons = [1 => 'fa-globe', 2 => 'fa-folder-open', 3 => 'fa-file-shield', 4 => 'fa-server', 5 => 'fa-database', 6 => 'fa-laptop-code', 7 => 'fa-box-open', 8 => 'fa-circle-check'];
+
     return nv_install_theme([
+        'icon' => $icons[$step] ?? 'fa-gears',
+        'badge' => $step < 8 ? $nv_Lang->getModule('ui_badge_' . $step) : '',
         'site_title' => $nv_Lang->getModule('titlesetup'),
         'version' => 'v' . VINCMS_VERSION,
         'title' => $titletheme,
@@ -107,7 +112,8 @@ function nv_step_2($array_dir_check, $array_ftp_data, $nextstep)
         $dirs[] = [
             'dir' => $dir,
             'check' => $check,
-            'ok' => $check == $nv_Lang->getModule('dir_writable')
+            'ok' => $check == $nv_Lang->getModule('dir_writable'),
+            'perms' => (!$is_win and file_exists(NV_ROOTDIR . '/' . $dir)) ? substr(sprintf('%o', fileperms(NV_ROOTDIR . '/' . $dir)), -4) : '-'
         ];
     }
 
@@ -118,6 +124,7 @@ function nv_step_2($array_dir_check, $array_ftp_data, $nextstep)
     $tpl->assign('SHOW_FTP', !$nextstep and $sys_info['ftp_support'] and !$is_win);
     $tpl->assign('FTPDATA', $array_ftp_data);
     $tpl->assign('DIRS', $dirs);
+    $tpl->assign('NUM_OK', count(array_filter(array_column($dirs, 'ok'))));
 
     return $tpl->fetch('step2.tpl');
 }

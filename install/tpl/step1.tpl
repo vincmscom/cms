@@ -1,18 +1,22 @@
 {if $UNOFFICIAL_MODE}
 <div class="alert alert-warning"><i class="fa-solid fa-triangle-exclamation"></i> {$LANG->getModule('is_unofficial_mode')}.</div>
 {/if}
-<form action="#" id="checklang">
-    <label for="lang" class="form-label">{$LANG->getModule('select_lang_des')}</label>
-    <select class="form-select" id="lang" data-toggle="selectLang" data-other-url="http://translate.nukeviet.vn/en/translate/download/">
-        {foreach from=$LANGS key=lang item=langname}
-        <option value="{$smarty.const.NV_BASE_SITEURL}install/index.php?{$smarty.const.NV_LANG_VARIABLE}={$lang}&amp;step=1&amp;t={$smarty.const.NV_CURRENTTIME}"{if $lang eq $smarty.const.NV_LANG_DATA} selected{/if}>{$langname}</option>
-        {/foreach}
-        <option value="other">Other Language</option>
-    </select>
-</form>
-<div class="mt-4">
+<p class="vi-lead">{$LANG->getModule('select_lang_des')}:</p>
+<div class="vi-langs">
+    {foreach from=$LANGS key=lang item=langname}
+    <a class="vi-lang{if $lang eq $smarty.const.NV_LANG_DATA} active{/if}" href="{$smarty.const.NV_BASE_SITEURL}install/index.php?{$smarty.const.NV_LANG_VARIABLE}={$lang}&amp;step=1&amp;t={$smarty.const.NV_CURRENTTIME}"{if $lang eq $smarty.const.NV_LANG_DATA} aria-current="true"{/if}>
+        <span class="vi-flag vi-flag-{$lang}" aria-hidden="true"></span>
+        <strong>{$langname}</strong>
+        <small>{$lang|upper}</small>
+    </a>
+    {/foreach}
+</div>
+<p class="mb-0 mt-2"><a href="http://translate.nukeviet.vn/en/translate/download/" target="_blank" rel="noopener">Other language <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+<div class="vi-thanks">
     <h3 class="h6 text-dark"><i class="fa-solid fa-heart text-danger"></i> {$LANG->getModule('thanks')}</h3>
     <p>{$LANG->getModule('thanks_text')}</p>
+    <button class="btn btn-sm btn-link px-0" type="button" data-bs-toggle="collapse" data-bs-target="#thanks-all" aria-expanded="false" aria-controls="thanks-all">{$LANG->getModule('thanks_list_member_all')|replace:':':''} <i class="fa-solid fa-chevron-down"></i></button>
+    <div class="collapse" id="thanks-all">
     <div class="install-thanks">
         <p class="mb-1 fw-medium">{$LANG->getModule('thanks_list_member_all')}</p>
         <p>VINADES.,JSC, <a target="_blank" rel="noopener" href="https://github.com/vuthao">vuthao</a>, <a target="_blank" rel="noopener" href="https://github.com/hoaquynhtim99">hoaquynhtim99</a>, <a target="_blank" rel="noopener" href="https://github.com/anhtunguyen">anhtunguyen</a>, <a target="_blank" rel="noopener" href="https://github.com/mynukeviet">mynukeviet</a>, <a target="_blank" rel="noopener" href="https://github.com/tdfoss">tdfoss</a>, <a target="_blank" rel="noopener" href="https://github.com/thehung">thehung</a>, khoaij123, dat.huynh, dinhpc86 at gmail.com, <a target="_blank" rel="noopener" href="https://github.com/anhyeuviolet">anhyeuviolet</a>, <a target="_blank" rel="noopener" href="https://github.com/trinhthinhhp">trinhthinhhp</a>, nguyenhung2904 at gmail.com, <a target="_blank" rel="noopener" href="https://github.com/htuyen9x">htuyen9x</a>, <a target="_blank" rel="noopener" href="https://github.com/dangdlinhtu">dangdlinhtu</a>, <a target="_blank" rel="noopener" href="https://github.com/thangbv">thangbv</a>, trankhuyen81 at gmail.com, <a target="_blank" rel="noopener" href="https://github.com/thuvp1995">thuvp1995</a>, <a target="_blank" rel="noopener" href="https://github.com/PhamQuocTien132">PhamQuocTien132</a>, mabubeo1990 at gmail.com, <a target="_blank" rel="noopener" href="https://github.com/phongaz">phongaz</a>, tamahari at gmail.com, <a target="_blank" rel="noopener" href="https://github.com/ngocphan12031995">ngocphan12031995</a>, hungtmit at gmail.com, <a target="_blank" rel="noopener" href="https://github.com/tkhuyenbk">tkhuyenbk</a>, <a target="_blank" rel="noopener" href="https://github.com/webvang">webvang</a>, <a target="_blank" rel="noopener" href="https://github.com/hiidemo">hiidemo</a>, <a target="_blank" rel="noopener" href="https://github.com/thethao">thethao</a>, <a target="_blank" rel="noopener" href="https://github.com/tuanta">tuanta</a>, <a target="_blank" rel="noopener" href="https://github.com/duyetdev">duyetdev</a>, ledinhhung87 at gmail.com, mtmost.com at gmail.com, <a target="_blank" rel="noopener" href="https://github.com/truongdacngoc1993">truongdacngoc1993</a>, <a target="_blank" rel="noopener" href="https://github.com/ThinhNguyenVB">ThinhNguyenVB</a>, Hoàng Tuyên at VINADES.,JSC</p>
@@ -63,6 +67,7 @@
         </div>
     </div>
 </div>
+    </div>
 <div class="install-nav">
     <span class="next_step" id="next_step"{if $CHECK_REWRITE} hidden data-toggle="checkRewrite" data-url="{$smarty.const.NV_BASE_SITEURL}install/check.rewrite"{/if}><a class="btn btn-primary" href="{$STEP_URL}2">{$LANG->getModule('next_step')} <i class="fa-solid fa-arrow-right"></i></a></span>
 </div>

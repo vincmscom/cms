@@ -75,6 +75,7 @@ function nv_install_theme($page)
             $current_num = $num;
         }
         $steps[] = [
+            'key' => (string) $n,
             'num' => $num,
             'name' => $name,
             'status' => $page['step'] > $n ? 'passed' : ($page['step'] == $n ? 'current' : '')
@@ -94,6 +95,9 @@ function nv_install_theme($page)
     $tpl->assign('MODAL_TITLE', $page['modal_title']);
     $tpl->assign('SCRIPTS', $page['scripts'] ?? []);
     $tpl->assign('YEAR', date('Y', NV_CURRENTTIME));
+    $tpl->assign('CURRENT_KEY', (string) $page['step']);
+    $tpl->assign('ICON', $page['icon'] ?? 'fa-gears');
+    $tpl->assign('BADGE', $page['badge'] ?? '');
 
     return $tpl->fetch('theme.tpl');
 }

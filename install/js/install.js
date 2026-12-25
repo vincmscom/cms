@@ -70,8 +70,57 @@ function nvInstallValidate(form) {
     return valid;
 }
 
+/**
+ * Cuộn danh sách bước để bước đang thực hiện luôn nhìn thấy được
+ */
+function nvInstallShowStep() {
+    const list = document.querySelector('.vi-steps');
+    const li = list && list.querySelector('.current');
+    if (li) {
+        list.scrollTop += li.getBoundingClientRect().top - list.getBoundingClientRect().top - (list.clientHeight - li.offsetHeight) / 2;
+    }
+}
+
+/**
+ * Chuyển thanh quy trình giữa bước cấu hình CSDL và bước khởi tạo CSDL (cùng một trang)
+ *
+ * @param {boolean} init true khi đang khởi tạo
+ */
+function nvInstallStage(init) {
+    const $form = $('#check_database');
+    const $list = $('.vi-steps');
+    const key = init ? '5.5' : '5';
+    const current = Number($list.find('[data-key="' + key + '"]').data('num'));
+    const total = $list.children().length;
+    if (!current) {
+        return;
+    }
+    $list.children().each(function() {
+        const $li = $(this);
+        const num = Number($li.data('num'));
+        const state = num < current ? 'passed' : (num == current ? 'current' : '');
+        $li.attr('class', state);
+        $('.vi-num', $li).html(state == 'passed' ? '<i class="fa-solid fa-check"></i>' : num);
+        $('.vi-state', $li).text($list.data((state == 'passed' ? 'done' : (state ? 'current' : (num == current + 1 ? 'next' : 'wait'))) + '-text'));
+    });
+    const percent = Math.round(current / total * 100);
+    $('[data-num]', '.vi-progress-text').text(current);
+    $('[data-percent]').text(percent);
+    $('.vi-track span').css('width', percent + '%');
+
+    const $title = $('[data-head-title]');
+    const $badge = $('[data-head-badge]');
+    if ($form.data('old-title') === undefined) {
+        $form.data('old-title', $title.last().text()).data('old-badge', $badge.text());
+    }
+    $title.text($form.data(init ? 'title' : 'old-title'));
+    $badge.text($form.data(init ? 'badge' : 'old-badge'));
+    nvInstallShowStep();
+}
+
 $(function() {
     const baseSiteUrl = $('body').data('base-siteurl');
+    nvInstallShowStep();
 
     // Bước 1: Chọn ngôn ngữ
     $('[data-toggle="selectLang"]').on('change', function() {
@@ -202,6 +251,7 @@ $(function() {
         };
 
         const showForm = function() {
+            nvInstallStage(false);
             $form.prop('hidden', false);
             $nav.prop('hidden', false);
         };
@@ -209,6 +259,9 @@ $(function() {
         const fail = function(message) {
             $('#nv_progress_bar').removeClass('progress-bar-animated').addClass('bg-danger');
             logMsg(nvInstallEscape(lang.installError + ': ' + (message || '')), true);
+            // Cho phép quay lại bước trước khi cài đặt lỗi
+            $('#btn_install_db').prop('hidden', true);
+            $nav.prop('hidden', false);
         };
 
         const failHttp = function(xhr) {
@@ -276,6 +329,7 @@ $(function() {
             $log.empty();
             $('#nv_progress_bar').removeClass('bg-danger bg-success').addClass('progress-bar-animated');
             $progress.prop('hidden', false);
+            nvInstallStage(true);
             setProgress(5, lang.installingDb);
             logMsg(nvInstallEscape(lang.installingDb) + '...');
 
@@ -321,6 +375,23 @@ $(function() {
         if (!nvInstallValidate(this)) {
             e.preventDefault();
         }
+    });
+
+    // Bước 3: Phải đồng ý điều khoản mới được tiếp tục
+    $('[data-toggle="agreeLicense"]').each(function() {
+        const $next = $('.install-nav .next_step a');
+        const toggle = (checked) => $next.toggleClass('disabled', !checked).attr({'aria-disabled': !checked, tabindex: checked ? null : -1});
+        toggle(this.checked);
+        $(this).on('change', function() {
+            toggle(this.checked);
+        });
+    });
+
+    // Bước 6: Hiện hoặc ẩn mật khẩu
+    $('[data-toggle="showPass"]').on('click', function() {
+        const input = $(this).prev('input')[0];
+        input.type = input.type == 'password' ? 'text' : 'password';
+        $('i', this).toggleClass('fa-eye fa-eye-slash');
     });
 
     // Bỏ đánh dấu lỗi khi người dùng sửa lại trường đó

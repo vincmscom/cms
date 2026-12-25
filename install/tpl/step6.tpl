@@ -1,7 +1,7 @@
 <form action="{$ACTIONFORM}" id="site_config" method="post" autocomplete="off" novalidate data-toggle="siteConfig">
     <input type="text" value="" class="d-none" tabindex="-1" aria-hidden="true">
     <input type="password" value="" class="d-none" tabindex="-1" aria-hidden="true">
-    <p class="text-body-secondary">{$LANG->getModule('properties')} <span class="text-danger">*</span> {$LANG->getModule('is_required')}</p>
+    <p class="alert alert-info">{$LANG->getModule('properties')} <span class="text-danger">*</span> {$LANG->getModule('is_required')}</p>
     {if not empty($DATA.error)}
     <div class="alert alert-danger">{$DATA.error}</div>
     {/if}
@@ -23,12 +23,12 @@
         </div>
         <div class="col-sm-6">
             <label for="nv_password_iavim" class="form-label">{$LANG->getModule('admin_pass')} <span class="text-danger">*</span></label>
-            <input type="password" class="form-control" id="nv_password_iavim" name="nv_password" value="{$DATA.nv_password}" minlength="6" autocomplete="new-password" required>
+            <div class="vi-pass"><input type="password" class="form-control" id="nv_password_iavim" name="nv_password" value="{$DATA.nv_password}" minlength="6" autocomplete="new-password" required><button type="button" data-toggle="showPass" aria-label="{$LANG->getModule('ui_show_pass')}"><i class="fa-regular fa-eye"></i></button></div>
             <div class="form-text">{$LANG->getModule('admin_pass_note')}</div>
         </div>
         <div class="col-sm-6">
             <label for="re_password_iavim" class="form-label">{$LANG->getModule('admin_repass')} <span class="text-danger">*</span></label>
-            <input type="password" class="form-control" id="re_password_iavim" name="re_password" value="{$DATA.re_password}" autocomplete="new-password" required>
+            <div class="vi-pass"><input type="password" class="form-control" id="re_password_iavim" name="re_password" value="{$DATA.re_password}" autocomplete="new-password" required><button type="button" data-toggle="showPass" aria-label="{$LANG->getModule('ui_show_pass')}"><i class="fa-regular fa-eye"></i></button></div>
             <div class="form-text">{$LANG->getModule('admin_repass_note')}</div>
         </div>
         <div class="col-sm-6">
@@ -53,14 +53,12 @@
             </div>
             <div class="form-text mt-0">{$LANG->getModule('dev_mode_note')}</div>
         </div>
-        <div class="col-12">
-            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> {$LANG->getModule('refesh')}</button>
-        </div>
     </div>
 </form>
 <div class="install-nav">
     <a class="btn btn-outline-secondary back_step" href="{$STEP_URL}5"><i class="fa-solid fa-arrow-left"></i> {$LANG->getModule('previous')}</a>
-    {if $NEXTSTEP}
-    <span class="next_step"><a class="btn btn-primary" href="{$STEP_URL}7">{$LANG->getModule('next_step')} <i class="fa-solid fa-arrow-right"></i></a></span>
-    {/if}
+    <span class="next_step d-flex gap-2">
+        <button class="btn {if $NEXTSTEP}btn-outline-secondary{else}btn-primary{/if}" type="submit" form="site_config">{$LANG->getModule('ui_run_continue')} <i class="fa-solid fa-arrow-right"></i></button>
+        {if $NEXTSTEP}<a class="btn btn-primary" href="{$STEP_URL}7">{$LANG->getModule('next_step')} <i class="fa-solid fa-arrow-right"></i></a>{/if}
+    </span>
 </div>

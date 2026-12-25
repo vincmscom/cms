@@ -1,4 +1,4 @@
-<form id="check_database" action="{$ACTIONFORM}" method="post" autocomplete="off" novalidate data-toggle="installDb"
+<form id="check_database" data-title="{$LANG->getModule('ui_initdb')|escape}" data-badge="{$LANG->getModule('ui_badge_init')|escape}" action="{$ACTIONFORM}" method="post" autocomplete="off" novalidate data-toggle="installDb"
     data-lang-installing-db="{$LANG->getModule('installing_db')|escape}"
     data-lang-installing-modules="{$LANG->getModule('installing_modules')|escape}"
     data-lang-installing-module="{$LANG->getModule('installing_module')|escape}"
@@ -7,9 +7,9 @@
     data-lang-install-error="{$LANG->getModule('install_error')|escape}">
     <input type="text" value="" class="d-none" tabindex="-1" aria-hidden="true">
     <input type="password" value="" class="d-none" tabindex="-1" aria-hidden="true">
-    <p class="text-body-secondary">{$LANG->getModule('properties')} <span class="text-danger">*</span> {$LANG->getModule('is_required')}</p>
+    <p class="alert alert-info">{$LANG->getModule('properties')} <span class="text-danger">*</span> {$LANG->getModule('is_required')}</p>
     <div id="database_config" class="row g-3">
-        <div class="col-12">
+        <div class="col-sm-6">
             <label for="dbtype" class="form-label">{$LANG->getModule('database_type')} <span class="text-danger">*</span></label>
             <div class="d-flex align-items-center gap-2">
                 <select class="form-select" id="dbtype" name="dbtype" data-url="{$STEP_URL}5">
@@ -21,12 +21,13 @@
             </div>
             <div class="form-text">{$LANG->getModule('database_default')} <strong>MySQL</strong></div>
         </div>
-        <div class="col-sm-9">
+        <div class="w-100 m-0"></div>
+        <div class="col-sm-6">
             <label for="dbhost" class="form-label">{$LANG->getModule('host_name')} <span class="text-danger">*</span></label>
             <input type="text" class="form-control" id="dbhost" name="dbhost" value="{$DATABASE.dbhost}" required>
             <div class="form-text">{$LANG->getModule('host_name_note')} <strong>localhost</strong>.</div>
         </div>
-        <div class="col-sm-3">
+        <div class="col-sm-6">
             <label for="dbport" class="form-label">Port</label>
             <input type="text" class="form-control" id="dbport" name="dbport" value="{$DATABASE.dbport}" inputmode="numeric">
         </div>
@@ -63,9 +64,6 @@
             <div class="alert alert-danger mb-0">{$DATABASE.error}</div>
         </div>
         {/if}
-        <div class="col-12">
-            <button class="btn btn-primary" type="submit" id="btn_install_db"><i class="fa-solid fa-database"></i> {$LANG->getModule('refesh')}</button>
-        </div>
     </div>
 </form>
 
@@ -79,7 +77,8 @@
 
 <div class="install-nav" id="step5_nav">
     <a class="btn btn-outline-secondary back_step" href="{$STEP_URL}4"><i class="fa-solid fa-arrow-left"></i> {$LANG->getModule('previous')}</a>
-    {if $NEXTSTEP}
-    <span class="next_step"><a class="btn btn-primary" href="{$STEP_URL}6">{$LANG->getModule('next_step')} <i class="fa-solid fa-arrow-right"></i></a></span>
-    {/if}
+    <span class="next_step d-flex gap-2">
+        <button class="btn {if $NEXTSTEP}btn-outline-secondary{else}btn-primary{/if}" type="submit" form="check_database" id="btn_install_db">{$LANG->getModule('ui_run_continue')} <i class="fa-solid fa-arrow-right"></i></button>
+        {if $NEXTSTEP}<a class="btn btn-primary" href="{$STEP_URL}6">{$LANG->getModule('next_step')} <i class="fa-solid fa-arrow-right"></i></a>{/if}
+    </span>
 </div>

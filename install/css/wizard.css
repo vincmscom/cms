@@ -1,0 +1,88 @@
+/* Giao diện trình cài đặt VinCMS: nạp sau install.css */
+body.vi-wizard{--vi-green:#0f9f6e;--vi-teal:#0e8f9c;--vi-ink:#0f2240;--vi-line:#e2e8f0;--vi-soft:#f8fafc;--vi-grad:linear-gradient(90deg,#0d8f9e,#1fbb6c);display:flex;flex-direction:column;min-height:100vh;margin:0;padding:0 0 .5rem;background-color:#f1f7f6;background-image:linear-gradient(#dfe7ea80 1px,transparent 1px),linear-gradient(90deg,#dfe7ea80 1px,transparent 1px);background-size:56px 56px}
+.vi-window{flex:1;display:flex;flex-direction:column;width:100%;min-height:0}
+.vi-btn-light{background:#fff;border:1px solid var(--vi-line);color:var(--vi-ink);font-size:.8125rem;white-space:nowrap}
+.vi-btn-light:hover{border-color:var(--vi-green);color:var(--vi-green)}
+.vi-top{display:flex;align-items:center;gap:2rem;padding:.75rem max(1.5rem,calc((100% - 87rem)/2));background:#fff;border-bottom:1px solid var(--vi-line)}
+.vi-actions{display:flex;align-items:center;gap:.5rem;flex:none;margin-left:auto}
+.vi-brand{display:flex;align-items:center;gap:.6rem;flex:none}
+.vi-brand img{height:2.6rem;width:auto}
+.vi-ver{font-size:.7rem;padding:.15rem .55rem;border:1px solid var(--vi-line);border-radius:2rem;color:#64748b}
+.vi-progress{flex:1;max-width:32rem;margin:0 auto}
+.vi-progress-text{font-size:.75rem;text-transform:uppercase;letter-spacing:.02em;color:#475569;margin-bottom:.4rem}
+.vi-track{height:.5rem;border-radius:1rem;background:#e2e8f0;overflow:hidden}
+.vi-track span{display:block;height:100%;border-radius:1rem;background:linear-gradient(90deg,#0757c2,#22c55e);transition:width .3s}
+/* Hai cột nằm chung một hàng lưới nên luôn cao bằng nhau */
+.vi-grid{flex:1;display:grid;grid-template-columns:18rem minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:1.25rem;width:100%;max-width:90rem;margin:0 auto;padding:1.25rem 1.5rem 0;min-height:32rem}
+.vi-side,.vi-wizard .vi-panel{display:flex;flex-direction:column;min-height:0;height:100%;background:#fff;border:1px solid var(--vi-line);border-radius:.875rem;box-shadow:0 .25rem 1rem #0f22400d;overflow:hidden}
+.vi-side h2{display:flex;align-items:center;gap:.6rem;margin:0;padding:1rem 1.1rem;font-size:.95rem;font-weight:700;text-transform:uppercase;color:var(--vi-ink);border-bottom:1px solid var(--vi-line)}
+.vi-steps{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:.5rem 0}
+.vi-steps li{position:relative;display:flex;gap:.9rem;padding:.4rem 1.1rem;border-left:3px solid transparent}
+.vi-steps li:not(:last-child):after{content:"";position:absolute;left:1.9rem;top:2.15rem;bottom:-.4rem;width:2px;background:var(--vi-line)}
+.vi-steps li.passed:after{background:#a7e3cb}
+.vi-steps li.current{background:#ecfbf4;border-left-color:var(--vi-green)}
+.vi-num{position:relative;z-index:1;flex:0 0 1.75rem;height:1.75rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e2e8f0;color:#64748b;font-size:.75rem;font-weight:700}
+.passed .vi-num,.current .vi-num{background:linear-gradient(135deg,#22b573,#0d8f9e);color:#fff}
+.current .vi-num{box-shadow:0 0 0 .25rem #22b57330}
+.vi-step{display:flex;flex-direction:column;line-height:1.35}
+.vi-name{font-size:.875rem;font-weight:500;color:var(--vi-ink)}
+.current .vi-name{font-weight:700}
+.vi-state{font-size:.72rem;color:#94a3b8}
+.passed .vi-state,.current .vi-state{color:var(--vi-green)}
+.vi-env{padding:.75rem;text-align:center;font-size:.75rem;color:#64748b;background:var(--vi-soft);border-top:1px solid var(--vi-line)}
+.vi-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.vi-head{display:flex;align-items:center;gap:1.1rem;padding:1.5rem 2rem 0}
+.vi-head h1{margin:0;font-size:1.6rem;font-weight:700;color:var(--vi-ink)}
+.vi-icon{flex:none;width:3.5rem;height:3.5rem;display:flex;align-items:center;justify-content:center;border-radius:1rem;background:#e6f8f1;color:var(--vi-green);font-size:1.6rem}
+.vi-badge{display:inline-block;margin-bottom:.35rem;padding:.1rem .7rem;border:1px solid var(--vi-line);border-radius:2rem;background:var(--vi-soft);font-size:.7rem;text-transform:uppercase;color:#64748b}
+.vi-wizard .vi-panel .vi-body{flex:1 0 auto;display:flex;flex-direction:column;padding:1.25rem 2rem 0}
+.vi-body>*{flex-shrink:0}
+.vi-wizard .install-nav{position:sticky;bottom:0;z-index:5;align-items:center;margin:auto -2rem 0;padding:.9rem 2rem;background:var(--vi-soft);border-top:1px solid var(--vi-line)}
+/* Khoảng đệm trước thanh nút */
+.vi-body>:nth-last-child(2){margin-bottom:1.25rem}
+.vi-wizard .btn-primary{border:0;background:var(--vi-grad);color:#fff;font-weight:600;padding:.5rem 1.25rem;box-shadow:0 .35rem .8rem #0f9f6e33}
+.vi-wizard .btn-primary:hover,.vi-wizard .btn-primary:focus-visible{filter:brightness(.93);color:#fff}
+.vi-wizard .btn-primary.disabled{opacity:.5;box-shadow:none;pointer-events:none}
+.vi-wizard .vi-body a:not(.btn){color:#087a55}
+.vi-wizard .text-bg-success{background-color:var(--vi-green)!important}
+.vi-lead{font-weight:600;color:var(--vi-ink)}
+.vi-langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1rem}
+.vi-wizard .vi-body a.vi-lang{position:relative;display:flex;flex-direction:column;gap:.15rem;padding:1.1rem;border:1px solid var(--vi-line);border-radius:.75rem;text-decoration:none;color:var(--vi-ink)}
+.vi-lang small{color:#64748b}
+.vi-lang:hover{border-color:var(--vi-green)!important}
+.vi-wizard .vi-body a.vi-lang.active{border:2px solid var(--vi-green);background:#ecfbf4}
+.vi-lang.active:after{content:"\2713";position:absolute;top:.6rem;right:.6rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--vi-green);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.vi-flag{width:2.25rem;height:2.25rem;margin-bottom:.5rem;border-radius:50%;box-shadow:0 0 0 1px var(--vi-line);background:#cbd5e1}
+.vi-flag-vi{background:#da251d;position:relative}
+.vi-flag-vi:after{content:"\2605";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff0;font-size:1.35rem;line-height:1}
+.vi-flag-en{background:linear-gradient(#012169,#012169) 0 0/100% 100%;background-image:linear-gradient(90deg,transparent 41%,#c8102e 41% 59%,transparent 59%),linear-gradient(transparent 41%,#c8102e 41% 59%,transparent 59%),linear-gradient(90deg,transparent 33%,#fff 33% 67%,transparent 67%),linear-gradient(transparent 33%,#fff 33% 67%,transparent 67%),linear-gradient(#012169,#012169)}
+.vi-flag-fr{background:linear-gradient(90deg,#0055a4 33%,#fff 33% 67%,#ef4135 67%)}
+.vi-thanks{margin-top:1.25rem;padding:1rem 1.25rem;border:1px solid #bdecd7;border-radius:.75rem;background:#f1fcf7;font-size:.85rem}
+.vi-thanks .install-thanks{margin-top:.5rem;max-height:14rem;overflow-y:auto}
+.vi-subhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.vi-subhead h2{margin:0;font-size:1rem;font-weight:700;color:var(--vi-ink)}
+.vi-pill{padding:.15rem .8rem;border:1px solid #a7e3cb;border-radius:2rem;background:#ecfbf4;color:#087a55;font-size:.75rem;font-weight:600}
+.vi-pill.danger{border-color:#f5c2c7;background:#fdf0f1;color:#b02a37}
+.vi-wizard .install-license{max-height:none;height:18rem;border-radius:.75rem}
+.vi-agree{display:flex;gap:.7rem;margin-top:1rem;padding:.8rem 1rem;border:1px solid #a7e3cb;border-radius:.6rem;background:#f1fcf7;cursor:pointer}
+.vi-agree input{flex:none;margin:.15rem 0 0}
+.vi-wizard .install-log{max-height:18rem;min-height:12rem;padding:1rem;border:0;border-radius:.75rem;background:#111a2e;color:#7ee2a8}
+.vi-pass{position:relative}
+.vi-pass input{padding-right:2.75rem}
+.vi-pass button{position:absolute;top:0;bottom:0;right:0;width:2.75rem;border:0;background:none;color:#64748b}
+.vi-pass input.is-invalid{background-image:none}
+.vi-success{text-align:center;padding:.5rem 0 1rem}
+.vi-success h1{font-size:1.75rem;font-weight:700;color:var(--vi-ink);margin:1rem 0 .5rem}
+.vi-success p{max-width:36rem;margin:0 auto;color:#475569}
+.vi-check{display:inline-flex;align-items:center;justify-content:center;width:5rem;height:5rem;border-radius:50%;background:linear-gradient(135deg,#22b573,#0d8f9e);color:#fff;font-size:2.25rem;box-shadow:0 0 0 .75rem #22b57322}
+.vi-finish{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.vi-wizard .vi-finish a{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;border:1px solid #a7e3cb;border-radius:.75rem;background:#ecfbf4;text-decoration:none}
+.vi-finish span{display:flex;flex-direction:column;flex:1}
+.vi-wizard .vi-finish a.okay{border:0;background:var(--vi-grad);color:#fff}
+.vi-credit{margin-top:.5rem;padding:0 1rem;text-align:center;font-size:.72rem;color:#64748b}
+.vi-credit a{color:inherit}
+@media (max-width:1199.98px){.vi-guide{display:none}.vi-grid{grid-template-columns:15rem minmax(0,1fr);gap:1rem;padding:1rem 1rem 0}}
+/* Điện thoại và máy tính bảng dọc: một cột, thanh tiến trình thay cho danh sách bước */
+@media (max-width:991.98px){.vi-top{display:flex;align-items:center;gap:2rem;padding:.75rem max(1.5rem,calc((100% - 87rem)/2));background:#fff;border-bottom:1px solid var(--vi-line)}
+.vi-actions{display:flex;align-items:center;gap:.5rem;flex:none;margin-left:auto}.vi-brand img{height:2rem}.vi-ver{display:none}.vi-grid{display:block;min-height:0;padding:.75rem}.vi-side{display:none}.vi-wizard .vi-panel{height:auto;overflow:visible}.vi-scroll{overflow:visible}.vi-head{padding:1.25rem 1rem 0}.vi-head h1{font-size:1.2rem}.vi-icon{width:2.75rem;height:2.75rem;font-size:1.2rem}.vi-wizard .vi-panel .vi-body{padding:1rem 1rem 0}.vi-wizard .install-nav{margin:auto -1rem 0;padding:.75rem 1rem;border-radius:0 0 .875rem .875rem}.vi-finish{grid-template-columns:1fr}}
+@media (min-width:992px){body.vi-wizard{height:100vh;height:100dvh;min-height:40rem}}

@@ -1,16 +1,16 @@
 {if $FINISH eq 1}
-<div class="text-center py-3">
-    <div class="display-5 text-success mb-3"><i class="fa-solid fa-circle-check"></i></div>
-    <h3 class="h4 text-dark install_succesfull">{$LANG->getModule('success')}</h3>
-    <p class="mb-0">{$LANG->getModule('congratulations')}</p>
+<div class="vi-success">
+    <span class="vi-check"><i class="fa-solid fa-check"></i></span>
+    <h1 class="install_succesfull">{$LANG->getModule('success')}</h1>
+    <p>{$LANG->getModule('congratulations')}</p>
 </div>
-<div class="alert alert-info mt-3">
+<div class="alert alert-info">
     <p>{$LANG->getModule('noteuploads')}</p>
     <p class="mb-0">{$LANG->getModule('notesupport')}</p>
 </div>
-<div class="install-nav">
-    <a class="btn btn-outline-secondary home" href="{$smarty.const.NV_BASE_SITEURL}index.php"><i class="fa-solid fa-house"></i> {$LANG->getModule('gohome')}</a>
-    <a class="btn btn-primary okay" href="{$smarty.const.NV_BASE_SITEURL}{$smarty.const.NV_ADMINDIR}/index.php"><i class="fa-solid fa-gauge"></i> {$LANG->getModule('goadmin')}</a>
+<div class="vi-finish">
+    <a class="home" href="{$smarty.const.NV_BASE_SITEURL}index.php"><i class="fa-solid fa-house"></i><span><strong>{$LANG->getModule('gohome')}</strong><small>{$LANG->getModule('ui_home_sub')}</small></span><i class="fa-solid fa-arrow-right"></i></a>
+    <a class="okay" href="{$smarty.const.NV_BASE_SITEURL}{$smarty.const.NV_ADMINDIR}/index.php"><i class="fa-solid fa-key"></i><span><strong>{$LANG->getModule('goadmin')}</strong><small>{$LANG->getModule('ui_admin_sub')}</small></span><i class="fa-solid fa-arrow-right"></i></a>
 </div>
 {else}
 <div class="alert alert-warning">{$LANG->getModule('movefileconfig')}</div>

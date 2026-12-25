@@ -1,4 +1,7 @@
-<p>{$LANG->getModule('if_server')} <span class="text-danger">{$LANG->getModule('not_compatible')}</span>. {$LANG->getModule('please_checkserver')}.</p>
+{if $NEXTSTEP}
+<div class="alert alert-success"><i class="fa-solid fa-circle-check"></i> {$LANG->getModule('ui_server_ok')}</div>
+{/if}
+<p class="small text-body-secondary">{$LANG->getModule('if_server')} <span class="text-danger">{$LANG->getModule('not_compatible')}</span>. {$LANG->getModule('please_checkserver')}.</p>
 <div class="table-responsive mb-4">
     <table id="checkserver" class="table table-sm table-bordered table-striped table-hover align-middle mb-0">
         <thead>

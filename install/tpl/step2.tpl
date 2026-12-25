@@ -51,12 +51,17 @@
     </div>
 </form>
 {/if}
-<p>{$LANG->getModule('if_chmod')} <span class="text-danger">{$LANG->getModule('not_compatible')}</span>. {$LANG->getModule('please_chmod')}.</p>
+<div class="vi-subhead">
+    <h2>{$LANG->getModule('ui_dirs')}</h2>
+    <span class="vi-pill{if $NUM_OK neq $DIRS|count} danger{/if}">{$NUM_OK}/{$DIRS|count} OK</span>
+</div>
+<p class="small text-body-secondary">{$LANG->getModule('if_chmod')} <span class="text-danger">{$LANG->getModule('not_compatible')}</span>. {$LANG->getModule('please_chmod')}.</p>
 <div class="table-responsive">
     <table id="checkchmod" class="table table-sm table-bordered table-striped table-hover align-middle mb-0">
         <thead>
             <tr>
                 <th>{$LANG->getModule('listchmod')}</th>
+                <th class="d-none d-sm-table-cell">{$LANG->getModule('ui_perm')}</th>
                 <th class="text-end">{$LANG->getModule('result')}</th>
             </tr>
         </thead>
@@ -64,6 +69,7 @@
             {foreach from=$DIRS item=row}
             <tr>
                 <td><code class="text-body">{$row.dir}</code></td>
+                <td class="d-none d-sm-table-cell"><code class="text-body">{$row.perms}</code></td>
                 <td class="text-end"><span class="badge {if $row.ok}text-bg-success{else}text-bg-danger{/if}">{$row.check}</span></td>
             </tr>
             {/foreach}
