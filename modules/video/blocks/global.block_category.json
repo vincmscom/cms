@@ -1,0 +1,25 @@
+{
+    "info": {
+        "name": "Video categories",
+        "author": "TMS Holdings",
+        "website": "",
+        "description": ""
+    },
+    "config": {
+        "show_num": "1"
+    },
+    "datafunction": "nv_block_config_video_category",
+    "submitfunction": "nv_block_config_video_category_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Danh mục video"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Video categories"
+            }
+        }
+    }
+}

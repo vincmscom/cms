@@ -1,0 +1,30 @@
+{
+    "info": {
+        "name": "Video player with list",
+        "author": "TMS Holdings",
+        "website": "",
+        "description": ""
+    },
+    "config": {
+        "type": "new",
+        "group_id": "0",
+        "catid": "0",
+        "video_id": "0",
+        "numrow": "3",
+        "style": "plain"
+    },
+    "datafunction": "nv_block_config_video_player",
+    "submitfunction": "nv_block_config_video_player_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Phát một video kèm danh sách"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Video player with list"
+            }
+        }
+    }
+}

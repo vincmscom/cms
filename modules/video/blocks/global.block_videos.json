@@ -1,0 +1,29 @@
+{
+    "info": {
+        "name": "Video list",
+        "author": "TMS Holdings",
+        "website": "",
+        "description": ""
+    },
+    "config": {
+        "type": "new",
+        "group_id": "0",
+        "catid": "0",
+        "numrow": "5",
+        "columns": "1"
+    },
+    "datafunction": "nv_block_config_video_list",
+    "submitfunction": "nv_block_config_video_list_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Danh sách video"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Video list"
+            }
+        }
+    }
+}

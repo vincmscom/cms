@@ -1,0 +1,25 @@
+{
+    "info": {
+        "name": "Video search",
+        "author": "TMS Holdings",
+        "website": "",
+        "description": ""
+    },
+    "config": {
+        "chips": "3"
+    },
+    "datafunction": "nv_block_config_video_search",
+    "submitfunction": "nv_block_config_video_search_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Tìm kiếm video"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Video search"
+            }
+        }
+    }
+}
