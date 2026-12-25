@@ -1,0 +1,59 @@
+{
+    "info": {
+        "name": "Album slideshow",
+        "author": "TMS Holdings",
+        "website": "",
+        "description": ""
+    },
+    "config": {
+        "album_id": "0",
+        "numrow": "10",
+        "time": "4",
+        "effect": "slide",
+        "ratio": "4-3",
+        "show_title": "1",
+        "thumbs": "1"
+    },
+    "datafunction": "nv_block_config_album_slideshow",
+    "submitfunction": "nv_block_config_album_slideshow_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Trình diễn một album"
+            },
+            "language": {
+                "album_id": "Album",
+                "album_newest": "Tự lấy album mới nhất",
+                "numrow": "Số ảnh tối đa",
+                "time": "Thời gian mỗi ảnh (giây)",
+                "effect": "Hiệu ứng",
+                "effect_slide": "Trượt ngang",
+                "effect_fade": "Mờ dần",
+                "ratio": "Tỉ lệ khung",
+                "show_title": "Hiện tên album",
+                "thumbs": "Hiện dải ảnh nhỏ",
+                "images": "ảnh",
+                "frame_note": "Để block có khung tiêu đề, biểu tượng và nút xem tất cả như mẫu, hãy chọn mẫu giao diện block là no_title."
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Album slideshow"
+            },
+            "language": {
+                "album_id": "Album",
+                "album_newest": "Use the newest album",
+                "numrow": "Maximum images",
+                "time": "Seconds per image",
+                "effect": "Effect",
+                "effect_slide": "Slide",
+                "effect_fade": "Fade",
+                "ratio": "Frame ratio",
+                "show_title": "Show album title",
+                "thumbs": "Show thumbnails",
+                "images": "images",
+                "frame_note": "To get the framed header with icon and view-all link, choose the no_title block template."
+            }
+        }
+    }
+}

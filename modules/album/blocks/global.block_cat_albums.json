@@ -1,0 +1,48 @@
+{
+    "info": {
+        "name": "New albums, albums by category",
+        "author": "TMS Holdings",
+        "website": "",
+        "description": ""
+    },
+    "config": {
+        "catid": "0",
+        "numrow": "4",
+        "cols": "1",
+        "style": "list"
+    },
+    "datafunction": "nv_block_config_album_cat_albums",
+    "submitfunction": "nv_block_config_album_cat_albums_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Album mới, album theo chuyên mục"
+            },
+            "language": {
+                "catid": "Chuyên mục",
+                "cat_all": "Tất cả chuyên mục (album mới nhất)",
+                "numrow": "Số album hiển thị",
+                "cols": "Số cột (kiểu lưới)",
+                "style": "Kiểu hiển thị",
+                "style_list": "Danh sách",
+                "style_grid": "Lưới ảnh",
+                "frame_note": "Để block có khung tiêu đề, biểu tượng và nút xem tất cả như mẫu, hãy chọn mẫu giao diện block là no_title."
+            }
+        },
+        "en": {
+            "info": {
+                "name": "New albums, albums by category"
+            },
+            "language": {
+                "catid": "Category",
+                "cat_all": "All categories (newest albums)",
+                "numrow": "Number of albums",
+                "cols": "Columns (grid)",
+                "style": "Style",
+                "style_list": "List",
+                "style_grid": "Grid",
+                "frame_note": "To get the framed header with icon and view-all link, choose the no_title block template."
+            }
+        }
+    }
+}

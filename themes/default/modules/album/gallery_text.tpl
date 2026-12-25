@@ -1,0 +1,1 @@
+data-t-prev="{$LANG->getModule('slide_prev')}" data-t-next="{$LANG->getModule('slide_next')}" data-t-close="{$LANG->getModule('slide_close')}" data-t-full="{$LANG->getModule('site_fullscreen')}" data-t-download="{$LANG->getModule('site_download')}"
