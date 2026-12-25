@@ -1,0 +1,27 @@
+{
+    "info": {
+        "name": "home_company",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "codes": [],
+        "style": "list",
+        "showlabel": 1
+    },
+    "datafunction": "nv_block_config_home_company",
+    "submitfunction": "nv_block_config_home_company_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Thông tin công ty"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Company information"
+            }
+        }
+    }
+}

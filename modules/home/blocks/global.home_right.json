@@ -1,0 +1,28 @@
+{
+    "info": {
+        "name": "home_right",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "catid": 0,
+        "numrow": 6,
+        "cols": 1,
+        "bg": "none"
+    },
+    "datafunction": "nv_block_config_home_right",
+    "submitfunction": "nv_block_config_home_right_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "home_right: chuyên mục bên trái, bài viết bên phải"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "home_right: category on the left, posts on the right"
+            }
+        }
+    }
+}

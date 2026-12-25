@@ -47,7 +47,7 @@
                 </fieldset>
                 {/if}
                 <div class="mb-3"><label class="form-label" for="publtime">{$LANG->getModule('publtime')}</label><input type="datetime-local" class="form-control" id="publtime" name="publtime" value="{$DATA.publtime}"><div class="form-text">{$LANG->getModule('publtime_note')}</div></div>
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 vin-publish">
                     <button type="submit" class="btn btn-primary" name="save_publish" value="1">{$LANG->getModule('publish')}</button>
                     <button type="submit" class="btn btn-secondary" name="save_draft" value="1" id="save-draft">{$LANG->getModule('save_draft')}</button>
                 </div>

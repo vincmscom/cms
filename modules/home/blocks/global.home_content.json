@@ -1,0 +1,30 @@
+{
+    "info": {
+        "name": "home_content",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "catid": 0,
+        "numrow": 12,
+        "style": "cards",
+        "cols": 3,
+        "showcat": 1,
+        "bg": "none"
+    },
+    "datafunction": "nv_block_config_home_content",
+    "submitfunction": "nv_block_config_home_content_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Nội dung trang chủ"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Home content"
+            }
+        }
+    }
+}

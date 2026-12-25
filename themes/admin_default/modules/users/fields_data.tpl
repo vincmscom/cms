@@ -1,6 +1,6 @@
 <div class="card mb-3">
     <div class="card-body">
-        <div class="table-responsive-lg table-card pb-1">
+        <div class="table-responsive table-card pb-1">
             <table class="table table-striped align-middle table-sticky mb-0">
                 <thead class="text-muted">
                     <tr>

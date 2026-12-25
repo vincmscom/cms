@@ -176,3 +176,16 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 @media (max-width:767.98px){
 .vin-content .card-body>.row:last-child:has(>div>[type=submit]),.vin-content .card-body>.text-center:last-child:has(>[type=submit]){position:sticky;bottom:0;z-index:4;background:var(--vin-card);padding-block:10px;box-shadow:0 -10px 12px -10px rgba(17,30,64,.25)}
 }
+
+/* Dien thoai, may tinh bang: thanh Dang bai co dinh o day man hinh */
+@media (max-width:991.98px){
+.vin-publish{position:fixed;inset-inline:0;bottom:0;z-index:1030;padding:10px 16px;background:var(--vin-card);border-top:1px solid var(--vin-line);box-shadow:0 -10px 16px -10px rgba(17,30,64,.3)}
+.vin-publish>.btn{flex:1;min-height:44px}
+.vin-main:has(.vin-publish){padding-bottom:68px}
+}
+
+/* Nen toi: nut phu, muc thu gon, tab */
+[data-bs-theme=dark] .vin-content :is(.btn-secondary,.btn-default){--bs-btn-color:#e6eaf1;--bs-btn-bg:#232d3b;--bs-btn-border-color:#36425a;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#2d394b;--bs-btn-hover-border-color:#46546e;--bs-btn-active-color:#fff;--bs-btn-active-bg:#34425a;--bs-btn-active-border-color:#546384;--bs-btn-disabled-color:#98a3b3;--bs-btn-disabled-bg:#1d2634;--bs-btn-disabled-border-color:#27313f;color:var(--bs-btn-color);background-color:var(--bs-btn-bg);border-color:var(--bs-btn-border-color)}
+[data-bs-theme=dark] .vin-content :is(.btn-secondary,.btn-default):hover{color:var(--bs-btn-hover-color);background-color:var(--bs-btn-hover-bg)}
+[data-bs-theme=dark] .vin-content .accordion-button.collapsed{background-color:var(--vin-card);color:var(--vin-text)}
+[data-bs-theme=dark] .vin-content .nav-tabs .nav-link.active,[data-bs-theme=dark] .vin-content .nav-tabs .nav-item.show .nav-link{background-color:var(--vin-active);color:var(--vin-active-text);border-color:var(--vin-line) var(--vin-line) var(--vin-card)}

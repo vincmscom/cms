@@ -1,0 +1,28 @@
+{
+    "info": {
+        "name": "home_slider",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "catid": 0,
+        "numrow": 10,
+        "interval": 5,
+        "imgmode": "cover"
+    },
+    "datafunction": "nv_block_config_home_slider",
+    "submitfunction": "nv_block_config_home_slider_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Slider trang chủ"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Home slider"
+            }
+        }
+    }
+}
