@@ -171,3 +171,8 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 [class*=table-responsive]>table:has(>tbody>tr>td:last-child .btn)>*>tr>:last-child:not([colspan]){position:sticky;inset-inline-end:0;z-index:2;background-color:var(--vin-card);box-shadow:-10px 0 12px -8px rgba(17,30,64,.28)}
 [class*=table-responsive]>table>*>tr>td:last-child:has(.show){z-index:3}
 }
+
+/* Dien thoai: nut Luu bam o day man hinh khi dang cuon trong khoi cau hinh dai */
+@media (max-width:767.98px){
+.vin-content .card-body>.row:last-child:has(>div>[type=submit]),.vin-content .card-body>.text-center:last-child:has(>[type=submit]){position:sticky;bottom:0;z-index:4;background:var(--vin-card);padding-block:10px;box-shadow:0 -10px 12px -10px rgba(17,30,64,.25)}
+}
