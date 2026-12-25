@@ -194,3 +194,10 @@ $lang_module['icon_screwdriver-wrench'] = 'Công cụ';
 $lang_module['icon_video'] = 'Video';
 $lang_module['icon_music'] = 'Âm nhạc';
 $lang_module['icon_image'] = 'Hình ảnh';
+
+$lang_module['sample_title'] = 'Dữ liệu mẫu';
+$lang_module['sample_note'] = 'Thêm vài chuyên mục, nhóm tin, tài liệu kèm file để xem giao diện. Dữ liệu đang có được giữ nguyên.';
+$lang_module['sample_add'] = 'Thêm dữ liệu mẫu';
+$lang_module['sample_del'] = 'Xoá dữ liệu mẫu';
+$lang_module['sample_del_confirm'] = 'Xoá các tài liệu mẫu và file của chúng, kể cả những mục mẫu anh đã sửa?';
+$lang_module['sample_exists'] = 'Dữ liệu mẫu đã được thêm rồi';

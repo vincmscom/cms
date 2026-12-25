@@ -194,3 +194,10 @@ $lang_module['icon_screwdriver-wrench'] = 'Tools';
 $lang_module['icon_video'] = 'Video';
 $lang_module['icon_music'] = 'Music';
 $lang_module['icon_image'] = 'Image';
+
+$lang_module['sample_title'] = 'Sample data';
+$lang_module['sample_note'] = 'Adds a few categories, groups and resources with files to preview the layout. Existing data is kept.';
+$lang_module['sample_add'] = 'Add sample data';
+$lang_module['sample_del'] = 'Delete sample data';
+$lang_module['sample_del_confirm'] = 'Delete the sample resources and their files, including ones you have edited?';
+$lang_module['sample_exists'] = 'Sample data has already been added';

@@ -14,3 +14,14 @@
         <div class="row"><div class="col-sm-8 offset-sm-3"><button type="submit" class="btn btn-primary">{$LANG->getGlobal('save')}</button></div></div>
     </div>
 </form>
+<div id="dl-actions" data-url="{$URL}&amp;op=config" data-checkss="{$CHECKSS}" class="card mt-3">
+    <div class="card-body">
+        <h5 class="card-title">{$LANG->getModule('sample_title')}</h5>
+        <p class="text-muted">{$LANG->getModule('sample_note')}</p>
+        {if $HAS_SAMPLE}
+        <button type="button" class="btn btn-outline-danger" data-dl-action="sample_del" data-id="0" data-confirm="{$LANG->getModule('sample_del_confirm')}">{$LANG->getModule('sample_del')}</button>
+        {else}
+        <button type="button" class="btn btn-success" data-dl-action="sample_add" data-id="0">{$LANG->getModule('sample_add')}</button>
+        {/if}
+    </div>
+</div>
