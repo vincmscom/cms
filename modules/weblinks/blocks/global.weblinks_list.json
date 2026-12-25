@@ -1,0 +1,10 @@
+{
+    "info": {"name": "weblinks_list", "author": "VinCMS", "website": "https://vincms.com", "description": ""},
+    "config": {"sort": "featured", "catid": 0, "numrow": 3, "showimage": 1},
+    "datafunction": "nv_block_config_weblinks_list",
+    "submitfunction": "nv_block_config_weblinks_list_submit",
+    "i18n": {
+        "vi": {"info": {"name": "Liên kết nổi bật"}},
+        "en": {"info": {"name": "Featured links"}}
+    }
+}

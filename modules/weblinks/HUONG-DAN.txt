@@ -1,0 +1,27 @@
+MODULE WEBLINKS 5.1.00 CHO VINCMS
+
+CÀI ĐẶT
+1. Quản trị > Mở rộng > Quản lý > Tải lên, chọn vin5_module_weblinks.zip và giải nén.
+   Nếu báo IP chưa được phép, thêm IP của bạn vào extension_setup_ips trong config.php.
+   VinCMS có thể cảnh báo loại file .json và .js, bấm "Bỏ qua cảnh báo" để tiếp tục.
+2. Quản trị > Modules > Thiết lập module mới > cài "weblinks". Có thể chọn cài dữ liệu mẫu.
+3. Vào Weblinks > Cấu hình: chọn kiểu trang chủ (tất cả / theo chuyên mục), danh sách hay lưới.
+4. Block: Giao diện > Quản lý block, thêm "Liên kết nổi bật" và "Danh mục liên kết".
+   Block "Liên kết nổi bật" lấy các link được bật "Liên kết nổi bật" khi thêm/sửa.
+5. Biểu tượng và màu chuyên mục: chọn trong Weblinks > Chuyên mục.
+
+NÂNG CẤP TỪ 5.0 (giữ nguyên dữ liệu)
+1. Sao lưu cơ sở dữ liệu.
+2. Giải nén gói, chép đè thư mục modules và themes lên web. KHÔNG cài lại module.
+3. Công cụ web > Dọn dẹp hệ thống: xoá cache.
+4. Mở trang Weblinks một lần, module tự thêm cột và bảng mới.
+5. Muốn trang chủ giống mẫu: Weblinks > Cấu hình, chọn "Theo chuyên mục", kiểu "Lưới".
+
+KIỂM TRA LINK HỎNG
+- Tự chạy ngầm sau khi trả trang cho khách (cần PHP-FPM hoặc LiteSpeed).
+- Nút "Kiểm tra tất cả" và nút kiểm tra từng link trong quản trị.
+- Cron của hosting: lấy địa chỉ trong trang Cấu hình, đặt chạy mỗi giờ, ví dụ
+  0 * * * * curl -s "DIA_CHI_CRON" > /dev/null
+Link lỗi 2 lần liên tiếp mới bị đánh dấu hỏng. Module không tự ẩn link.
+
+Yêu cầu: cURL (lấy thông tin, kiểm tra link), GD (tải ảnh đại diện).

@@ -1,0 +1,10 @@
+{
+    "info": {"name": "weblinks_cats", "author": "VinCMS", "website": "https://vincms.com", "description": ""},
+    "config": {"showcount": 1, "showsub": 0},
+    "datafunction": "nv_block_config_weblinks_cats",
+    "submitfunction": "nv_block_config_weblinks_cats_submit",
+    "i18n": {
+        "vi": {"info": {"name": "Danh mục liên kết"}},
+        "en": {"info": {"name": "Link categories"}}
+    }
+}
