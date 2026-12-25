@@ -189,3 +189,12 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 [data-bs-theme=dark] .vin-content :is(.btn-secondary,.btn-default):hover{color:var(--bs-btn-hover-color);background-color:var(--bs-btn-hover-bg)}
 [data-bs-theme=dark] .vin-content .accordion-button.collapsed{background-color:var(--vin-card);color:var(--vin-text)}
 [data-bs-theme=dark] .vin-content .nav-tabs .nav-link.active,[data-bs-theme=dark] .vin-content .nav-tabs .nav-item.show .nav-link{background-color:var(--vin-active);color:var(--vin-active-text);border-color:var(--vin-line) var(--vin-line) var(--vin-card)}
+
+/* Dien thoai: cot chu khong bi bop doc, bang cuon ngang */
+@media (max-width:767.98px){
+.vin-content [class*=table-responsive] th{white-space:nowrap}
+.vin-content [class*=table-responsive] td.text-break:not(:empty){min-width:12rem}
+.vin-content [class*=table-responsive] td:has(>a+div.small){min-width:11rem}
+.vin-content [class*=table-responsive] td:has(>a+div.small)+td:not([class]){min-width:9rem}
+.vin-content [class*=table-responsive]>table>thead>tr>:last-child{background-color:var(--bs-table-bg)!important}
+}

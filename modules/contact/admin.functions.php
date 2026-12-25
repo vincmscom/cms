@@ -18,3 +18,4 @@ $allow_func = ['main', 'topics', 'branches', 'config'];
 require_once NV_ROOTDIR . '/modules/' . $module_file . '/global.functions.php';
 
 define('NV_IS_FILE_ADMIN', true);
+define('NV_MOD_TABLE', NV_PREFIXLANG . '_' . $module_data);

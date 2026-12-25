@@ -1,0 +1,7 @@
+{
+    "info": {"name": "Vote_quick", "author": "TMS Holdings", "website": "https://vincms.com", "description": ""},
+    "config": {"poll_id": 0},
+    "datafunction": "nv_block_config_vote_quick",
+    "submitfunction": "nv_block_config_vote_quick_submit",
+    "i18n": {"vi": {"info": {"name": "Bình chọn nhanh"}}, "en": {"info": {"name": "Quick vote"}}}
+}

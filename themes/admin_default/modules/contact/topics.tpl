@@ -8,7 +8,7 @@
                         {foreach $ROWS as $row}
                         <tr>
                             <td>{$row.weight}</td>
-                            <td>{$row.title}</td>
+                            <td class="text-break">{$row.title}</td>
                             <td class="text-break">{$row.email}</td>
                             <td>{if $row.act}<i class="fa-solid fa-check text-success"></i>{/if}</td>
                             <td class="text-end text-nowrap">

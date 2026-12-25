@@ -10,7 +10,7 @@
             <td><a href="{$URL}&amp;catid={$r.id}" title="{$LANG->getModule('view_posts')}">{$r.num}</a></td>
             <td><button type="button" class="btn btn-sm {if $r.status}btn-success{else}btn-secondary{/if}" data-home-action="toggle" data-id="{$r.id}">{if $r.status}{$LANG->getModule('show')}{else}{$LANG->getModule('hide')}{/if}</button></td>
             <td class="text-end text-nowrap">
-                <a class="btn btn-sm btn-secondary" href="{$URL}&amp;op=content&amp;catid={$r.id}"><i class="fa-solid fa-plus"></i> {$LANG->getModule('add_post')}</a>
+                <a class="btn btn-sm btn-secondary" href="{$URL}&amp;op=content&amp;catid={$r.id}" title="{$LANG->getModule('add_post')}" aria-label="{$LANG->getModule('add_post')}: {$r.title1}"><i class="fa-solid fa-plus"></i><span class="d-none d-md-inline"> {$LANG->getModule('add_post')}</span></a>
                 <a class="btn btn-sm btn-secondary" href="{$URL}&amp;op=content&amp;type=cat&amp;id={$r.id}" title="{$LANG->getGlobal('edit')}" aria-label="{$LANG->getGlobal('edit')}: {$r.title1}"><i class="fa-solid fa-pencil"></i></a>
                 <button type="button" class="btn btn-sm btn-danger" data-home-action="delete" data-id="{$r.id}" data-confirm="{$LANG->getModule('confirm_delete')}" title="{$LANG->getGlobal('delete')}" aria-label="{$LANG->getGlobal('delete')}: {$r.title1}"><i class="fa-solid fa-trash"></i></button>
             </td>

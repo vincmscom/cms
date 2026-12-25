@@ -13,11 +13,6 @@ if (!defined('NV_MAINFILE')) {
     exit('Stop!!!');
 }
 
-// Block gọi tệp này từ hàm, lúc đó chưa có $module_data
-if (isset($module_data)) {
-    defined('NV_MOD_TABLE') or define('NV_MOD_TABLE', NV_PREFIXLANG . '_' . $module_data);
-}
-
 if (!function_exists('contact_topics')) {
     /**
      * Chủ đề đang bật, khóa là id
