@@ -20,3 +20,5 @@
 .vin-price{color:var(--bs-success);font-weight:700;font-size:1.25rem}
 [data-bs-theme=dark] .vin-price{color:#3fd989}
 .vin-file{display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--bs-border-color);border-inline-start:4px solid var(--vin-blue);border-radius:.5rem}
+/* Nền tối: logo đặt trên nền trắng để phần chữ màu đậm không bị chìm */
+[data-bs-theme=dark] :is(.logo-banner,.site-header-mobile) .logo img{background:#fff;border-radius:.5rem;padding:.375rem .625rem}

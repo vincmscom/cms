@@ -2,28 +2,28 @@
     <h1 class="visually-hidden">{$CONFIG.form_title}</h1>
     <div class="row g-3 mb-4">
         {if $HOTLINE}
-        <div class="col-sm-6 col-lg"><div class="vct-card vct-info">
+        <div class="col-6 col-lg"><div class="vct-card vct-info">
             <span class="vct-icon vct-blue"><i class="fa-solid fa-phone"></i></span>
             <h2>{$LANG->getModule('card_hotline')}</h2>
             {foreach $HOTLINE as $item}<div><a href="tel:{$item.tel}">{$item.text}</a></div>{/foreach}
         </div></div>
         {/if}
         {if $EMAILS}
-        <div class="col-sm-6 col-lg"><div class="vct-card vct-info">
+        <div class="col-6 col-lg"><div class="vct-card vct-info">
             <span class="vct-icon vct-cyan"><i class="fa-regular fa-envelope"></i></span>
             <h2>{$LANG->getModule('card_email')}</h2>
             {foreach $EMAILS as $item}<div><a href="mailto:{$item}">{$item}</a></div>{/foreach}
         </div></div>
         {/if}
         {if $OFFICE}
-        <div class="col-sm-6 col-lg"><div class="vct-card vct-info">
+        <div class="col-6 col-lg"><div class="vct-card vct-info">
             <span class="vct-icon vct-green"><i class="fa-solid fa-location-dot"></i></span>
             <h2>{$LANG->getModule('card_office')}</h2>
             {foreach $OFFICE as $item}<div>{$item}</div>{/foreach}
         </div></div>
         {/if}
         {if $WORKTIME}
-        <div class="col-sm-6 col-lg"><div class="vct-card vct-info">
+        <div class="col-6 col-lg"><div class="vct-card vct-info">
             <span class="vct-icon vct-blue"><i class="fa-regular fa-clock"></i></span>
             <h2>{$LANG->getModule('card_time')}</h2>
             {foreach $WORKTIME as $item}<div>{$item}</div>{/foreach}
