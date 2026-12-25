@@ -17,6 +17,21 @@ if (!defined('NV_MAINFILE')) {
  * Danh sach modules
  */
 $installMods = [];
+$installMods['home'] = [
+    'custom_title' => $install_lang['modules']['home'],
+    'admin_title' => $install_lang['modules']['home_for_acp'],
+    'main_file' => 1,
+    'admin_file' => 1,
+    'groups_view' => '6',
+    'funcs' => [
+        'main' => [
+            'show_func' => 1,
+            'theme_default' => 'content'
+        ]
+    ],
+    'icon' => 'fa-solid fa-house'
+];
+
 $installMods['news'] = [
     'custom_title' => $install_lang['modules']['news'],
     'admin_title' => $install_lang['modules']['news_for_acp'],
@@ -404,7 +419,7 @@ if ($lang_data == 'vi') {
                     'bot_visible' => '1',
                     'groups_view' => '6',
                     'all_func' => 1,
-                    'config' => 'a:5:{s:12:"departmentid";i:1;s:5:"shows";a:4:{i:0;s:5:"phone";i:1;s:3:"fax";i:2;s:5:"email";i:3;s:5:"other";}s:11:"order_shows";a:4:{s:5:"phone";i:1;s:3:"fax";i:4;s:5:"email";i:2;s:5:"other";i:3;}s:11:"limit_shows";a:4:{s:5:"phone";i:1;s:3:"fax";i:0;s:5:"email";i:1;s:5:"other";i:0;}s:10:"show_clock";i:1;}'
+                    'config' => ''
                 ]
             ],
             'END_TOPBAR' => [
@@ -624,7 +639,7 @@ if ($lang_data == 'vi') {
                     'bot_visible' => '1',
                     'groups_view' => '6',
                     'all_func' => 1,
-                    'config' => 'a:5:{s:12:"departmentid";i:1;s:5:"shows";a:4:{i:0;s:5:"phone";i:1;s:3:"fax";i:2;s:5:"email";i:3;s:5:"other";}s:11:"order_shows";a:4:{s:5:"phone";i:1;s:3:"fax";i:4;s:5:"email";i:2;s:5:"other";i:3;}s:11:"limit_shows";a:4:{s:5:"phone";i:1;s:3:"fax";i:0;s:5:"email";i:1;s:5:"other";i:0;}s:10:"show_clock";i:1;}'
+                    'config' => ''
                 ]
             ],
             'END_TOPBAR' => [
@@ -876,7 +891,9 @@ foreach ($installMods as $mod_name => $vals) {
             $array_funcid[] = $func_id;
             !isset($array_funcid_mod[$mod_name]) && $array_funcid_mod[$mod_name] = [];
             $array_funcid_mod[$mod_name][$func_name] = $func_id;
-            if ($layout_default !== '' and !empty($func_vals['show_func'])) {
+            if ($mod_name == 'home') {
+                $theme_default[$func_id] = file_exists(NV_ROOTDIR . '/themes/default/layout/layout.home.tpl') ? 'home' : 'content';
+            } elseif ($layout_default !== '' and !empty($func_vals['show_func'])) {
                 $theme_default[$func_id] = $layout_default;
             } elseif (!empty($func_vals['theme_default'])) {
                 $theme_default[$func_id] = $func_vals['theme_default'];

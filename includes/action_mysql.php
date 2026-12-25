@@ -13,7 +13,7 @@ if (!defined('NV_MAINFILE')) {
     exit('Stop!!!');
 }
 
-define('NV_MODULE_SETUP_DEFAULT', 'users,inform,statistics,seek,news,contact,feeds,menu,comment,two-step-verification,myapi');
+define('NV_MODULE_SETUP_DEFAULT', 'users,inform,statistics,seek,home,news,contact,feeds,menu,comment,two-step-verification,myapi');
 
 /**
  * @param string $table_des
@@ -199,6 +199,7 @@ function nv_create_table_sys($lang, $init = [])
         title, module_file, module_data, module_upload, module_theme, custom_title, admin_title, set_time, main_file, admin_file,
         theme, mobile, description, keywords, groups_view, weight, act, admins, rss, sitemap, icon
     ) VALUES
+         ('home', 'home', 'home', 'home', 'home', 'Home', '', 1626512400, 1, 1, '', '', '', '', '0', 2, 1, '', 0, 1, 'fa-solid fa-house'),
          ('news', 'news', 'news', 'news', 'news', 'News', '', 1626512400, 1, 1, '', '', '', '', '0', 3, 1, '', 1, 1, 'fa-solid fa-newspaper'),
          ('users', 'users', 'users', 'users', 'users', 'Users', 'Users', 1626512400, 1, 1, '', '', '', '', '0', 4, 1, '', 0, 1, 'fa-solid fa-users'),
          ('inform', 'inform', 'inform', 'inform', 'inform', 'Inform', 'Inform', 1626512400, 1, 1, '', '', '', '', '0', 5, 1, '', 0, 1, 'fa-solid fa-bell'),
