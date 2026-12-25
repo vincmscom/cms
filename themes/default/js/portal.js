@@ -235,7 +235,7 @@
                 title: 'Cổng Thông Tin Điện Tử & Tạp Chí Trực Tuyến',
                 version: 'NukeViet 5.0',
                 price: 4500000,
-                accent: '#C81E1E',
+                accent: '#0757c2',
                 image: '',
                 included: ['Module News Pro + Tin đa phương tiện', 'Block Tab chuyên mục AJAX & Tin nóng', 'Tối ưu Google News & AMP tốc độ cao', 'Full Source Code + Data mẫu tin tức']
             },

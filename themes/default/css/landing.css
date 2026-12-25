@@ -6,14 +6,14 @@
 @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url(../webfonts/bvp-vietnamese-800.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 
 body.vl-body{background:#070b14}
-.vl{--vl-bg:#070b14;--vl-navy:#0c1220;--vl-line:rgba(255,255,255,.09);--vl-muted:#94a3b8;--vl-grad:linear-gradient(135deg,#38bdf8 0%,#00b4d8 35%,#10b981 75%,#00e676 100%);background:var(--vl-bg);color:#e2e8f0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.65;overflow-x:clip}
+.vl{--vl-bg:#070b14;--vl-navy:#0c1220;--vl-line:rgba(255,255,255,.09);--vl-muted:#94a3b8;--vl-grad:linear-gradient(135deg,#3aa9ff 0%,#06aed0 35%,#06c258 75%,#06c258 100%);background:var(--vl-bg);color:#e2e8f0;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.65;overflow-x:clip}
 .vl *{box-sizing:border-box}
 .vl h1,.vl h2,.vl h3{color:#fff;font-family:inherit;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0 0 .6em;text-transform:none}
 .vl h2{font-size:clamp(1.7rem,4vw,2.6rem)}
 .vl h3{font-size:1.15rem}
 .vl p{margin:0 0 1rem}
 .vl a{color:inherit;text-decoration:none}
-.vl a:focus-visible,.vl summary:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
+.vl a:focus-visible,.vl summary:focus-visible{outline:2px solid #3aa9ff;outline-offset:3px}
 .vl-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .vl-grad{background:var(--vl-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .vl-muted{color:var(--vl-muted)}
@@ -29,14 +29,14 @@ body.vl-body{background:#070b14}
 .vl-btn:hover{background:rgba(255,255,255,.1)}
 .vl-btn.vl-primary{border:0;background:var(--vl-grad);color:#070b14!important;font-weight:800}
 .vl-btn.vl-primary:hover{filter:brightness(1.08)}
-.vl-hero{text-align:center;padding:84px 0 72px;background:radial-gradient(ellipse 65% 45% at 50% -5%,rgba(14,165,233,.22),transparent 65%),radial-gradient(ellipse 45% 35% at 82% 18%,rgba(16,185,129,.16),transparent 65%)}
+.vl-hero{text-align:center;padding:84px 0 72px;background:radial-gradient(ellipse 65% 45% at 50% -5%,rgba(0,159,245,.22),transparent 65%),radial-gradient(ellipse 45% 35% at 82% 18%,rgba(6,194,88,.16),transparent 65%)}
 .vl-badge{display:inline-block;padding:6px 16px;border:1px solid var(--vl-line);border-radius:99px;font-size:.85rem;margin-bottom:28px}
 .vl h1{font-size:clamp(2.2rem,6vw,4.1rem);max-width:860px;margin:0 auto .4em}
 .vl-lead{max-width:640px;margin:0 auto 2rem!important;font-size:1.12rem;color:var(--vl-muted)}
 .vl-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .vl-scores{margin:56px auto 0;max-width:860px;border:1px solid var(--vl-line);border-radius:20px;background:var(--vl-navy);padding:26px}
 .vl-scores ul{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
-.vl-scores b{display:block;font-size:2.4rem;font-weight:800;color:#34d399;line-height:1.2}
+.vl-scores b{display:block;font-size:2.4rem;font-weight:800;color:#3fd989;line-height:1.2}
 .vl-scores small{display:block;margin-top:16px;color:var(--vl-muted)}
 .vl-sec{padding:80px 0;scroll-margin-top:68px}
 .vl-alt{background:var(--vl-navy);border-block:1px solid var(--vl-line)}
@@ -44,19 +44,19 @@ body.vl-body{background:#070b14}
 .vl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .vl-card{border:1px solid var(--vl-line);border-radius:20px;background:rgba(12,18,32,.85);padding:28px}
 .vl-alt .vl-card{background:var(--vl-bg)}
-.vl-card:hover{border-color:rgba(16,185,129,.4)}
+.vl-card:hover{border-color:rgba(6,194,88,.4)}
 .vl-card p{color:var(--vl-muted);font-size:.93rem;margin:0}
-.vl-card i.vl-ico{display:inline-flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;background:rgba(14,165,233,.14);color:#38bdf8;font-size:1.1rem;margin-bottom:18px}
+.vl-card i.vl-ico{display:inline-flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;background:rgba(0,159,245,.14);color:#3aa9ff;font-size:1.1rem;margin-bottom:18px}
 .vl-card ul{list-style:none;margin:0;padding:0;color:var(--vl-muted);font-size:.93rem}
 .vl-card li{margin-bottom:8px}
-.vl-tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:99px;background:rgba(16,185,129,.14);color:#34d399;margin-bottom:16px}
+.vl-tag{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 12px;border-radius:99px;background:rgba(6,194,88,.14);color:#3fd989;margin-bottom:16px}
 .vl-post time{display:block;font-size:.8rem;color:var(--vl-muted);margin-bottom:8px}
-.vl-post h3 a:hover{color:#38bdf8}
+.vl-post h3 a:hover{color:#3aa9ff}
 .vl-faq{max-width:780px}
 .vl-faq details{border:1px solid var(--vl-line);border-radius:16px;background:var(--vl-bg);margin-bottom:12px}
 .vl-faq summary{cursor:pointer;padding:18px 22px;font-weight:600;color:#fff}
 .vl-faq details p{padding:0 22px 18px;margin:0;color:var(--vl-muted)}
-.vl-cta{text-align:center;border:1px solid rgba(56,189,248,.35);border-radius:24px;padding:56px 24px;background:radial-gradient(ellipse at 50% 0,rgba(14,165,233,.2),transparent 70%),var(--vl-navy)}
+.vl-cta{text-align:center;border:1px solid rgba(58,169,255,.35);border-radius:24px;padding:56px 24px;background:radial-gradient(ellipse at 50% 0,rgba(0,159,245,.2),transparent 70%),var(--vl-navy)}
 .vl-footer{border-top:1px solid var(--vl-line);padding:36px 0 20px;font-size:.88rem;color:var(--vl-muted)}
 .vl-footer .vl-cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-bottom:20px}
 .vl-footer a:hover{color:#fff}

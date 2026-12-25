@@ -179,7 +179,7 @@ $module_emails[Emails::OAUTH_LEADER_ADD] = [
     'catid' => $catid,
     't' => 'Notification oauth is added to the account by the team leader',
     's' => 'Privacy Notice',
-    'c' => '{$greeting_user}<br /><br />We are informing you that a third party account <strong>{$oauth_name}</strong> has just been connected to your <strong>{$username}</strong> account by the group leader.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
+    'c' => '{$greeting_user}<br /><br />We are informing you that a third party account <strong>{$oauth_name}</strong> has just been connected to your <strong>{$username}</strong> account by the group leader.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
 ];
 $module_emails[Emails::OAUTH_SELF_ADD] = [
     'is_system' => $is_system,
@@ -188,7 +188,7 @@ $module_emails[Emails::OAUTH_SELF_ADD] = [
     'catid' => $catid,
     't' => 'Notification oauth is added to the account by the user themselves',
     's' => 'Privacy Notice',
-    'c' => '{$greeting_user}<br /><br />The third party account <strong>{$oauth_name}</strong> has just been connected to your <strong>{$username}</strong> account. If this was not your intention, please quickly remove it from your account by visiting the third party account management area.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
+    'c' => '{$greeting_user}<br /><br />The third party account <strong>{$oauth_name}</strong> has just been connected to your <strong>{$username}</strong> account. If this was not your intention, please quickly remove it from your account by visiting the third party account management area.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
 ];
 $module_emails[Emails::OAUTH_LEADER_DEL] = [
     'is_system' => $is_system,
@@ -197,7 +197,7 @@ $module_emails[Emails::OAUTH_LEADER_DEL] = [
     'catid' => $catid,
     't' => 'Notification oauth is removed to the account by the team leader',
     's' => 'Privacy Notice',
-    'c' => '{$greeting_user}<br /><br />We are informing you that the third party account <strong>{$oauth_name}</strong> has just been disconnected from your <strong>{$username}</strong> account by the group leader.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
+    'c' => '{$greeting_user}<br /><br />We are informing you that the third party account <strong>{$oauth_name}</strong> has just been disconnected from your <strong>{$username}</strong> account by the group leader.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
 ];
 $module_emails[Emails::OAUTH_SELF_DEL] = [
     'is_system' => $is_system,
@@ -206,7 +206,7 @@ $module_emails[Emails::OAUTH_SELF_DEL] = [
     'catid' => $catid,
     't' => 'Notification oauth is removed to the account by the user themselves',
     's' => 'Privacy Notice',
-    'c' => '{$greeting_user}<br /><br />The third-party account <strong>{$oauth_name}</strong> has just been disconnected from your <strong>{$username}</strong> account. If this is not your intention, please quickly contact the site administrator for help.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
+    'c' => '{$greeting_user}<br /><br />The third-party account <strong>{$oauth_name}</strong> has just been disconnected from your <strong>{$username}</strong> account. If this is not your intention, please quickly contact the site administrator for help.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
 ];
 $module_emails[Emails::OAUTH_VERIFY_EMAIL] = [
     'is_system' => $is_system,
@@ -242,7 +242,7 @@ $module_emails[Emails::OFF2S_BY_ADMIN] = [
     'catid' => $catid,
     't' => 'Notification to users that two-step authentication has been turned off by the administrator',
     's' => 'Privacy Notice',
-    'c' => '{$greeting_user}<br /><br />Your account has just had two-step authentication disabled by your administrator. We send you this email to inform you.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Manage two-step authentication</a>'
+    'c' => '{$greeting_user}<br /><br />Your account has just had two-step authentication disabled by your administrator. We send you this email to inform you.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Manage two-step authentication</a>'
 ];
 $module_emails[Emails::OAUTH_ADMIN_DEL] = [
     'is_system' => $is_system,
@@ -251,7 +251,7 @@ $module_emails[Emails::OAUTH_ADMIN_DEL] = [
     'catid' => $catid,
     't' => 'Notify users when administrators delete their third-party account',
     's' => 'Privacy Notice',
-    'c' => '{$greeting_user}<br /><br />We are informing you that the third party account <strong>{$oauth_name}</strong> has just been disconnected from your account by an administrator. We send you this email to inform you.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
+    'c' => '{$greeting_user}<br /><br />We are informing you that the third party account <strong>{$oauth_name}</strong> has just been disconnected from your account by an administrator. We send you this email to inform you.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
 ];
 $module_emails[Emails::OAUTH_TRUNCATE] = [
     'is_system' => $is_system,
@@ -260,7 +260,7 @@ $module_emails[Emails::OAUTH_TRUNCATE] = [
     'catid' => $catid,
     't' => 'Notify users when administrators delete all of their third-party accounts',
     's' => 'Privacy Notice',
-    'c' => '{$greeting_user}<br /><br />We inform you that all third party accounts have been disconnected from your account by an administrator.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
+    'c' => '{$greeting_user}<br /><br />We inform you that all third party accounts have been disconnected from your account by an administrator.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Third-party accounts Management</a>'
 ];
 $module_emails[Emails::REQUEST_RESET_EMAIL] = [
     'is_system' => $is_system,
@@ -349,7 +349,7 @@ $module_emails[Emails::DELETE_ACCOUNT_PENDING] = [
     'catid' => $catid,
     't' => 'Account scheduled for deletion notification email',
     's' => 'Your account has been scheduled for deletion',
-    'c' => '<p>{$greeting_user}</p> <p>Your account deletion request has been confirmed. Your account will be permanently deleted around <strong style="color: #111827;">{$action_time}</strong>.</p> <p>After deletion, all data and related services will be irreversible.</p> <div style="text-align: center; margin: 32px 0;"> <p style="color: #4b5563; margin-bottom: 16px;">If you change your mind, you can cancel this request at any time before the deadline above by clicking the button below and logging in again.</p> <a href="{$link}" style="display: inline-block; padding: 12px 32px; font-weight: bold; color: white; background-color: #2563eb; text-decoration: none; border-radius: 6px;">Cancel account deletion request</a> </div> <p>If you did not make this request, please click the link above to cancel the request or contact our support team immediately.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> This is a mandatory notification related to activity on your account. Please do not reply and ignore this email if you do not understand the content. </p>'
+    'c' => '<p>{$greeting_user}</p> <p>Your account deletion request has been confirmed. Your account will be permanently deleted around <strong style="color: #111827;">{$action_time}</strong>.</p> <p>After deletion, all data and related services will be irreversible.</p> <div style="text-align: center; margin: 32px 0;"> <p style="color: #4b5563; margin-bottom: 16px;">If you change your mind, you can cancel this request at any time before the deadline above by clicking the button below and logging in again.</p> <a href="{$link}" style="display: inline-block; padding: 12px 32px; font-weight: bold; color: white; background-color: #0757c2; text-decoration: none; border-radius: 6px;">Cancel account deletion request</a> </div> <p>If you did not make this request, please click the link above to cancel the request or contact our support team immediately.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> This is a mandatory notification related to activity on your account. Please do not reply and ignore this email if you do not understand the content. </p>'
 ];
 $module_emails[Emails::DELETE_ACCOUNT_CANCEL] = [
     'is_system' => $is_system,
@@ -358,7 +358,7 @@ $module_emails[Emails::DELETE_ACCOUNT_CANCEL] = [
     'catid' => $catid,
     't' => 'Account deletion request cancellation email',
     's' => 'Your account deletion request has been cancelled',
-    'c' => '<p>{$greeting_user}</p> <p>We confirm that your account deletion request has been successfully cancelled as per your request.</p> <p>Your account remains <strong>safe</strong> and operates normally. You can continue to use all our services without interruption.</p> <p>If you were not the one who performed this action, please <a href="{$pass_link}" style="color: #2563eb; font-weight: 600; text-decoration: none;">change your password</a> immediately and review <a href="{$link}" style="color: #2563eb; font-weight: 600; text-decoration: none;">recent login sessions</a> to protect your account.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> This is a mandatory notification related to activity on your account. Please do not reply and ignore this email if you do not understand the content. </p>'
+    'c' => '<p>{$greeting_user}</p> <p>We confirm that your account deletion request has been successfully cancelled as per your request.</p> <p>Your account remains <strong>safe</strong> and operates normally. You can continue to use all our services without interruption.</p> <p>If you were not the one who performed this action, please <a href="{$pass_link}" style="color: #0757c2; font-weight: 600; text-decoration: none;">change your password</a> immediately and review <a href="{$link}" style="color: #0757c2; font-weight: 600; text-decoration: none;">recent login sessions</a> to protect your account.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> This is a mandatory notification related to activity on your account. Please do not reply and ignore this email if you do not understand the content. </p>'
 ];
 $module_emails[Emails::DELETE_ACCOUNT_COMPLETED] = [
     'is_system' => $is_system,

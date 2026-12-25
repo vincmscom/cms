@@ -11,9 +11,9 @@
         <div class="vl-wrap">
             <a class="vl-logo" href="{$HOMEURL}">
                 <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                    <path d="M10 20h24l18 54c-3 8-11 10-17 2L10 20Z" fill="#0ea5e9"/>
-                    <path d="M41 78 72 28h18L55 84c-5 6-12 3-14-6Z" fill="#10b981"/>
-                    <path d="M62 12h12l-3 9H59zM79 5h11l-3 8H76z" fill="#00e676"/>
+                    <path d="M10 20h24l18 54c-3 8-11 10-17 2L10 20Z" fill="#009ff5"/>
+                    <path d="M41 78 72 28h18L55 84c-5 6-12 3-14-6Z" fill="#06c258"/>
+                    <path d="M62 12h12l-3 9H59zM79 5h11l-3 8H76z" fill="#06c258"/>
                 </svg>
                 <span>VIN<span class="vl-grad">CMS</span></span>
             </a>

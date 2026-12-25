@@ -179,7 +179,7 @@ $module_emails[Emails::OAUTH_LEADER_ADD] = [
     'catid' => $catid,
     't' => 'La notification oauth est ajoutée au compte par le chef d\'équipe',
     's' => 'Avis de confidentialité',
-    'c' => '{$greeting_user}<br /><br />Nous vous informons qu\'un compte tiers <strong>{$oauth_name}</strong> vient d\'être connecté à votre compte <strong>{$username}</strong> par le chef d\'équipe.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
+    'c' => '{$greeting_user}<br /><br />Nous vous informons qu\'un compte tiers <strong>{$oauth_name}</strong> vient d\'être connecté à votre compte <strong>{$username}</strong> par le chef d\'équipe.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
 ];
 $module_emails[Emails::OAUTH_SELF_ADD] = [
     'is_system' => $is_system,
@@ -188,7 +188,7 @@ $module_emails[Emails::OAUTH_SELF_ADD] = [
     'catid' => $catid,
     't' => 'La notification oauth est ajoutée au compte par l\'utilisateur lui-même',
     's' => 'Avis de confidentialité',
-    'c' => '{$greeting_user}<br /><br />Le compte tiers <strong>{$oauth_name}</strong> vient d\'être connecté à votre compte <strong>{$username}</strong>. Si ce n\'était pas votre intention, veuillez le supprimer rapidement de votre compte en vous rendant dans la zone de gestion des comptes tiers.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
+    'c' => '{$greeting_user}<br /><br />Le compte tiers <strong>{$oauth_name}</strong> vient d\'être connecté à votre compte <strong>{$username}</strong>. Si ce n\'était pas votre intention, veuillez le supprimer rapidement de votre compte en vous rendant dans la zone de gestion des comptes tiers.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
 ];
 $module_emails[Emails::OAUTH_LEADER_DEL] = [
     'is_system' => $is_system,
@@ -197,7 +197,7 @@ $module_emails[Emails::OAUTH_LEADER_DEL] = [
     'catid' => $catid,
     't' => 'La notification oauth est supprimée du compte par le chef d\'équipe',
     's' => 'Avis de confidentialité',
-    'c' => '{$greeting_user}<br /><br />Nous vous informons que le compte tiers <strong>{$oauth_name}</strong> vient d\'être déconnecté de votre compte <strong>{$username}</strong> par le chef d\'équipe.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
+    'c' => '{$greeting_user}<br /><br />Nous vous informons que le compte tiers <strong>{$oauth_name}</strong> vient d\'être déconnecté de votre compte <strong>{$username}</strong> par le chef d\'équipe.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
 ];
 $module_emails[Emails::OAUTH_SELF_DEL] = [
     'is_system' => $is_system,
@@ -206,7 +206,7 @@ $module_emails[Emails::OAUTH_SELF_DEL] = [
     'catid' => $catid,
     't' => 'La notification oauth est supprimée du compte par l\'utilisateur lui-même',
     's' => 'Avis de confidentialité',
-    'c' => '{$greeting_user}<br /><br />Le compte tiers <strong>{$oauth_name}</strong> vient d\'être déconnecté de votre compte <strong>{$username}</strong>. Si ce n\'est pas votre intention, veuillez contacter rapidement l\'administrateur du site pour obtenir de l\'aide.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
+    'c' => '{$greeting_user}<br /><br />Le compte tiers <strong>{$oauth_name}</strong> vient d\'être déconnecté de votre compte <strong>{$username}</strong>. Si ce n\'est pas votre intention, veuillez contacter rapidement l\'administrateur du site pour obtenir de l\'aide.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
 ];
 $module_emails[Emails::OAUTH_VERIFY_EMAIL] = [
     'is_system' => $is_system,
@@ -242,7 +242,7 @@ $module_emails[Emails::OFF2S_BY_ADMIN] = [
     'catid' => $catid,
     't' => 'Notification aux utilisateurs indiquant que l\'authentification en deux étapes a été désactivée par l\'administrateur',
     's' => 'Avis de confidentialité',
-    'c' => '{$greeting_user}<br /><br />Votre compte vient de voir l\'authentification en deux étapes désactivée par votre administrateur. Nous vous envoyons cet e-mail pour vous informer.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Gérer l\'authentification en deux étapes</a>'
+    'c' => '{$greeting_user}<br /><br />Votre compte vient de voir l\'authentification en deux étapes désactivée par votre administrateur. Nous vous envoyons cet e-mail pour vous informer.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Gérer l\'authentification en deux étapes</a>'
 ];
 $module_emails[Emails::OAUTH_ADMIN_DEL] = [
     'is_system' => $is_system,
@@ -251,7 +251,7 @@ $module_emails[Emails::OAUTH_ADMIN_DEL] = [
     'catid' => $catid,
     't' => 'Avertir les utilisateurs lorsque les administrateurs suppriment leur compte tiers',
     's' => 'Avis de confidentialité',
-    'c' => '{$greeting_user}<br /><br />Nous vous informons que le compte tiers <strong>{$oauth_name}</strong> vient d\'être déconnecté de votre compte par un administrateur.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
+    'c' => '{$greeting_user}<br /><br />Nous vous informons que le compte tiers <strong>{$oauth_name}</strong> vient d\'être déconnecté de votre compte par un administrateur.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
 ];
 $module_emails[Emails::OAUTH_TRUNCATE] = [
     'is_system' => $is_system,
@@ -260,7 +260,7 @@ $module_emails[Emails::OAUTH_TRUNCATE] = [
     'catid' => $catid,
     't' => 'Avertir les utilisateurs lorsque les administrateurs suppriment tous leurs comptes tiers',
     's' => 'Avis de confidentialité',
-    'c' => '{$greeting_user}<br /><br />Nous vous informons que tous les comptes tiers ont été déconnectés de votre compte par un administrateur.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
+    'c' => '{$greeting_user}<br /><br />Nous vous informons que tous les comptes tiers ont été déconnectés de votre compte par un administrateur.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Gérer les comptes tiers</a>'
 ];
 $module_emails[Emails::REQUEST_RESET_EMAIL] = [
     'is_system' => $is_system,
@@ -349,7 +349,7 @@ $module_emails[Emails::DELETE_ACCOUNT_PENDING] = [
     'catid' => $catid,
     't' => 'Notification de planification de suppression de compte',
     's' => 'Votre compte a été programmé pour suppression',
-    'c' => '<p>{$greeting_user}</p> <p>Votre demande de suppression de compte a été confirmée. Votre compte sera supprimé définitivement vers <strong style="color: #111827;">{$action_time}</strong>.</p> <p>Après suppression, toutes les données et services associés ne pourront pas être récupérés.</p> <div style="text-align: center; margin: 32px 0;"> <p style="color: #4b5563; margin-bottom: 16px;">Si vous changez d\'avis, vous pouvez annuler cette demande à tout moment avant l\'échéance en cliquant sur le bouton ci-dessous et en vous reconnectant.</p> <a href="{$link}" style="display: inline-block; padding: 12px 32px; font-weight: bold; color: white; background-color: #2563eb; text-decoration: none; border-radius: 6px;">Annuler la demande de suppression</a> </div> <p>Si vous n\'avez pas fait cette demande, veuillez cliquer sur le lien ci-dessus pour annuler la demande ou contacter immédiatement notre équipe de support.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Il s\'agit d\'une notification obligatoire concernant l\'activité de votre compte. Veuillez ne pas répondre et ignorer cet e-mail si vous ne comprenez pas le contenu. </p>'
+    'c' => '<p>{$greeting_user}</p> <p>Votre demande de suppression de compte a été confirmée. Votre compte sera supprimé définitivement vers <strong style="color: #111827;">{$action_time}</strong>.</p> <p>Après suppression, toutes les données et services associés ne pourront pas être récupérés.</p> <div style="text-align: center; margin: 32px 0;"> <p style="color: #4b5563; margin-bottom: 16px;">Si vous changez d\'avis, vous pouvez annuler cette demande à tout moment avant l\'échéance en cliquant sur le bouton ci-dessous et en vous reconnectant.</p> <a href="{$link}" style="display: inline-block; padding: 12px 32px; font-weight: bold; color: white; background-color: #0757c2; text-decoration: none; border-radius: 6px;">Annuler la demande de suppression</a> </div> <p>Si vous n\'avez pas fait cette demande, veuillez cliquer sur le lien ci-dessus pour annuler la demande ou contacter immédiatement notre équipe de support.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Il s\'agit d\'une notification obligatoire concernant l\'activité de votre compte. Veuillez ne pas répondre et ignorer cet e-mail si vous ne comprenez pas le contenu. </p>'
 ];
 $module_emails[Emails::DELETE_ACCOUNT_CANCEL] = [
     'is_system' => $is_system,
@@ -358,7 +358,7 @@ $module_emails[Emails::DELETE_ACCOUNT_CANCEL] = [
     'catid' => $catid,
     't' => 'Annulation de demande de suppression de compte',
     's' => 'Votre demande de suppression de compte a été annulée',
-    'c' => '<p>{$greeting_user}</p> <p>Nous confirmons que votre demande de suppression de compte a été annulée avec succès selon votre demande.</p> <p>Votre compte reste <strong>sécurisé</strong> et fonctionne normalement. Vous pouvez continuer à utiliser tous nos services sans interruption.</p> <p>Si vous n\'êtes pas la personne qui a effectué cette action, veuillez <a href="{$pass_link}" style="color: #2563eb; font-weight: 600; text-decoration: none;">changer immédiatement votre mot de passe</a> et consulter <a href="{$link}" style="color: #2563eb; font-weight: 600; text-decoration: none;">les sessions de connexion récentes</a> pour protéger votre compte.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Il s\'agit d\'une notification obligatoire concernant l\'activité de votre compte. Veuillez ne pas répondre et ignorer cet e-mail si vous ne comprenez pas le contenu. </p>'
+    'c' => '<p>{$greeting_user}</p> <p>Nous confirmons que votre demande de suppression de compte a été annulée avec succès selon votre demande.</p> <p>Votre compte reste <strong>sécurisé</strong> et fonctionne normalement. Vous pouvez continuer à utiliser tous nos services sans interruption.</p> <p>Si vous n\'êtes pas la personne qui a effectué cette action, veuillez <a href="{$pass_link}" style="color: #0757c2; font-weight: 600; text-decoration: none;">changer immédiatement votre mot de passe</a> et consulter <a href="{$link}" style="color: #0757c2; font-weight: 600; text-decoration: none;">les sessions de connexion récentes</a> pour protéger votre compte.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Il s\'agit d\'une notification obligatoire concernant l\'activité de votre compte. Veuillez ne pas répondre et ignorer cet e-mail si vous ne comprenez pas le contenu. </p>'
 ];
 $module_emails[Emails::DELETE_ACCOUNT_COMPLETED] = [
     'is_system' => $is_system,

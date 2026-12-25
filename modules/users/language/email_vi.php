@@ -179,7 +179,7 @@ $module_emails[Emails::OAUTH_LEADER_ADD] = [
     'catid' => $catid,
     't' => 'Thông báo oauth được thêm vào tài khoản bởi trưởng nhóm',
     's' => 'Thông báo bảo mật',
-    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được kết nối với tài khoản <strong>{$username}</strong> của bạn bởi trưởng nhóm.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
+    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được kết nối với tài khoản <strong>{$username}</strong> của bạn bởi trưởng nhóm.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
 ];
 $module_emails[Emails::OAUTH_SELF_ADD] = [
     'is_system' => $is_system,
@@ -188,7 +188,7 @@ $module_emails[Emails::OAUTH_SELF_ADD] = [
     'catid' => $catid,
     't' => 'Thông báo oauth được thêm vào tài khoản bởi chính người dùng',
     's' => 'Thông báo bảo mật',
-    'c' => '{$greeting_user}<br /><br />Tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được kết nối với tài khoản <strong>{$username}</strong> của bạn. Nếu đây không phải là chủ ý của bạn, vui lòng nhanh chóng xóa nó khỏi tài khoản của mình bằng cách truy cập vào khu vực quản lý tài khoản bên thứ ba.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
+    'c' => '{$greeting_user}<br /><br />Tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được kết nối với tài khoản <strong>{$username}</strong> của bạn. Nếu đây không phải là chủ ý của bạn, vui lòng nhanh chóng xóa nó khỏi tài khoản của mình bằng cách truy cập vào khu vực quản lý tài khoản bên thứ ba.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
 ];
 $module_emails[Emails::OAUTH_LEADER_DEL] = [
     'is_system' => $is_system,
@@ -197,7 +197,7 @@ $module_emails[Emails::OAUTH_LEADER_DEL] = [
     'catid' => $catid,
     't' => 'Thông báo oauth được xóa khỏi tài khoản bởi trưởng nhóm',
     's' => 'Thông báo bảo mật',
-    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được ngắt kết nối khỏi tài khoản <strong>{$username}</strong> của bạn bởi trưởng nhóm.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
+    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được ngắt kết nối khỏi tài khoản <strong>{$username}</strong> của bạn bởi trưởng nhóm.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
 ];
 $module_emails[Emails::OAUTH_SELF_DEL] = [
     'is_system' => $is_system,
@@ -206,7 +206,7 @@ $module_emails[Emails::OAUTH_SELF_DEL] = [
     'catid' => $catid,
     't' => 'Thông báo oauth được xóa khỏi tài khoản bởi chính người dùng',
     's' => 'Thông báo bảo mật',
-    'c' => '{$greeting_user}<br /><br />Tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được ngắt kết nối khỏi tài khoản <strong>{$username}</strong> của bạn. Nếu đây không phải là chủ ý của bạn, vui lòng nhanh chóng liên hệ với quản trị site để được giúp đỡ.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
+    'c' => '{$greeting_user}<br /><br />Tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được ngắt kết nối khỏi tài khoản <strong>{$username}</strong> của bạn. Nếu đây không phải là chủ ý của bạn, vui lòng nhanh chóng liên hệ với quản trị site để được giúp đỡ.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
 ];
 $module_emails[Emails::OAUTH_VERIFY_EMAIL] = [
     'is_system' => $is_system,
@@ -242,7 +242,7 @@ $module_emails[Emails::OFF2S_BY_ADMIN] = [
     'catid' => $catid,
     't' => 'Thông báo đến người dùng xác thực hai bước đã được quản trị tắt',
     's' => 'Thông báo bảo mật',
-    'c' => '{$greeting_user}<br /><br />Tài khoản của bạn vừa được tắt xác thực hai bước bởi quản trị viên. Chúng tôi gửi cho bạn email này để thông tin đến bạn.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Quản lý xác thực hai bước</a>'
+    'c' => '{$greeting_user}<br /><br />Tài khoản của bạn vừa được tắt xác thực hai bước bởi quản trị viên. Chúng tôi gửi cho bạn email này để thông tin đến bạn.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Quản lý xác thực hai bước</a>'
 ];
 $module_emails[Emails::OAUTH_ADMIN_DEL] = [
     'is_system' => $is_system,
@@ -251,7 +251,7 @@ $module_emails[Emails::OAUTH_ADMIN_DEL] = [
     'catid' => $catid,
     't' => 'Thông báo oauth được xóa khỏi tài khoản bởi quản trị',
     's' => 'Thông báo bảo mật',
-    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được ngắt kết nối khỏi tài khoản của bạn bởi quản trị viên.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
+    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tài khoản bên thứ ba <strong>{$oauth_name}</strong> vừa được ngắt kết nối khỏi tài khoản của bạn bởi quản trị viên.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
 ];
 $module_emails[Emails::OAUTH_TRUNCATE] = [
     'is_system' => $is_system,
@@ -260,7 +260,7 @@ $module_emails[Emails::OAUTH_TRUNCATE] = [
     'catid' => $catid,
     't' => 'Thông báo đến người dùng khi quản trị xóa tất cả Oauth của họ',
     's' => 'Thông báo bảo mật',
-    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tất cả các tài khoản bên thứ ba vừa được ngắt kết nối khỏi tài khoản của bạn bởi quản trị viên.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
+    'c' => '{$greeting_user}<br /><br />Chúng tôi thông tin đến bạn là tất cả các tài khoản bên thứ ba vừa được ngắt kết nối khỏi tài khoản của bạn bởi quản trị viên.<br /><br /><a href="{$link}" style="font-family:Roboto,RobotoDraft,Helvetica,Arial,sans-serif;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#0757c2;border-radius:5px;min-width:90px">Quản lý tài khoản bên thứ ba</a>'
 ];
 $module_emails[Emails::REQUEST_RESET_EMAIL] = [
     'is_system' => $is_system,
@@ -349,7 +349,7 @@ $module_emails[Emails::DELETE_ACCOUNT_PENDING] = [
     'catid' => $catid,
     't' => 'Email thông báo đã lên lịch xóa tài khoản',
     's' => 'Tài khoản của bạn đã được lên lịch để xóa',
-    'c' => '<p>{$greeting_user}</p> <p>Yêu cầu xóa tài khoản của bạn đã được xác nhận. Tài khoản của bạn sẽ bị xóa vĩnh viễn vào khoảng <strong style="color: #111827;">{$action_time}</strong>.</p> <p>Sau khi xóa, toàn bộ dữ liệu và dịch vụ liên quan sẽ không thể khôi phục.</p> <div style="text-align: center; margin: 32px 0;"> <p style="color: #4b5563; margin-bottom: 16px;">Nếu bạn đổi ý, bạn có thể hủy yêu cầu này bất kỳ lúc nào trước thời hạn trên bằng cách nhấp vào nút bên dưới và đăng nhập lại.</p> <a href="{$link}" style="display: inline-block; padding: 12px 32px; font-weight: bold; color: white; background-color: #2563eb; text-decoration: none; border-radius: 6px;">Hủy yêu cầu xóa tài khoản</a> </div> <p>Nếu bạn không thực hiện yêu cầu này, vui lòng nhấp vào liên kết bên trên để hủy yêu cầu hoặc liên hệ với bộ phận hỗ trợ của chúng tôi ngay lập tức.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Đây là thông báo bắt buộc liên quan đến hoạt động trên tài khoản của bạn. Vui lòng không trả lời và hãy bỏ qua email nếu bạn không hiểu nội dung. </p>'
+    'c' => '<p>{$greeting_user}</p> <p>Yêu cầu xóa tài khoản của bạn đã được xác nhận. Tài khoản của bạn sẽ bị xóa vĩnh viễn vào khoảng <strong style="color: #111827;">{$action_time}</strong>.</p> <p>Sau khi xóa, toàn bộ dữ liệu và dịch vụ liên quan sẽ không thể khôi phục.</p> <div style="text-align: center; margin: 32px 0;"> <p style="color: #4b5563; margin-bottom: 16px;">Nếu bạn đổi ý, bạn có thể hủy yêu cầu này bất kỳ lúc nào trước thời hạn trên bằng cách nhấp vào nút bên dưới và đăng nhập lại.</p> <a href="{$link}" style="display: inline-block; padding: 12px 32px; font-weight: bold; color: white; background-color: #0757c2; text-decoration: none; border-radius: 6px;">Hủy yêu cầu xóa tài khoản</a> </div> <p>Nếu bạn không thực hiện yêu cầu này, vui lòng nhấp vào liên kết bên trên để hủy yêu cầu hoặc liên hệ với bộ phận hỗ trợ của chúng tôi ngay lập tức.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Đây là thông báo bắt buộc liên quan đến hoạt động trên tài khoản của bạn. Vui lòng không trả lời và hãy bỏ qua email nếu bạn không hiểu nội dung. </p>'
 ];
 $module_emails[Emails::DELETE_ACCOUNT_CANCEL] = [
     'is_system' => $is_system,
@@ -358,7 +358,7 @@ $module_emails[Emails::DELETE_ACCOUNT_CANCEL] = [
     'catid' => $catid,
     't' => 'Email hủy yêu cầu xóa tài khoản',
     's' => 'Yêu cầu xóa tài khoản của bạn đã được hủy',
-    'c' => '<p>{$greeting_user}</p> <p>Chúng tôi xác nhận rằng yêu cầu xóa tài khoản của bạn đã được hủy thành công theo yêu cầu của bạn.</p> <p>Tài khoản của bạn vẫn <strong>an toàn</strong> và hoạt động bình thường. Bạn có thể tiếp tục sử dụng tất cả các dịch vụ của chúng tôi mà không bị gián đoạn.</p> <p>Nếu bạn không phải là người thực hiện hành động này, vui lòng <a href="{$pass_link}" style="color: #2563eb; font-weight: 600; text-decoration: none;">thay đổi mật khẩu</a> ngay lập tức và xem lại <a href="{$link}" style="color: #2563eb; font-weight: 600; text-decoration: none;">các phiên đăng nhập gần đây</a> để bảo vệ tài khoản của bạn.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Đây là thông báo bắt buộc liên quan đến hoạt động trên tài khoản của bạn. Vui lòng không trả lời và hãy bỏ qua email nếu bạn không hiểu nội dung. </p>'
+    'c' => '<p>{$greeting_user}</p> <p>Chúng tôi xác nhận rằng yêu cầu xóa tài khoản của bạn đã được hủy thành công theo yêu cầu của bạn.</p> <p>Tài khoản của bạn vẫn <strong>an toàn</strong> và hoạt động bình thường. Bạn có thể tiếp tục sử dụng tất cả các dịch vụ của chúng tôi mà không bị gián đoạn.</p> <p>Nếu bạn không phải là người thực hiện hành động này, vui lòng <a href="{$pass_link}" style="color: #0757c2; font-weight: 600; text-decoration: none;">thay đổi mật khẩu</a> ngay lập tức và xem lại <a href="{$link}" style="color: #0757c2; font-weight: 600; text-decoration: none;">các phiên đăng nhập gần đây</a> để bảo vệ tài khoản của bạn.</p> <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; font-style: italic; margin-bottom: 0px;"> Đây là thông báo bắt buộc liên quan đến hoạt động trên tài khoản của bạn. Vui lòng không trả lời và hãy bỏ qua email nếu bạn không hiểu nội dung. </p>'
 ];
 $module_emails[Emails::DELETE_ACCOUNT_COMPLETED] = [
     'is_system' => $is_system,
