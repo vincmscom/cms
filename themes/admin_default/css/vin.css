@@ -162,3 +162,18 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 .vin-content .widget .card-body>.d-flex:has(.couter-icon){flex-direction:column-reverse;align-items:flex-start;gap:14px}
 .vin-content .widget .couter-icon>span{width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--tone,#0757c2)}
 .vin-content .widget .couter-icon i{font-size:22px}
+/* Trang dang nhap quan tri */
+.vin-login-box{display:flex;width:100%;max-width:860px;margin:16px;border-radius:18px;overflow:hidden;background:var(--vin-card);box-shadow:0 24px 60px -20px rgba(17,30,64,.3)}
+.vin-login-brand{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:48px 40px;color:#fff;background:radial-gradient(circle at 12% 12%,rgba(0,159,245,.4),transparent 55%),radial-gradient(circle at 90% 95%,rgba(6,194,88,.38),transparent 55%),#111e40}
+.vin-login-brand img{max-width:100%;height:auto}
+.vin-login-site{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.vin-login-brand .vin-gradient-bar{width:72px;border-radius:2px}
+.vin-login .card-login{flex:none;width:420px;max-width:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--vin-card)}
+.vin-login .login-header{background:transparent;color:var(--vin-text);padding:32px 32px 0}
+.vin-login .login-header i{color:var(--vin-blue);margin-inline-end:6px}
+.vin-login .card-body{padding:20px 32px 24px}
+.vin-login .form-control{min-height:44px}
+.vin-login .btn-primary{min-height:44px;font-weight:600}
+.vin-login .card-footer{padding:12px 32px;border-color:var(--vin-line);border-radius:0}
+@media (max-width:767.98px){.vin-login-box{flex-direction:column;max-width:420px}.vin-login-brand{align-items:center;text-align:center;gap:10px;padding:24px}.vin-login-brand img{width:170px}.vin-login-brand .vin-gradient-bar{display:none}.vin-login .card-login{width:100%}.vin-login .login-header{padding:24px 20px 0}.vin-login .card-body{padding:16px 20px 20px}.vin-login .card-footer{padding:12px 20px}}
+.vin-login .login-box{width:auto;max-width:none}

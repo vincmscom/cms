@@ -1,10 +1,15 @@
 {include file='header.tpl'}
-<div class="login-page bg-body-tertiary">
+<div class="login-page vin-login bg-body-tertiary">
     <div class="d-flex flex-column min-vh-100">
         <div class="flex-shrink-1 flex-grow-1 d-flex justify-content-center align-items-center">
-            <div>
+            <div class="vin-login-box">
+                <div class="vin-login-brand">
+                    <img src="{$smarty.const.NV_BASE_SITEURL}{$smarty.const.NV_ASSETS_DIR}/images/bg-dark.logo.svg" alt="VinCMS" width="220">
+                    <div class="vin-login-site">{$GCONFIG.site_name}</div>
+                    <div class="vin-gradient-bar"></div>
+                </div>
                 <div class="card card-login">
-                    <div class="login-header card-header text-center fw-medium fs-4 text-bg-primary border-bottom-0">
+                    <div class="login-header card-header fw-semibold fs-4 border-bottom-0">
                         {if empty($PRE_DATA)}
                         <i class="fa-solid fa-right-to-bracket"></i> {$LANG->getGlobal('adminlogin')}
                         {else}
