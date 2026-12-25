@@ -1,0 +1,3 @@
+VinCMS (https://vincms.com) được phát triển từ NukeViet CMS 5.0 Develop.
+NukeViet: Copyright (C) 2009-2026 VINADES.,JSC. https://nukeviet.vn
+Phát hành theo giấy phép GNU General Public License phiên bản 2 hoặc mới hơn, xem LICENSE.txt.

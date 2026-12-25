@@ -1,0 +1,31 @@
+{
+    "info": {
+        "name": "news_latest",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "numrow": 5,
+        "showimage": 1
+    },
+    "datafunction": "nv_block_config_news_latest",
+    "submitfunction": "nv_block_config_news_latest_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Bài viết mới"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Latest articles"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Derniers articles"
+            }
+        }
+    }
+}

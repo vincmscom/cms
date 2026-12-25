@@ -1,0 +1,32 @@
+{
+    "info": {
+        "name": "news_popular",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "numrow": 5,
+        "showimage": 1,
+        "days": 30
+    },
+    "datafunction": "nv_block_config_news_popular",
+    "submitfunction": "nv_block_config_news_popular_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Bài xem nhiều"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Most viewed"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Les plus lus"
+            }
+        }
+    }
+}

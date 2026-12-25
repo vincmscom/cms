@@ -1,0 +1,164 @@
+/* VinCMS: khung quản trị. Phủ lên nv.style.css của admin_default để các trang module vẫn hiển thị đúng */
+:root{--vin-blue:#0757c2;--vin-green:#00b85c;--vin-bg:#f4f6fa;--vin-card:#fff;--vin-line:#e4e8ef;--vin-text:#1b2433;--vin-muted:#667085;--vin-hover:#f1f5fb;--vin-active:#e8f0fc;--vin-active-text:#0757c2;--vin-side:312px;--vin-top:60px}
+[data-bs-theme=dark]{--vin-bg:#0e131b;--vin-card:#161d28;--vin-line:#27313f;--vin-text:#e6eaf1;--vin-muted:#98a3b3;--vin-hover:#1d2634;--vin-active:#16294a;--vin-active-text:#8ebbff;--bs-body-bg:#161d28;--bs-border-color:#27313f}
+html,body{background:var(--vin-bg)}
+body{padding:0!important;color:var(--vin-text)}
+.vin-app{min-height:100vh}
+.vin-side{position:fixed;inset-block:0;inset-inline-start:0;width:var(--vin-side);background:var(--vin-card);border-inline-end:1px solid var(--vin-line);display:flex;flex-direction:column;z-index:1040;transition:width .2s,transform .2s}
+.vin-brand{height:var(--vin-top);flex:none;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--vin-line)}
+.vin-brand img{max-height:34px;max-width:100%}
+.vin-logo-dark,.vin-logo-mini,[data-bs-theme=dark] .vin-logo-light{display:none}
+[data-bs-theme=dark] .vin-logo-dark{display:block}
+.vin-nav{overflow-y:auto;padding:12px 10px 24px;flex:1;scrollbar-width:thin}
+.vin-section{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--vin-muted);padding:16px 12px 6px}
+.vin-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--vin-text);text-decoration:none;cursor:pointer;list-style:none;position:relative}
+.vin-item::-webkit-details-marker{display:none}
+.vin-item>i:first-child{color:var(--vin-muted);width:18px;text-align:center}
+.vin-item>span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vin-item:hover{background:var(--vin-hover);color:var(--vin-text)}
+a.vin-item.active,.vin-group.active>.vin-item{background:var(--vin-active);color:var(--vin-active-text);font-weight:500}
+a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child{color:var(--vin-green)}
+.vin-caret{font-size:10px;transition:transform .15s;color:var(--vin-muted)}
+details[open]>summary .vin-caret{transform:rotate(90deg)}
+.vin-sub{margin:2px 0 6px 21px;border-inline-start:1px solid var(--vin-line);padding-inline-start:10px}
+.vin-sub a,.vin-sub-title{display:block;padding:6px 10px;border-radius:6px;color:var(--vin-muted);text-decoration:none;font-size:13.5px}
+.vin-sub-title{font-weight:600}
+.vin-sub a:hover{background:var(--vin-hover);color:var(--vin-text)}
+.vin-sub a.active{color:var(--vin-active-text);font-weight:600}
+.vin-sub a.vin-sub2{padding-inline-start:22px}
+.vin-main{margin-inline-start:var(--vin-side);min-height:100vh;display:flex;flex-direction:column;transition:margin .2s}
+.vin-top{position:sticky;top:0;height:var(--vin-top);display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--vin-card);border-bottom:1px solid var(--vin-line);z-index:1030}
+.vin-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--vin-muted);font-size:17px;text-decoration:none;flex:none}
+.vin-btn:hover{background:var(--vin-hover);color:var(--vin-text)}
+.vin-moon{display:inline-block}.vin-sun{display:none}
+[data-bs-theme=dark] .vin-moon{display:none}[data-bs-theme=dark] .vin-sun{display:inline-block}
+.vin-search{display:flex;align-items:center;gap:10px;flex:0 1 420px;min-width:0;height:38px;padding:0 12px;border:1px solid var(--vin-line);border-radius:10px;background:var(--vin-bg);color:var(--vin-muted);text-align:start}
+.vin-search span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vin-search kbd{background:var(--vin-card);color:var(--vin-muted);border:1px solid var(--vin-line);font-size:11px}
+.vin-actions{margin-inline-start:auto;display:flex;align-items:center;gap:4px}
+.vin-actions .main-icons>ul>li>a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;color:var(--vin-muted);font-size:17px!important;position:relative}
+.vin-actions .admin-info{margin-inline-start:8px;position:relative}
+.vin-actions .admin-icon img,.vin-actions .admin-icon .avatar-letters{width:36px;height:36px;border-radius:50%}
+.vin-actions .admin-icon .avatar-letters{display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.vin-actions .admin-icon i{font-size:32px;color:var(--vin-blue)}
+.vin-actions .admin-info>.dropdown-menu{inset-inline-end:0;inset-inline-start:auto;width:320px;max-width:calc(100vw - 24px);list-style:none;padding-block:12px}
+.vin-main .main-content{margin:0!important;padding:0!important;flex:1;min-height:0;background:transparent}
+.vin-crumbs{padding:20px 24px 0;background:transparent!important;border:0!important;position:static!important;height:auto!important}
+.vin-crumbs .page-title{font-size:22px;font-weight:600}
+.vin-content{padding:20px 24px}
+.vin-main .site-footer{position:static!important;margin:0!important;left:auto!important;right:auto!important;width:auto!important;padding:14px 24px;border-color:var(--vin-line)!important;background:transparent;color:var(--vin-muted)}
+.vin-content .card{background:var(--vin-card);border-color:var(--vin-line);border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.vin-content .btn{border-radius:8px}
+.vin-content .form-control,.vin-content .form-select{border-radius:8px}
+.vin-content .widget .fa-4x,.vin-content .widget .fa-3x,.vin-content .widget .fa-5x{color:var(--vin-green)!important}
+.vin-content .widget .bg-body-tertiary{background:var(--vin-hover)!important}
+.vin-warn{background:var(--vin-card);border:1px solid var(--vin-line);border-inline-start:4px solid #f0a020;border-radius:10px}
+.vin-warn summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
+.vin-warn summary::-webkit-details-marker{display:none}
+.vin-warn summary>i:first-child{color:#f0a020}
+.vin-warn .vin-caret{margin-inline-start:auto}
+.vin-warn li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--vin-line)}
+.vin-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.vin-overlay{display:none}
+.vin-palette{position:fixed;inset:0;z-index:1060;background:rgba(8,14,26,.55);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
+.vin-palette[hidden],.vin-results a[hidden],.vin-empty[hidden]{display:none}
+.vin-palette-box{width:560px;max-width:100%;background:var(--vin-card);border:1px solid var(--vin-line);border-radius:14px;overflow:hidden}
+.vin-palette input{width:100%;border:0;border-bottom:1px solid var(--vin-line);background:transparent;color:var(--vin-text);padding:16px 18px;font-size:16px;outline:0}
+.vin-results{max-height:55vh;overflow-y:auto;padding:6px}
+.vin-results a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;color:var(--vin-text);text-decoration:none}
+.vin-results a small{color:var(--vin-muted);white-space:nowrap}
+.vin-results a:hover,.vin-results a.selected{background:var(--vin-active);color:var(--vin-active-text)}
+.vin-empty{padding:18px;color:var(--vin-muted)}
+@media (min-width:992px){
+.is-collapsed{--vin-side:68px}
+.is-collapsed .vin-item>span,.is-collapsed .vin-caret,.is-collapsed .vin-sub,.is-collapsed .vin-logo-light,.is-collapsed .vin-logo-dark{display:none!important}
+.is-collapsed .vin-logo-mini{display:block;margin:auto}
+.is-collapsed .vin-brand{padding:0 8px}
+.is-collapsed .vin-item{justify-content:center}
+.is-collapsed .vin-section{font-size:0;padding:0;margin:8px 12px;border-top:1px solid var(--vin-line)}
+}
+@media (max-width:991.98px){
+.vin-side{transform:translateX(-100%)}
+[dir=rtl] .vin-side{transform:translateX(100%)}
+.is-open .vin-side{transform:none}
+.is-open .vin-overlay{display:block;position:fixed;inset:0;background:rgba(8,14,26,.5);z-index:1035}
+.vin-main{margin-inline-start:0}
+}
+@media (max-width:575.98px){
+.vin-top{padding:0 8px;gap:4px}
+.vin-search{flex:0 0 38px;justify-content:center;padding:0;margin-inline-start:0}
+.vin-search span,.vin-search kbd{display:none}
+.vin-content,.vin-crumbs{padding-inline:12px}
+}
+
+/* Đợt 2: cột biểu tượng + cột menu, theo bố cục thẻ */
+.vin-side{flex-direction:row;inset-block:12px;inset-inline-start:12px;border:1px solid var(--vin-line);border-radius:16px;overflow:hidden}
+.vin-rail{width:64px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-inline-end:1px solid var(--vin-line)}
+.vin-mark img{width:36px;height:36px;object-fit:contain}
+.vin-rail-list{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding-top:10px}
+.vin-rail hr{width:28px;margin:4px 0;border-color:var(--vin-line);opacity:1;flex:none}
+.vin-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--vin-muted);font-size:17px;text-decoration:none}
+.vin-ico:hover{background:var(--vin-hover);color:var(--vin-text)}
+.vin-ico.active{background:var(--vin-active);color:var(--vin-active-text);box-shadow:inset -3px 0 0 var(--vin-green)}
+.vin-panel{flex:1;min-width:0;display:flex;flex-direction:column}
+.vin-brand{border:0}
+.vin-nav[hidden]{display:none}
+.vin-section{text-transform:none;letter-spacing:0;font-size:13px;color:var(--vin-text)}
+.vin-row{position:relative;display:flex;align-items:flex-start}
+.vin-row>a.vin-item,.vin-row>details{flex:1;min-width:0}
+a.vin-item.active,.vin-group.active>.vin-item{background:linear-gradient(90deg,#0757c2,#0a8fb8 70%,#00a95a);color:#fff}
+a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-group.active>.vin-item>.vin-caret{color:#fff}
+.vin-pin{position:absolute;inset-inline-end:30px;top:6px;width:26px;height:26px;border:0;background:transparent;color:var(--vin-muted);font-size:12px;opacity:0;border-radius:6px}
+.vin-pin.on{color:#f0a020}
+.vin-row:hover .vin-pin,.vin-pin:focus-visible{opacity:1}
+.vin-row:has(>a.vin-item.active)>.vin-pin,.vin-row:has(>.vin-group.active)>.vin-pin{color:#fff}
+@media (hover:none){.vin-pin{opacity:.7}}
+.vin-flat{margin:0;border:0;padding:0}
+.vin-flat a{padding:8px 12px;font-size:14px;color:var(--vin-text)}
+.vin-main{margin-inline-start:calc(var(--vin-side) + 12px)}
+.vin-top{background:var(--vin-bg);height:72px;border:0;margin:0 24px;padding:0;border-bottom:1px solid var(--vin-line)}
+.vin-search{background:var(--vin-card)}
+.vin-top .vin-actions .vin-btn,.vin-actions .main-icons>ul>li>a{border-radius:50%;background:var(--vin-card);border:1px solid var(--vin-line)}
+.vin-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:32px 36px;margin-bottom:24px;border-radius:14px;color:#fff;background:linear-gradient(115deg,#05408f,#0757c2 45%,#00b85c)}
+.vin-hero h2{color:#fff;font-size:26px;margin:0 0 4px}
+.vin-hero p{margin:0;opacity:.9}
+.vin-hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.vin-hero-btns a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:9px 20px;font-weight:500}
+.vin-hero-btns a:hover{background:rgba(255,255,255,.18)}
+.vin-tone-blue,.widget:has(.fa-newspaper){--tone:#0757c2}
+.vin-tone-green,.widget:has(.fa-user){--tone:#00a152}
+.vin-tone-amber,.widget:has(.fa-phone){--tone:#d98200}
+.vin-tone-violet,.widget:has(.fa-comments){--tone:#6d4ad6}
+.vin-content .widget:has(.couter-icon){background:linear-gradient(180deg,color-mix(in srgb,var(--tone,#0757c2) 22%,var(--vin-card)),var(--vin-card) 85%)}
+.vin-content .widget .couter-icon>span{background:var(--vin-card)!important}
+.vin-content .widget .couter-icon i{color:var(--tone,#0757c2)!important}
+.vin-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:24px}
+.vin-quick a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;border:1px solid var(--vin-line);text-decoration:none;color:var(--vin-text);background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 24%,var(--vin-card)),var(--vin-card))}
+.vin-quick a:hover{border-color:var(--tone)}
+.vin-quick i{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--vin-card);color:var(--tone);font-size:18px}
+.vin-quick span{color:var(--vin-muted);font-size:13.5px}
+.vin-recent-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.vin-recent-head h5{margin:0}
+.vin-recent .table{--bs-table-bg:transparent}
+.vin-recent th,.vin-recent td{padding:12px 20px}
+@media (min-width:992px){
+.is-collapsed{--vin-side:66px}
+.is-collapsed .vin-panel{display:none}
+}
+@media (max-width:991.98px){
+.vin-side{inset-block:0;inset-inline-start:0;border-radius:0;width:min(312px,88vw)}
+.vin-main{margin-inline-start:0}
+}
+@media (max-width:575.98px){.vin-top{margin:0 10px}.vin-hero{padding:22px 20px}.vin-quick{gap:12px}}
+.vin-hero{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;justify-content:center;min-height:240px}
+.vin-hero>*{position:relative;z-index:1}
+.vin-hero h2{font-size:32px}
+.vin-hero-btns a{display:flex;align-items:center;gap:10px;padding:6px 22px 6px 6px}
+.vin-hero-btns a i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#0757c2}
+.vin-hero>.vin-hero-art{position:absolute;z-index:0;inset-block:0;inset-inline-end:28px;display:flex;align-items:center;gap:16px}
+.vin-hero-art i{width:130px;height:160px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:52px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+.vin-hero-art i:nth-child(2){height:200px}
+@media (max-width:1199.98px){.vin-hero>.vin-hero-art{display:none}}
+.vin-content .widget .card-body>.d-flex:has(.couter-icon){flex-direction:column-reverse;align-items:flex-start;gap:14px}
+.vin-content .widget .couter-icon>span{width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--tone,#0757c2)}
+.vin-content .widget .couter-icon i{font-size:22px}

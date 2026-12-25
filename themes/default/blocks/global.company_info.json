@@ -1,0 +1,42 @@
+{
+    "info": {
+        "name": "Config Company Info",
+        "author": "VINADES.,JSC",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "company_name": "VinCMS",
+        "company_sortname": "",
+        "company_regcode": "",
+        "company_regplace": "",
+        "company_licensenumber": "",
+        "company_responsibility": "",
+        "company_address": "Hồ Chí Minh, Việt Nam",
+        "company_showmap": "0",
+        "company_mapurl": "",
+        "company_phone": "0904999955",
+        "company_fax": "",
+        "company_email": "support@vincms.com",
+        "company_website": "https://vincms.com"
+    },
+    "datafunction": "nv_company_info_config",
+    "submitfunction": "nv_company_info_submit",
+    "i18n": {
+        "en": {
+            "info": {
+                "name": "Information about the governing entity"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Informations sur l'entité responsable"
+            }
+        },
+        "vi": {
+            "info": {
+                "name": "Thông tin về đơn vị chủ quản"
+            }
+        }
+    }
+}

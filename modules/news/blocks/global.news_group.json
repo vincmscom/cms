@@ -1,0 +1,32 @@
+{
+    "info": {
+        "name": "news_group",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "numrow": 5,
+        "showimage": 1,
+        "gid": 0
+    },
+    "datafunction": "nv_block_config_news_group",
+    "submitfunction": "nv_block_config_news_group_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Bài theo nhóm tin"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Articles by group"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Articles par groupe"
+            }
+        }
+    }
+}

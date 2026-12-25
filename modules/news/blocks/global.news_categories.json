@@ -1,0 +1,30 @@
+{
+    "info": {
+        "name": "news_categories",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title_length": 0
+    },
+    "datafunction": "nv_block_config_news_categories",
+    "submitfunction": "nv_block_config_news_categories_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Danh mục chuyên mục"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Category list"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Liste des catégories"
+            }
+        }
+    }
+}
