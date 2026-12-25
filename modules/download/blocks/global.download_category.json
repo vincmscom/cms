@@ -1,0 +1,25 @@
+{
+    "info": {
+        "name": "download_category",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title_length": 0
+    },
+    "datafunction": "nv_block_config_download_category",
+    "submitfunction": "nv_block_config_download_category_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Danh mục tải về"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Download categories"
+            }
+        }
+    }
+}

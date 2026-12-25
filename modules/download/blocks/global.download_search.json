@@ -1,0 +1,23 @@
+{
+    "info": {
+        "name": "download_search",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {},
+    "datafunction": "",
+    "submitfunction": "",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Tìm kiếm tải về"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Download search"
+            }
+        }
+    }
+}

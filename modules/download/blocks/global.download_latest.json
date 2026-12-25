@@ -1,0 +1,26 @@
+{
+    "info": {
+        "name": "download_latest",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "numrow": 5,
+        "showimage": 1
+    },
+    "datafunction": "nv_block_config_download_latest",
+    "submitfunction": "nv_block_config_download_latest_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "File mới"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Latest files"
+            }
+        }
+    }
+}

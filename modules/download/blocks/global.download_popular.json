@@ -1,0 +1,26 @@
+{
+    "info": {
+        "name": "download_popular",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "numrow": 5,
+        "showimage": 1
+    },
+    "datafunction": "nv_block_config_download_popular",
+    "submitfunction": "nv_block_config_download_popular_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "File tải nhiều"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Popular files"
+            }
+        }
+    }
+}
