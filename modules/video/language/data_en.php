@@ -18,12 +18,12 @@ if (!defined('NV_ADMIN')) {
  */
 $sample_custom_title = 'Video';
 
-// [tên, mô tả]
+// [tên, mô tả, từ khóa của các video trong chuyên mục]
 $sample_cats = [
-    ['Discover Vietnam', 'Travel videos from YouTube.'],
-    ['Animation', 'Blender open movies from YouTube.'],
-    ['Guides & Training', 'Sample videos stored on your hosting.'],
-    ['News & Events', 'Seminars, sports days and ceremonies.']
+    ['Discover Vietnam', 'Travel videos from YouTube.', 'travel, Vietnam, culture'],
+    ['Animation', 'Blender open movies from YouTube.', 'animation, Blender, short film'],
+    ['Guides & Training', 'Sample videos stored on your hosting.', 'guide, training, skills'],
+    ['News & Events', 'Seminars, sports days and ceremonies.', 'events, news']
 ];
 
 $sample_groups = [

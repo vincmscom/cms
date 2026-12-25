@@ -19,7 +19,7 @@ if (!nv_function_exists('nv_block_news_categories')) {
         $tpl = new \NukeViet\Template\NVSmarty();
         $tpl->setTemplateDir($dir);
         $tpl->assign('LANG', $nv_Lang);
-        $tpl->assign('CONFIG', $data_block);
+        $tpl->assign('CONFIG', $data_block + ['title_length' => 0, 'showcount' => 1]);
 
         return $tpl->fetch('block.category.config.tpl');
     }
@@ -28,12 +28,15 @@ if (!nv_function_exists('nv_block_news_categories')) {
     {
         global $nv_Request;
 
-        return ['error' => [], 'config' => ['title_length' => $nv_Request->get_absint('config_title_length', 'post', 0)]];
+        return ['error' => [], 'config' => [
+            'title_length' => $nv_Request->get_absint('config_title_length', 'post', 0),
+            'showcount' => (int) $nv_Request->get_bool('config_showcount', 'post', false)
+        ]];
     }
 
     function nv_block_news_categories($block_config)
     {
-        global $site_mods;
+        global $db, $site_mods, $module_name, $catid;
 
         $module = $block_config['module'];
         if (!isset($site_mods[$module])) {
@@ -42,25 +45,40 @@ if (!nv_function_exists('nv_block_news_categories')) {
         require_once NV_ROOTDIR . '/modules/' . $site_mods[$module]['module_file'] . '/global.functions.php';
         $data = $site_mods[$module]['module_data'];
         $cats = [];
-        foreach (nv_news_categories($data, $module) as $catid => $cat) {
+        foreach (nv_news_categories($data, $module) as $_id => $cat) {
             if ($cat['status'] == 1) {
                 $cat['link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module . '&amp;' . NV_OP_VARIABLE . '=' . $cat['alias'];
-                $block_config['title_length'] and $cat['title'] = nv_clean60($cat['title'], $block_config['title_length']);
-                $cats[$catid] = $cat;
+                !empty($block_config['title_length']) and $cat['title'] = nv_clean60($cat['title'], $block_config['title_length']);
+                $cats[$_id] = $cat;
             }
         }
-        $items = nv_news_cat_tree($cats);
-        $file = 'block.category.tpl';
-        if (empty($items)) {
+        if (empty($cats)) {
             return '';
         }
-        [, $dir] = get_block_tpl_dir($file, true, $module);
-        $tpl = new \NukeViet\Template\NVSmarty();
-        $tpl->setTemplateDir($dir);
-        $tpl->assign('ITEMS', $items);
-        $tpl->assign('BCONFIG', $block_config);
+        $counts = $db->query('SELECT catid, COUNT(*) FROM ' . nv_news_table($data, 'rows') . ' WHERE status = 1 AND publtime <= ' . NV_CURRENTTIME . ' GROUP BY catid')->fetchAll(PDO::FETCH_KEY_PAIR);
+        $current = ($module_name == $module and !empty($catid)) ? (int) $catid : 0;
 
-        return $tpl->fetch($file);
+        // Dựng cây: số bài gồm cả chuyên mục con, mở sẵn nhánh đang xem
+        $build = function ($parentid, $lev) use (&$build, $cats, $counts, $current) {
+            $nodes = [];
+            foreach ($cats as $_id => $cat) {
+                if ($cat['parentid'] == $parentid and $lev < 5) {
+                    $children = $build($_id, $lev + 1);
+                    $nodes[] = [
+                        'title' => $cat['title'],
+                        'link' => $cat['link'],
+                        'active' => $_id == $current,
+                        'open' => $_id == $current or !empty(array_filter($children, fn($n) => $n['open'])),
+                        'num' => (int) ($counts[$_id] ?? 0) + array_sum(array_column($children, 'num')),
+                        'children' => $children
+                    ];
+                }
+            }
+
+            return $nodes;
+        };
+
+        return nv_news_block_fetch($module, 'block.category.tpl', ['ITEMS' => $build(0, 0), 'SHOWCOUNT' => (int) ($block_config['showcount'] ?? 1)]);
     }
 }
 

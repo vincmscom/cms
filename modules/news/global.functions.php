@@ -13,6 +13,19 @@ if (!defined('NV_MAINFILE')) {
 // Kiểu hiển thị trang chủ: danh sách, lưới, theo chuyên mục
 const NV_NEWS_HOME_VIEWS = ['list', 'grid', 'cat'];
 
+// Màu chủ đạo, tỉ lệ ảnh, các mục có thể bật tắt
+const NV_NEWS_COLORS = ['green', 'blue'];
+const NV_NEWS_RATIOS = ['16x9', '4x3', '3x2'];
+const NV_NEWS_SHOWS = ['date' => 1, 'views' => 0, 'summary' => 1, 'cat' => 1, 'author' => 1];
+// Kiểu trang chuyên mục: 0 danh sách (mặc định), 1 lưới, 2 danh sách, 3 chia theo chuyên mục con
+const NV_NEWS_CAT_VIEWS = [0 => 'list', 1 => 'grid', 2 => 'list', 3 => 'sub'];
+// Số kiểu bố cục chuyên mục ở trang chủ
+const NV_NEWS_STYLES = 6;
+
+// Nguồn tin và kiểu hiển thị của block Khối tin
+const NV_NEWS_BOX_SOURCES = ['latest', 'popular', 'group', 'cat'];
+const NV_NEWS_BOX_STYLES = ['list', 'split', 'center', 'timeline', 'big'];
+
 const NV_NEWS_RESERVED = ['tag', 'groups', 'sitemap', 'search', 'rss', 'detail', 'viewcat', 'main'];
 
 /**
@@ -182,6 +195,101 @@ function nv_news_save_tags($module_data, $id, $keywords, $lang = NV_LANG_DATA)
 }
 
 /**
+ * Tuỳ chọn hiển thị đã kiểm tra hợp lệ
+ */
+function nv_news_display(array $config)
+{
+    $color = $config['color'] ?? '';
+    $ratio = $config['ratio'] ?? '';
+    $display = [
+        'color' => in_array($color, NV_NEWS_COLORS, true) ? $color : 'green',
+        'ratio' => in_array($ratio, NV_NEWS_RATIOS, true) ? $ratio : '16x9',
+        'columns' => max(2, min(4, (int) ($config['columns'] ?? 3)))
+    ];
+    foreach (NV_NEWS_SHOWS as $key => $default) {
+        $display[$key] = (int) ($config['show_' . $key] ?? $default);
+    }
+
+    return $display;
+}
+
+/**
+ * Chuyên mục gốc theo thứ tự ở trang chủ
+ */
+function nv_news_home_order(array $cats)
+{
+    $roots = array_filter($cats, fn($cat) => $cat['parentid'] == 0);
+    uasort($roots, fn($a, $b) => [$a['home_weight'] ?? 0, $a['weight']] <=> [$b['home_weight'] ?? 0, $b['weight']]);
+
+    return $roots;
+}
+
+/**
+ * Nạp CSS và JS của module (dùng được cả ở trang không thuộc module)
+ */
+function nv_news_assets()
+{
+    global $global_config, $my_head, $my_footer;
+
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $done = true;
+    foreach (['css', 'js'] as $type) {
+        $theme = theme_file_exists($global_config['module_theme'] . '/' . $type . '/vnews.' . $type) ? $global_config['module_theme'] : NV_DEFAULT_SITE_THEME;
+        $url = NV_STATIC_URL . 'themes/' . $theme . '/' . $type . '/vnews.' . $type . '?t=' . $global_config['timestamp'];
+        if ($type == 'css') {
+            $my_head .= '<link rel="stylesheet" href="' . $url . '">' . PHP_EOL;
+        } else {
+            $my_footer .= '<script src="' . $url . '"></script>' . PHP_EOL;
+        }
+    }
+}
+
+/**
+ * Dựng HTML một block của module, kèm CSS, JS
+ */
+function nv_news_block_fetch($module, $file, array $data)
+{
+    global $site_mods, $module_config, $nv_Lang;
+
+    nv_news_assets();
+    $nv_Lang->loadModule($site_mods[$module]['module_file'], false, true);
+
+    [, $dir] = get_block_tpl_dir($file, true, $module);
+    $tpl = new \NukeViet\Template\NVSmarty();
+    $tpl->setTemplateDir($dir);
+    $tpl->assign('LANG', $nv_Lang);
+    $tpl->assign('D', nv_news_display($module_config[$module] ?? []));
+    foreach ($data as $key => $value) {
+        $tpl->assign($key, $value);
+    }
+    $html = $tpl->fetch($file);
+    $nv_Lang->changeLang();
+
+    return $html;
+}
+
+/**
+ * Trang cấu hình một block
+ */
+function nv_news_block_config($module, $file, array $data)
+{
+    global $nv_Lang;
+
+    [, $dir] = get_block_tpl_dir($file, true, $module);
+    $tpl = new \NukeViet\Template\NVSmarty();
+    $tpl->setTemplateDir($dir);
+    $tpl->assign('LANG', $nv_Lang);
+    foreach ($data as $key => $value) {
+        $tpl->assign($key, $value);
+    }
+
+    return $tpl->fetch($file);
+}
+
+/**
  * Địa chỉ một bài viết (chưa rewrite)
  */
 function nv_news_link($module_name, $catalias, $alias, $id)
@@ -248,6 +356,10 @@ function nv_news_query($module_data, $module_name, $module_upload, array $opt = 
         $row['image'] = nv_news_image($module_upload, $row['image'], 't');
         $row['imagealt'] = $row['imagealt'] ?: $row['title'];
         $row['date'] = nv_date_format(1, $row['publtime']);
+        $row['views'] = number_format((int) $row['hitstotal'], 0, ',', '.');
+        $row['cat_link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $cats[$row['catid']]['alias'];
+        // Mốc giờ cho dòng thời gian: trong ngày chỉ hiện giờ
+        $row['time'] = date(date('Ymd', $row['publtime']) == date('Ymd', NV_CURRENTTIME) ? 'H:i' : 'd/m H:i', $row['publtime']);
         $items[] = $row;
     }
 

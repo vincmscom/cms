@@ -34,7 +34,8 @@ if ($nv_Request->isset_request('checkss', 'post')) {
             'description' => $nv_Request->get_title('description', 'post', '', 500),
             'keywords' => $nv_Request->get_title('keywords', 'post', '', 250),
             'weight' => $nv_Request->get_int('weight', 'post', 0),
-            'status' => $nv_Request->get_int('status', 'post', 0) ? 1 : 0
+            'status' => $nv_Request->get_int('status', 'post', 0) ? 1 : 0,
+            'view_type' => max(0, min(3, $nv_Request->get_int('view_type', 'post', 0)))
         ];
         if ($data['title'] === '') {
             nv_news_reply('error', $nv_Lang->getModule('error_title'), ['input' => 'title']);
@@ -58,7 +59,7 @@ if ($nv_Request->isset_request('checkss', 'post')) {
 }
 
 $catid = $nv_Request->get_int('catid', 'get', 0);
-$edit = $cats[$catid] ?? ['catid' => 0, 'parentid' => 0, 'title' => '', 'alias' => '', 'description' => '', 'keywords' => '', 'weight' => 0, 'status' => 1];
+$edit = $cats[$catid] ?? ['catid' => 0, 'parentid' => 0, 'title' => '', 'alias' => '', 'description' => '', 'keywords' => '', 'weight' => 0, 'status' => 1, 'view_type' => 0];
 
 $page_title = $nv_Lang->getModule('categories');
 nv_news_admin_page('cat.tpl', ['CATS' => $cats, 'DATA' => $edit]);

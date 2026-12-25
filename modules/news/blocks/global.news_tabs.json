@@ -1,0 +1,32 @@
+{
+    "info": {
+        "name": "news_tabs",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "numrow": 5,
+        "days": 30,
+        "gid": 0
+    },
+    "datafunction": "nv_block_config_news_tabs",
+    "submitfunction": "nv_block_config_news_tabs_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Tin dạng tab"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "News tabs"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Actualités en onglets"
+            }
+        }
+    }
+}

@@ -70,8 +70,8 @@ foreach ($sample_groups as $i => [$title, $description]) {
 
 // Video. Nguồn là tên tệp trong thư mục sample (v01) hoặc mã video YouTube.
 // Ảnh đại diện của video YouTube do trình duyệt lấy thẳng từ YouTube, không tải về khi cài đặt
-$stmt = $db->prepare('INSERT INTO ' . $sample_table . '_rows (catid, admin_id, title, alias, source, source_id, source_url, filepath, ratio, duration, image, hometext, bodyhtml, allowed_comm, hitstotal, status, publtime, add_time)
-    VALUES (:catid, :admin_id, :title, :alias, :source, :source_id, :source_url, :filepath, :ratio, :duration, :image, :hometext, \'\', \'4\', 0, 1, :publtime, :add_time)');
+$stmt = $db->prepare('INSERT INTO ' . $sample_table . '_rows (catid, admin_id, title, alias, source, source_id, source_url, filepath, ratio, duration, image, hometext, bodyhtml, keywords, allowed_comm, hitstotal, status, publtime, add_time)
+    VALUES (:catid, :admin_id, :title, :alias, :source, :source_id, :source_url, :filepath, :ratio, :duration, :image, :hometext, \'\', :keywords, \'4\', 0, 1, :publtime, :add_time)');
 foreach ($sample_videos as $i => [$cat, $source, $title, $hometext, $duration, $ratio, $sample_in]) {
     $is_file = (bool) preg_match('/^v[0-9]{2}$/', $source);
     $time = NV_CURRENTTIME - $i * 5400 - 60;
@@ -88,6 +88,7 @@ foreach ($sample_videos as $i => [$cat, $source, $title, $hometext, $duration, $
         ':duration' => $duration,
         ':image' => $is_file ? $sample_dir . '/' . $source . '.jpg' : '',
         ':hometext' => nv_htmlspecialchars($hometext),
+        ':keywords' => nv_htmlspecialchars($sample_cats[$cat][2] ?? ''),
         ':publtime' => $time,
         ':add_time' => $time
     ]);

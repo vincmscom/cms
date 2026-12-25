@@ -113,6 +113,34 @@
         done();
     }
 
+    function frame(src, title) {
+        const el = document.createElement('iframe');
+        el.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture; web-share';
+        el.referrerPolicy = 'strict-origin-when-cross-origin';
+        el.allowFullscreen = true;
+        el.title = title;
+        el.src = src;
+        return el;
+    }
+
+    // Lựa chọn của người xem, trình duyệt chặn lưu thì dùng tạm trong trang
+    function pref(name, value) {
+        try {
+            if (value === undefined) {
+                return localStorage.getItem('nvv_' + name) === '1';
+            }
+            localStorage.setItem('nvv_' + name, value ? '1' : '0');
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function setWide(on) {
+        const box = document.querySelector('[data-nvv-detail]');
+        box.classList.toggle('is-wide', on);
+        box.querySelector('[data-toggle="nvv-wide"]').setAttribute('aria-pressed', on);
+    }
+
     // Phát video trong block, hết video trên hosting thì tự chuyển sang video kế tiếp
     function playItem(player, link) {
         player.querySelectorAll('.nvv-playlist li').forEach(li => li.classList.toggle('active', li === link.parentElement));
@@ -131,12 +159,7 @@
                 next && playItem(player, next.querySelector('a'));
             });
         } else {
-            el = document.createElement('iframe');
-            el.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-            el.referrerPolicy = 'strict-origin-when-cross-origin';
-            el.allowFullscreen = true;
-            el.title = title.textContent;
-            el.src = link.dataset.src;
+            el = frame(link.dataset.src, title.textContent);
         }
         player.querySelector('.nvv-screen').replaceChildren(el);
         // Trình duyệt chặn tự phát thì người xem bấm nút trên khung video
@@ -159,6 +182,18 @@
             remove(el);
         } else if ((el = hit('[data-toggle="nvv-start"]'))) {
             el.parentElement.querySelector('video').play();
+        } else if ((el = hit('[data-toggle="nvv-wide"]'))) {
+            const on = el.getAttribute('aria-pressed') !== 'true';
+            setWide(on);
+            pref('wide', on);
+        } else if ((el = hit('[data-toggle="nvv-text"]'))) {
+            const open = el.getAttribute('aria-expanded') !== 'true';
+            el.previousElementSibling.classList.toggle('is-short', !open);
+            el.setAttribute('aria-expanded', open);
+            el.textContent = open ? el.dataset.on : el.dataset.off;
+        } else if (!e.ctrlKey && !e.metaKey && !e.shiftKey && (el = hit('[data-toggle="nvv-embed"]'))) {
+            e.preventDefault();
+            el.replaceWith(frame(el.dataset.src, el.dataset.title));
         } else if ((el = hit('[data-nvv-find] [data-cat]'))) {
             const form = el.closest('form');
             form.elements.cat.value = el.dataset.cat;
@@ -192,7 +227,38 @@
         }
     });
 
-    // Nút phát lớn trên video của trang chi tiết ẩn đi khi video chạy
-    const big = document.querySelector('[data-toggle="nvv-start"]');
-    big && big.parentElement.querySelector('video').addEventListener('play', () => big.remove(), {once: true});
+    // Trang chi tiết
+    const detail = document.querySelector('[data-nvv-detail]');
+    if (detail) {
+        const video = detail.querySelector('.nvv-screen video');
+        const big = detail.querySelector('[data-toggle="nvv-start"]');
+        const next = detail.querySelector('[data-nvv-next]');
+        pref('wide') && setWide(true);
+
+        // Nút phát lớn ẩn đi khi video chạy
+        big && video.addEventListener('play', () => big.remove(), {once: true});
+
+        // Bài giới thiệu dài thì thu gọn
+        const text = detail.querySelector('[data-nvv-text]');
+        if (text && text.scrollHeight > 300) {
+            text.classList.add('is-short');
+            text.nextElementSibling.hidden = false;
+        }
+
+        // Hết video thì sang video tiếp theo. Dấu #play báo cho trang sau tự phát
+        if (next) {
+            next.checked = pref('next');
+            next.addEventListener('change', () => pref('next', next.checked));
+            video.addEventListener('ended', () => {
+                if (next.checked) {
+                    location.href = detail.dataset.next + '#play';
+                }
+            });
+        }
+        if (location.hash === '#play') {
+            history.replaceState(null, '', location.pathname + location.search);
+            // Trình duyệt chặn tự phát thì người xem bấm nút phát
+            video ? video.play().catch(() => {}) : detail.querySelector('[data-toggle="nvv-embed"]')?.click();
+        }
+    }
 })();

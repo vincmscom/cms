@@ -26,7 +26,7 @@ try {
     // Chưa cài lần nào
 }
 
-foreach (['cat', 'rows', 'content', 'groups', 'group_rows', 'tag_rows'] as $_t) {
+foreach (['cat', 'rows', 'content', 'groups', 'group_rows', 'tag_rows', 'ratings'] as $_t) {
     $sql_drop_module[] = 'DROP TABLE IF EXISTS ' . $prefix . '_' . $_t;
 }
 
@@ -56,6 +56,11 @@ $sql_create_module[] = 'CREATE TABLE ' . $prefix . "_cat (
  weight smallint unsigned NOT NULL DEFAULT '0',
  status tinyint unsigned NOT NULL DEFAULT '1',
  groups_view varchar(255) NOT NULL DEFAULT '6',
+ home_show tinyint unsigned NOT NULL DEFAULT '1',
+ home_weight smallint unsigned NOT NULL DEFAULT '0',
+ home_style tinyint unsigned NOT NULL DEFAULT '0',
+ home_num tinyint unsigned NOT NULL DEFAULT '0',
+ view_type tinyint unsigned NOT NULL DEFAULT '0',
  PRIMARY KEY (catid),
  UNIQUE KEY alias (alias)
 ) ENGINE=InnoDB";
@@ -76,6 +81,8 @@ $sql_create_module[] = 'CREATE TABLE ' . $prefix . "_rows (
  edittime int unsigned NOT NULL DEFAULT '0',
  publtime int unsigned NOT NULL DEFAULT '0',
  hitstotal int unsigned NOT NULL DEFAULT '0',
+ ratesum int unsigned NOT NULL DEFAULT '0',
+ ratenum int unsigned NOT NULL DEFAULT '0',
  PRIMARY KEY (id),
  UNIQUE KEY alias (alias),
  KEY status_time (status, publtime, catid),
@@ -114,8 +121,16 @@ $sql_create_module[] = 'CREATE TABLE ' . $prefix . "_tag_rows (
  KEY id (id)
 ) ENGINE=InnoDB";
 
+$sql_create_module[] = 'CREATE TABLE ' . $prefix . "_ratings (
+ id int unsigned NOT NULL,
+ voter char(64) NOT NULL,
+ score tinyint unsigned NOT NULL,
+ addtime int unsigned NOT NULL DEFAULT '0',
+ PRIMARY KEY (id, voter)
+) ENGINE=InnoDB";
+
 $_config = [
-    'schema' => '2', 'per_page' => '12', 'home_view' => 'list', 'home_cat_num' => '5', 'ai_key' => '', 'ai_model' => 'gemini-3.8-flash',
+    'schema' => '5', 'rating' => '1', 'show_author' => '1', 'color' => 'green', 'columns' => '3', 'ratio' => '16x9', 'show_date' => '1', 'show_views' => '0', 'show_summary' => '1', 'show_cat' => '1', 'per_page' => '12', 'home_view' => 'list', 'home_cat_num' => '5', 'ai_key' => '', 'ai_model' => 'gemini-3.8-flash',
     'auto_postcomm' => '1', 'allowed_comm' => '6', 'view_comm' => '6', 'setcomm' => '4', 'activecomm' => '1', 'emailcomm' => '0',
     'adminscomm' => '', 'sortcomm' => '0', 'captcha_area_comm' => '1', 'perpagecomm' => '5', 'timeoutcomm' => '360',
     'allowattachcomm' => '0', 'alloweditorcomm' => '0'

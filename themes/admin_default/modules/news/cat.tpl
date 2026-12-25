@@ -28,6 +28,13 @@
                 <div class="mb-3"><label class="form-label" for="parentid">{$LANG->getModule('parent')}</label>
                     <select class="form-select" id="parentid" name="parentid"><option value="0">—</option>{foreach from=$CATS key=cid item=c}{if $cid neq $DATA.catid}<option value="{$cid}"{if $cid eq $DATA.parentid} selected{/if}>{str_repeat('— ', $c.lev)}{$c.title}</option>{/if}{/foreach}</select>
                 </div>
+                <div class="mb-3"><label class="form-label" for="view_type">{$LANG->getModule('cat_view')}</label>
+                    <select class="form-select" id="view_type" name="view_type">
+                        <option value="0"{if $DATA.view_type eq 0 or $DATA.view_type eq 2} selected{/if}>{$LANG->getModule('view_as_list')}</option>
+                        <option value="1"{if $DATA.view_type eq 1} selected{/if}>{$LANG->getModule('view_as_grid')}</option>
+                        <option value="3"{if $DATA.view_type eq 3} selected{/if}>{$LANG->getModule('view_sub')}</option>
+                    </select>
+                </div>
                 <div class="mb-3"><label class="form-label" for="cdesc">{$LANG->getModule('seo_description')}</label><textarea class="form-control" id="cdesc" name="description" rows="3">{$DATA.description}</textarea></div>
                 <div class="mb-3"><label class="form-label" for="ckey">{$LANG->getModule('keywords')}</label><input class="form-control" id="ckey" name="keywords" value="{$DATA.keywords}"></div>
                 <div class="mb-3"><label class="form-label" for="weight">{$LANG->getModule('weight')}</label><input type="number" class="form-control" id="weight" name="weight" value="{$DATA.weight}" min="0"></div>

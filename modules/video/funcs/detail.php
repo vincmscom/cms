@@ -66,6 +66,8 @@ if ($row['file_url'] !== '') {
     $row['file_mime'] = Videos::FILE_TYPES[strtolower(pathinfo($row['filepath'], PATHINFO_EXTENSION))] ?? 'video/mp4';
 } elseif ($row['source'] != 'upload') {
     $row['embed_url'] = nv_htmlspecialchars(Videos::embedUrl($row, $autoplay));
+    // Người xem bấm nút trên ảnh bìa thì mới tải khung phát, trang mở nhanh hơn. Đã bấm nên không cần tắt tiếng
+    $row['play_url'] = nv_htmlspecialchars(str_replace(['&mute=1', '&mute=true'], '', Videos::embedUrl($row, true)));
     Videos::allowEmbed($row['source']);
 }
 $row['likes_text'] = Videos::shortNumber((int) $row['likes']);
@@ -116,19 +118,48 @@ while ($_row = $result->fetch()) {
     $groups[] = $_row;
 }
 
-// Video cùng chuyên mục
-$related = [];
+// Từ khóa bấm vào ra trang tìm kiếm
+$tags = [];
+foreach (array_filter(array_map('trim', explode(',', (string) $row['keywords']))) as $_tag) {
+    $tags[] = [
+        'title' => $_tag,
+        'link' => $base_url . '&amp;q=' . urlencode(nv_unhtmlspecialchars($_tag))
+    ];
+}
+
+// Video trước (mới hơn) và tiếp theo (cũ hơn) trong chuyên mục
+$cat_where = Videos::where($global_array_cat, 't1.', $global_array_cat[$catid]['tree']);
+$_time = (int) $row['publtime'];
+$_id = (int) $row['id'];
+$near = [
+    'prev' => nv_video_list($cat_where . ' AND (t1.publtime > ' . $_time . ' OR (t1.publtime = ' . $_time . ' AND t1.id > ' . $_id . '))', 1, 0, Videos::SORTS['old'])[0] ?? [],
+    'next' => nv_video_list($cat_where . ' AND (t1.publtime < ' . $_time . ' OR (t1.publtime = ' . $_time . ' AND t1.id < ' . $_id . '))', 1)[0] ?? []
+];
+
+// Video cùng chuyên mục, xem nhiều, và gợi ý từ chuyên mục khác. Không lặp lại video đã hiện
+$related = $popular = $suggest = [];
 if ($video_config['related_num'] > 0) {
-    $related = nv_video_list(Videos::where($global_array_cat, 't1.', $global_array_cat[$catid]['tree']) . ' AND t1.id != ' . (int) $row['id'], (int) $video_config['related_num']);
+    $related = nv_video_list($cat_where . ' AND t1.id != ' . $_id, (int) $video_config['related_num']);
+    $_shown = array_merge([$_id], array_column($related, 'id'));
+    $_all = Videos::where($global_array_cat, 't1.');
+    $popular = nv_video_list($_all . ' AND t1.hitstotal > 0 AND t1.id NOT IN (' . implode(',', $_shown) . ')', 4, 0, Videos::SORTS['hot']);
+    $_shown = array_merge($_shown, array_column($popular, 'id'));
+    $suggest = nv_video_list($_all . ' AND t1.id NOT IN (' . implode(',', $_shown) . ')', 4, 0, 't1.catid = ' . $catid . ' ASC, ' . Videos::SORTS['new']);
 }
 
 // Bình luận
 $content_comment = '';
+$comment_num = 0;
 if (isset($site_mods['comment']) and isset($module_config[$module_name]['activecomm'])) {
     define('NV_COMM_ID', $row['id']);
     define('NV_COMM_AREA', $module_info['funcs'][$op]['func_id']);
     require_once NV_ROOTDIR . '/modules/comment/comment.php';
     $content_comment = nv_comment_module($module_name, NV_COMM_AREA, NV_COMM_ID);
+    if ($content_comment) {
+        $stmt = $db->prepare('SELECT COUNT(*) FROM ' . NV_PREFIXLANG . '_comment WHERE module = :module AND area = :area AND id = :id AND status = 1');
+        $stmt->execute([':module' => $module_name, ':area' => (string) NV_COMM_AREA, ':id' => (string) $_id]);
+        $comment_num = (int) $stmt->fetchColumn();
+    }
 }
 
 // Trạng thái thích, lưu, đăng ký của người đang xem
@@ -154,7 +185,8 @@ if (!empty($video_config['show_channel'])) {
     $channel = [
         'name' => $video_config['channel_name'] !== '' ? $video_config['channel_name'] : $global_config['site_name'],
         'image' => Videos::thumb((string) $video_config['channel_image'], $module_upload, true),
-        'num' => Videos::shortNumber((int) $db->query('SELECT COUNT(*) FROM ' . $table . "_user WHERE type = 'sub' AND id = 0")->fetchColumn())
+        'num' => Videos::shortNumber((int) $db->query('SELECT COUNT(*) FROM ' . $table . "_user WHERE type = 'sub' AND id = 0")->fetchColumn()),
+        'videos' => Videos::shortNumber((int) $db->query('SELECT COUNT(*) FROM ' . $table . '_rows t1 WHERE ' . Videos::where($global_array_cat, 't1.'))->fetchColumn())
     ];
 }
 
@@ -162,8 +194,14 @@ $row['share_url'] = $canonicalUrl;
 $contents = nv_video_theme_detail([
     'DATA' => $row,
     'GROUPS' => $groups,
+    'HOME_LINK' => $base_url,
+    'TAGS' => $tags,
+    'NEAR' => $near,
     'RELATED' => $related,
+    'POPULAR' => $popular,
+    'SUGGEST' => $suggest,
     'COMMENT' => $content_comment,
+    'COMMENT_NUM' => $comment_num,
     'USER' => $user,
     'CHANNEL' => $channel
 ]);

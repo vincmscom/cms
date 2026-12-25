@@ -38,6 +38,32 @@ if ($nv_Request->isset_request('checkss', 'post')) {
         $save['ai_key'] = $crypt->encrypt($key);
     }
 
+    $color = $nv_Request->get_title('color', 'post', '');
+    $ratio = $nv_Request->get_title('ratio', 'post', '');
+    $save['color'] = in_array($color, NV_NEWS_COLORS, true) ? $color : 'green';
+    $save['ratio'] = in_array($ratio, NV_NEWS_RATIOS, true) ? $ratio : '16x9';
+    $save['columns'] = (string) max(2, min(4, $nv_Request->get_int('columns', 'post', 3)));
+    foreach (NV_NEWS_SHOWS as $name => $default) {
+        $save['show_' . $name] = (string) (int) ($nv_Request->get_int('show_' . $name, 'post', 0) > 0);
+    }
+
+    $save['rating'] = (string) (int) ($nv_Request->get_int('rating', 'post', 0) > 0);
+
+    // Trang chủ theo chuyên mục: thứ tự gửi lên chính là thứ tự hiển thị
+    $sth = $db->prepare('UPDATE ' . nv_news_table($module_data, 'cat') . ' SET home_show = ?, home_weight = ?, home_style = ?, home_num = ? WHERE catid = ?');
+    $weight = 0;
+    foreach ($nv_Request->get_array('home', 'post', []) as $catid => $item) {
+        if (is_array($item)) {
+            $sth->execute([
+                empty($item['show']) ? 0 : 1,
+                ++$weight,
+                max(0, min(NV_NEWS_STYLES, (int) ($item['style'] ?? 0))),
+                max(0, min(12, (int) ($item['num'] ?? 0))),
+                (int) $catid
+            ]);
+        }
+    }
+
     $sth = $db->prepare('REPLACE INTO ' . NV_CONFIG_GLOBALTABLE . ' (lang, module, config_name, config_value) VALUES (:lang, :module, :name, :value)');
     foreach ($save as $name => $value) {
         $sth->execute([':lang' => NV_LANG_DATA, ':module' => $module_name, ':name' => $name, ':value' => $value]);
@@ -57,5 +83,10 @@ nv_news_admin_page('config.tpl', [
         'ai_model' => $module_config[$module_name]['ai_model'] ?? NV_NEWS_AI_MODEL,
         'has_key' => !empty($module_config[$module_name]['ai_key'])
     ],
-    'CURL' => function_exists('curl_init')
+    'CURL' => function_exists('curl_init'),
+    'D' => nv_news_display($module_config[$module_name] ?? []),
+    'RATING' => !empty($module_config[$module_name]['rating']),
+    'RATIOS' => NV_NEWS_RATIOS,
+    'STYLES' => range(1, NV_NEWS_STYLES),
+    'HOME_CATS' => nv_news_home_order(nv_news_categories($module_data, $module_name))
 ]);

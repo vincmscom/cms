@@ -338,9 +338,9 @@ class Videos
     {
         foreach ([1000000 => 'M', 1000 => 'k'] as $unit => $suffix) {
             if ($number >= $unit) {
-                $value = floor($number / $unit * 10) / 10;
+                $value = $number / $unit;
 
-                return nv_number_format($value, $value >= 100 || $value == floor($value) ? 0 : 1) . $suffix;
+                return nv_number_format($value >= 100 ? floor($value) : floor($value * 10) / 10) . $suffix;
             }
         }
 

@@ -18,12 +18,12 @@ if (!defined('NV_ADMIN')) {
  */
 $sample_custom_title = 'Video';
 
-// [tên, mô tả]
+// [tên, mô tả, từ khóa của các video trong chuyên mục]
 $sample_cats = [
-    ['Khám phá Việt Nam', 'Video giới thiệu đất nước, con người và du lịch Việt Nam, phát từ YouTube.'],
-    ['Phim hoạt hình', 'Phim hoạt hình mở của Blender, phát từ YouTube.'],
-    ['Hướng dẫn & Đào tạo', 'Video mẫu lưu trên hosting, dùng để thử trình phát và nút tải về.'],
-    ['Tin tức & Sự kiện', 'Video mẫu về hội thảo, hội thao và các buổi lễ.']
+    ['Khám phá Việt Nam', 'Video giới thiệu đất nước, con người và du lịch Việt Nam, phát từ YouTube.', 'du lịch, Việt Nam, khám phá, văn hóa'],
+    ['Phim hoạt hình', 'Phim hoạt hình mở của Blender, phát từ YouTube.', 'hoạt hình, Blender, phim ngắn'],
+    ['Hướng dẫn & Đào tạo', 'Video mẫu lưu trên hosting, dùng để thử trình phát và nút tải về.', 'hướng dẫn, đào tạo, kỹ năng'],
+    ['Tin tức & Sự kiện', 'Video mẫu về hội thảo, hội thao và các buổi lễ.', 'sự kiện, tin tức']
 ];
 
 $sample_groups = [

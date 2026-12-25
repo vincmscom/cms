@@ -129,7 +129,7 @@ $tpl->assign('CATS', $global_array_cat);
 $tpl->assign('GROUPS', $groups);
 $tpl->assign('SOURCES', Videos::SOURCES);
 $tpl->assign('ROWS', $rows);
-$tpl->assign('NUM_ITEMS', nv_number_format($num_items));
+$tpl->assign('NUM_ITEMS', nv_number_format((float) $num_items));
 $tpl->assign('GENERATE_PAGE', nv_generate_page($base_url, $num_items, $per_page, $page));
 
 $contents = $tpl->fetch('main.tpl');

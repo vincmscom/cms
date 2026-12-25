@@ -6,7 +6,8 @@
         "description": ""
     },
     "config": {
-        "title_length": 0
+        "title_length": 0,
+        "showcount": 1
     },
     "datafunction": "nv_block_config_news_categories",
     "submitfunction": "nv_block_config_news_categories_submit",

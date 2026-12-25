@@ -30,6 +30,12 @@ $(function() {
         });
     });
 
+    // Đổi thứ tự chuyên mục ở trang chủ
+    $('#news-home-cats').on('click', '[data-news-move]', function() {
+        const row = $(this).closest('tr');
+        $(this).data('news-move') === 'up' ? row.prev().before(row) : row.next().after(row);
+    });
+
     // AI viết bản nháp
     $('#ai-run').on('click', function() {
         const btn = $(this), box = $('#news-ai'), editor = window.nveditor && window.nveditor[box.data('editor')];

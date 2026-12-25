@@ -21,10 +21,12 @@ if (defined('NV_IS_SPADMIN')) {
 require_once NV_ROOTDIR . '/modules/' . $module_file . '/global.functions.php';
 
 // Bản cũ hơn thì tự nâng cấp ở lần vào quản trị đầu tiên
-if ((int) ($module_config[$module_name]['schema'] ?? 1) < 2) {
+$_schema = (int) ($module_config[$module_name]['schema'] ?? 1);
+if ($_schema < 5) {
     require_once NV_ROOTDIR . '/modules/' . $module_file . '/upgrade.php';
-    nv_news_upgrade($module_name, $module_data);
+    nv_news_upgrade($module_name, $module_data, $_schema);
 }
+unset($_schema);
 
 $news_admin_url = NV_BASE_ADMINURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=' . $module_name;
 

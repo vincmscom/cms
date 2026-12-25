@@ -1,0 +1,36 @@
+{
+    "info": {
+        "name": "news_box",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "source": "latest",
+        "style": "list",
+        "catid": 0,
+        "gid": 0,
+        "days": 30,
+        "numrow": 5,
+        "showimage": 1
+    },
+    "datafunction": "nv_block_config_news_box",
+    "submitfunction": "nv_block_config_news_box_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Khối tin"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "News box"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Bloc d'actualités"
+            }
+        }
+    }
+}

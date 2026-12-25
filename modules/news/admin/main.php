@@ -16,7 +16,7 @@ if ($nv_Request->isset_request('action', 'post')) {
     $action = $nv_Request->get_title('action', 'post', '');
     $id = $nv_Request->get_int('id', 'post', 0);
     if ($action == 'delete') {
-        foreach (['rows', 'content', 'group_rows', 'tag_rows'] as $t) {
+        foreach (['rows', 'content', 'group_rows', 'tag_rows', 'ratings'] as $t) {
             $db->query('DELETE FROM ' . nv_news_table($module_data, $t) . ' WHERE id = ' . $id);
         }
         if (isset($site_mods['comment'])) {

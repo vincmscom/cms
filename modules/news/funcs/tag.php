@@ -28,7 +28,7 @@ if ($page > 1) {
     $page_title .= NV_TITLEBAR_DEFIS . $nv_Lang->getGlobal('page') . ' ' . $page;
 }
 
-$contents = nv_news_tpl('main.tpl', ['TITLE' => $tag, 'INTRO' => '', 'VIEW' => 'list', 'ITEMS' => $items, 'GENERATE_PAGE' => $generate_page]);
+$contents = nv_news_tpl('main.tpl', ['TITLE' => $tag, 'INTRO' => '', 'VIEW' => 'list', 'TOOLBAR' => [], 'SUBNAV' => [], 'SWITCH_KEY' => '', 'CATS' => [], 'ITEMS' => $items, 'GENERATE_PAGE' => $generate_page]);
 
 include NV_ROOTDIR . '/includes/header.php';
 echo nv_site_theme($contents);
