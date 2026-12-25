@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="{$CSS_MODULE}" type="text/css">
     {/if}
 
+    <link rel="stylesheet" href="{$smarty.const.ASSETS_STATIC_URL}/css/vin-ui.css?t={$GCONFIG.timestamp}">
     <link rel="stylesheet" href="{$smarty.const.NV_BASE_SITEURL}themes/{$smarty.const.NV_DEFAULT_ADMIN_THEME}/css/vin.css?t={$GCONFIG.timestamp}">
 
     <script data-show="inline" type="text/javascript" src="{$smarty.const.NV_BASE_SITEURL}themes/{$smarty.const.NV_DEFAULT_ADMIN_THEME}/js/nv.head.js"></script>

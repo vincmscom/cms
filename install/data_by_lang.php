@@ -383,8 +383,8 @@ $company = serialize($company);
 $copyright = [];
 $copyright['copyright_by'] = '';
 $copyright['copyright_url'] = '';
-$copyright['design_by'] = 'VINADES.,JSC';
-$copyright['design_url'] = 'https://vinades.vn/';
+$copyright['design_by'] = 'VinCMS';
+$copyright['design_url'] = 'https://vincms.com/';
 $copyright['siteterms_url'] = '';
 $copyright = serialize($copyright);
 

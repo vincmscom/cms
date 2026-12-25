@@ -186,6 +186,12 @@ function nv_site_theme($contents, $full = true)
             break;
         }
     }
+    // Bộ màu và thành phần chung của VinCMS, nạp sau CSS giao diện
+    $html_links[] = [
+        'rel' => 'stylesheet',
+        'href' => NV_STATIC_URL . NV_ASSETS_DIR . '/css/vin-ui.css?t=' . $global_config['timestamp']
+    ];
+
     $html_links = array_merge_recursive($html_links, nv_html_links(false));
 
     // Tùy chỉnh giao diện

@@ -1,0 +1,22 @@
+/* VinCMS UI: bộ màu và thành phần chung, nạp SAU Bootstrap 5.3 */
+:root,[data-bs-theme=light]{--vin-blue:#0757c2;--vin-cyan:#06aed0;--vin-green:#06c258;--vin-navy:#111e40;--vin-gradient:linear-gradient(90deg,#009ff5,#06c258);
+--bs-primary:#0757c2;--bs-primary-rgb:7,87,194;--bs-success:#067d45;--bs-success-rgb:6,125,69;--bs-link-color:#0757c2;--bs-link-color-rgb:7,87,194;--bs-link-hover-color:#06469b;--bs-link-hover-color-rgb:6,70,155;--bs-border-radius:.5rem;--bs-focus-ring-color:rgba(7,87,194,.25)}
+[data-bs-theme=dark]{--bs-link-color:#6ea8ff;--bs-link-color-rgb:110,168,255;--bs-link-hover-color:#9cc3ff;--bs-link-hover-color-rgb:156,195,255}
+.btn-primary{--bs-btn-bg:#0757c2;--bs-btn-border-color:#0757c2;--bs-btn-hover-bg:#064aa5;--bs-btn-hover-border-color:#064aa5;--bs-btn-active-bg:#054192;--bs-btn-active-border-color:#054192;--bs-btn-disabled-bg:#0757c2;--bs-btn-disabled-border-color:#0757c2;--bs-btn-focus-shadow-rgb:7,87,194}
+.btn-outline-primary{--bs-btn-color:#0757c2;--bs-btn-border-color:#0757c2;--bs-btn-hover-bg:#0757c2;--bs-btn-hover-border-color:#0757c2;--bs-btn-active-bg:#0757c2;--bs-btn-active-border-color:#0757c2}
+[data-bs-theme=dark] .btn-outline-primary{--bs-btn-color:#6ea8ff;--bs-btn-border-color:#6ea8ff}
+.btn-success{--bs-btn-bg:#067d45;--bs-btn-border-color:#067d45;--bs-btn-hover-bg:#056a3b;--bs-btn-hover-border-color:#056a3b;--bs-btn-active-bg:#045e34;--bs-btn-active-border-color:#045e34;--bs-btn-disabled-bg:#067d45;--bs-btn-disabled-border-color:#067d45;--bs-btn-focus-shadow-rgb:6,125,69}
+.btn-outline-success{--bs-btn-color:#067d45;--bs-btn-border-color:#067d45;--bs-btn-hover-bg:#067d45;--bs-btn-hover-border-color:#067d45;--bs-btn-active-bg:#067d45;--bs-btn-active-border-color:#067d45}
+[data-bs-theme=dark] .btn-outline-success{--bs-btn-color:#3fd989;--bs-btn-border-color:#3fd989}
+.form-control:focus,.form-select:focus,.form-check-input:focus{border-color:var(--vin-blue);box-shadow:0 0 0 .25rem var(--bs-focus-ring-color)}
+.form-check-input:checked{background-color:var(--vin-blue);border-color:var(--vin-blue)}
+.pagination{--bs-pagination-active-bg:var(--vin-blue);--bs-pagination-active-border-color:var(--vin-blue)}
+.nav-pills{--bs-nav-pills-link-active-bg:var(--vin-blue)}
+.dropdown-menu{--bs-dropdown-link-active-bg:var(--vin-blue)}
+.progress{--bs-progress-bar-bg:var(--vin-blue)}
+/* Thành phần riêng */
+.vin-gradient-bar{height:4px;background:var(--vin-gradient)}
+.vin-product{height:100%;border-radius:.75rem;overflow:hidden}
+.vin-price{color:var(--bs-success);font-weight:700;font-size:1.25rem}
+[data-bs-theme=dark] .vin-price{color:#3fd989}
+.vin-file{display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--bs-border-color);border-inline-start:4px solid var(--vin-blue);border-radius:.5rem}

@@ -1,5 +1,5 @@
 /* VinCMS: khung quản trị. Phủ lên nv.style.css của admin_default để các trang module vẫn hiển thị đúng */
-:root{--vin-blue:#0757c2;--vin-green:#00b85c;--vin-bg:#f4f6fa;--vin-card:#fff;--vin-line:#e4e8ef;--vin-text:#1b2433;--vin-muted:#667085;--vin-hover:#f1f5fb;--vin-active:#e8f0fc;--vin-active-text:#0757c2;--vin-side:312px;--vin-top:60px}
+:root{--vin-bg:#f4f6fa;--vin-card:#fff;--vin-line:#e4e8ef;--vin-text:#1b2433;--vin-muted:#667085;--vin-hover:#f1f5fb;--vin-active:#e8f0fc;--vin-active-text:#0757c2;--vin-side:312px;--vin-top:60px}
 [data-bs-theme=dark]{--vin-bg:#0e131b;--vin-card:#161d28;--vin-line:#27313f;--vin-text:#e6eaf1;--vin-muted:#98a3b3;--vin-hover:#1d2634;--vin-active:#16294a;--vin-active-text:#8ebbff;--bs-body-bg:#161d28;--bs-border-color:#27313f}
 html,body{background:var(--vin-bg)}
 body{padding:0!important;color:var(--vin-text)}
