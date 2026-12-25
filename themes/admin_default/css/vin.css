@@ -151,20 +151,55 @@ a.vin-item.active>i:first-child,.vin-group.active>.vin-item>i:first-child,.vin-g
 .vin-content .widget .couter-icon>span{width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--tone,#0757c2)}
 .vin-content .widget .couter-icon i{font-size:22px}
 /* Trang dang nhap quan tri */
-.vin-login-box{display:flex;width:100%;max-width:860px;margin:16px;border-radius:18px;overflow:hidden;background:var(--vin-card);box-shadow:0 24px 60px -20px rgba(17,30,64,.3)}
-.vin-login-brand{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:48px 40px;color:#fff;background:radial-gradient(circle at 12% 12%,rgba(0,159,245,.4),transparent 55%),radial-gradient(circle at 90% 95%,rgba(6,194,88,.38),transparent 55%),#111e40}
-.vin-login-brand img{max-width:100%;height:auto}
-.vin-login-site{font-size:20px;font-weight:600;overflow-wrap:anywhere}
-.vin-login-brand .vin-gradient-bar{width:72px;border-radius:2px}
-.vin-login .card-login{flex:none;width:420px;max-width:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--vin-card)}
-.vin-login .login-header{background:transparent;color:var(--vin-text);padding:32px 32px 0}
-.vin-login .login-header i{color:var(--vin-blue);margin-inline-end:6px}
-.vin-login .card-body{padding:20px 32px 24px}
-.vin-login .form-control{min-height:44px}
-.vin-login .btn-primary{min-height:44px;font-weight:600}
-.vin-login .card-footer{padding:12px 32px;border-color:var(--vin-line);border-radius:0}
-@media (max-width:767.98px){.vin-login-box{flex-direction:column;max-width:420px}.vin-login-brand{align-items:center;text-align:center;gap:10px;padding:24px}.vin-login-brand img{width:170px}.vin-login-brand .vin-gradient-bar{display:none}.vin-login .card-login{width:100%}.vin-login .login-header{padding:24px 20px 0}.vin-login .card-body{padding:16px 20px 20px}.vin-login .card-footer{padding:12px 20px}}
-.vin-login .login-box{width:auto;max-width:none}
+.vl-page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh;background:var(--vin-card)}
+.vl-hero{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:48px;color:#fff;background-color:#0e1a2e;background-image:radial-gradient(circle at 75% 25%,rgba(31,187,108,.28),transparent 55%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px}
+.vl-hero h2{color:#fff;font-size:1.6rem;font-weight:700;margin-bottom:6px}
+.vl-hero p{color:#aab6c8;margin-bottom:14px}
+.vl-secure{display:inline-block;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:8px;font-size:.8rem;color:#d7dfea}
+.vl-screen{display:flex;width:100%;max-width:520px;margin:auto;aspect-ratio:16/10;padding:10px;gap:10px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:#13223a;box-shadow:0 30px 60px -20px #000a}
+.vl-screen i,.vl-screen b,.vl-screen span{display:block;border-radius:6px;background:#1d3150}
+.vl-screen-nav{width:20%;display:flex;flex-direction:column;gap:8px}
+.vl-screen-nav b{height:18px;background:linear-gradient(90deg,#1fbb6c,#0d8f9e)}
+.vl-screen-nav i{height:10px}.vl-screen-nav i.on{background:#1f5a4e}
+.vl-screen-body{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.vl-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:24%}
+.vl-charts{display:flex;gap:8px;height:36%}
+.vl-charts svg{flex:1;min-width:0;height:100%;border-radius:6px;background:#1d3150;padding:6px}
+.vl-screen .vl-charts span{width:28%;border-radius:50%;background:conic-gradient(#2fd08c 0 45%,#2b8fd6 0 75%,#e59a54 0);-webkit-mask:radial-gradient(closest-side,transparent 55%,#000 57%);mask:radial-gradient(closest-side,transparent 55%,#000 57%)}
+.vl-rows{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.vl-screen .vl-rows i{height:12%}
+.vl-main{display:flex;align-items:center;justify-content:center;padding:32px 24px}
+.vl-box{width:100%;max-width:440px;margin:0;border:0;box-shadow:none;background:transparent}
+.vl-logo{height:44px;width:auto;margin-bottom:24px;display:block}
+.vl-badge{display:inline-block;padding:4px 12px;border-radius:20px;background:#e6f8ef;color:#067a4d;font-size:.72rem;font-weight:700;text-transform:uppercase}
+.vl-box h1{margin:14px 0 4px;font-size:1.75rem;font-weight:700;color:var(--vin-text)}
+.vl-site{margin-bottom:20px;opacity:.7;overflow-wrap:anywhere}
+.vl-page .login-box{width:auto;max-width:none}
+.vl-page .form-control{min-height:46px}
+.vl-field{position:relative}
+.vl-field>i{position:absolute;top:50%;left:14px;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.vl-field input{padding-left:40px;padding-right:44px}
+.vl-field button{position:absolute;top:0;bottom:0;right:0;width:44px;border:0;background:none;color:inherit;opacity:.65}
+.vl-page .btn-primary,.vl-card .btn-primary{min-height:46px;border:0;font-weight:600;color:#fff;background:linear-gradient(90deg,#0d8f9e,#1fbb6c);box-shadow:0 8px 18px -8px #0f9f6e}
+.vl-page .btn-primary:hover{filter:brightness(.93);color:#fff}
+.vl-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--vin-line)}
+.vl-copy{margin-top:14px;text-align:center;font-size:.78rem;opacity:.65}
+.vl-overlay{position:fixed;inset:0;z-index:1050;display:flex;overflow-y:auto;padding:16px;background:rgba(9,16,30,.55);backdrop-filter:blur(3px)}
+.vl-card{width:100%;max-width:500px;margin:auto;padding:24px 28px;text-align:center;border:2px solid #7fd8b0;border-radius:18px;background:var(--vin-card);box-shadow:0 30px 70px -20px #0009}
+.vl-card-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+.vl-check{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin:18px 0 12px;border-radius:50%;font-size:28px;color:#fff;background:linear-gradient(135deg,#22b573,#0d8f9e);box-shadow:0 0 0 10px #22b57322}
+.vl-card h2{font-size:1.45rem;font-weight:700;color:var(--vin-text);margin-bottom:4px}
+.vl-role{display:inline-block;padding:4px 14px;border:1px solid var(--vin-line);border-radius:20px;font-weight:600;font-size:.85rem}
+.vl-info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0;padding:14px 16px;text-align:left;border:1px solid #bdecd7;border-radius:10px;background:rgba(31,187,108,.07);font-size:.875rem}
+.vl-info dt{font-weight:400;opacity:.7}.vl-info dd{margin:0;overflow-wrap:anywhere}
+.vl-wait{text-align:left;font-size:.82rem;margin-bottom:6px}
+.vl-bar{height:8px;border-radius:8px;background:#e2e8f0;overflow:hidden}
+.vl-bar span{display:block;height:100%;background:linear-gradient(90deg,#0d8f9e,#1fbb6c);animation:vl-fill 3s linear forwards}
+@keyframes vl-fill{from{width:0}to{width:100%}}
+.vl-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px}
+.vl-actions .btn{display:inline-flex;align-items:center;gap:8px}
+.vl-btn-light{border:1px solid var(--vin-line);color:var(--vin-text)}
+@media (max-width:991.98px){.vl-page{display:block}.vl-hero{display:none}.vl-main{min-height:100vh}}
 
 /* Dien thoai: giu cot nut chuc nang o mep phai cua bang */
 @media (max-width:991.98px){

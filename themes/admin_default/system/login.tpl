@@ -1,22 +1,31 @@
 {include file='header.tpl'}
-<div class="login-page vin-login bg-body-tertiary">
-    <div class="d-flex flex-column min-vh-100">
-        <div class="flex-shrink-1 flex-grow-1 d-flex justify-content-center align-items-center">
-            <div class="vin-login-box">
-                <div class="vin-login-brand">
-                    <img src="{$smarty.const.NV_BASE_SITEURL}{$smarty.const.NV_ASSETS_DIR}/images/bg-dark.logo.svg" alt="VinCMS" width="220">
-                    <div class="vin-login-site">{$GCONFIG.site_name}</div>
-                    <div class="vin-gradient-bar"></div>
+<div class="login-page vl-page">
+    <aside class="vl-hero">
+        <div class="vl-screen" aria-hidden="true">
+            <div class="vl-screen-nav"><b></b><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <div class="vl-screen-body">
+                <div class="vl-tiles"><i></i><i></i><i></i><i></i></div>
+                <div class="vl-charts">
+                    <svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 58C20 54 30 30 52 34s28 22 50 14 26-36 50-34 28 14 48 6" fill="none" stroke="#2fd08c" stroke-width="2"/></svg>
+                    <span></span>
                 </div>
-                <div class="card card-login">
-                    <div class="login-header card-header fw-semibold fs-4 border-bottom-0">
-                        {if empty($PRE_DATA)}
-                        <i class="fa-solid fa-right-to-bracket"></i> {$LANG->getGlobal('adminlogin')}
-                        {else}
-                        <i class="fa-solid fa-unlock-keyhole"></i> {$LANG->getGlobal('2teplogin')}
-                        {/if}
-                    </div>
-                    <div class="card-body">
+                <div class="vl-rows"><i></i><i></i><i></i><i></i></div>
+            </div>
+        </div>
+        <div>
+            <h2>VinCMS Turbo Management</h2>
+            <p>{$LANG->getGlobal('vin_login_slogan')}</p>
+            {if $SV_HTTPS}<span class="vl-secure"><i class="fa-solid fa-lock"></i> {$LANG->getGlobal('vin_login_https')}</span>{/if}
+        </div>
+    </aside>
+    <main class="vl-main">
+        <div class="vl-box">
+            <img class="vl-logo" src="{$smarty.const.NV_BASE_SITEURL}{$smarty.const.NV_ASSETS_DIR}/images/logo.svg" alt="VinCMS">
+            <span class="vl-badge">{$LANG->getGlobal('vin_login_badge')}</span>
+            <h1>
+                {if empty($PRE_DATA)}{$LANG->getGlobal('adminlogin')}{else}{$LANG->getGlobal('2teplogin')}{/if}
+            </h1>
+            <div class="vl-site">{$GCONFIG.site_name}</div>
                         <div class="login-box">
                             {if empty($PRE_DATA)}
                             {* Form đăng nhập bằng tài khoản (bước 1) *}
@@ -29,7 +38,7 @@
                                 <div data-toggle="form">
                                     <div class="mb-3">
                                         <label for="nv_login" class="form-label text-body-emphasis fw-medium">{$LANG->getGlobal('login_name')}</label>
-                                        <input class="form-control" name="nv_login" type="text" id="nv_login" value="{$V_LOGIN}" data-error-mess="{$LANG->getGlobal('username_empty')}" autocomplete="off">
+                                        <div class="vl-field"><i class="fa-regular fa-user"></i><input class="form-control" name="nv_login" type="text" id="nv_login" value="{$V_LOGIN}" data-error-mess="{$LANG->getGlobal('username_empty')}" autocomplete="off"></div>
                                     </div>
                                     <div class="mb-3">
                                         <div class="d-flex gap-2">
@@ -38,7 +47,7 @@
                                                 <a title="{$LANG->getGlobal('lostpass')}" href="{$smarty.const.NV_BASE_SITEURL}index.php?{$smarty.const.NV_LANG_VARIABLE}={$GCONFIG.site_lang}&amp;{$smarty.const.NV_NAME_VARIABLE}=users&amp;{$smarty.const.NV_OP_VARIABLE}=lostpass" tabindex="-1">{$LANG->getGlobal('lostpass')}?</a>
                                             </div>
                                         </div>
-                                        <input class="form-control" name="nv_password" type="password" id="nv_password" value="{$V_PASSWORD}" data-error-mess="{$LANG->getGlobal('password_empty')}" autocomplete="off">
+                                        <div class="vl-field"><i class="fa-solid fa-lock"></i><input class="form-control" name="nv_password" type="password" id="nv_password" value="{$V_PASSWORD}" data-error-mess="{$LANG->getGlobal('password_empty')}" autocomplete="off"><button type="button" data-toggle="vlShowPass" aria-label="{$LANG->getGlobal('vin_login_showpass')}"><i class="fa-regular fa-eye"></i></button></div>
                                     </div>
                                     {if $GFX_CHK}
                                     {if $CAPTCHA_TYPE eq 'captcha'}
@@ -112,7 +121,7 @@
                                     {/if}
                                     {/if}
                                     <div class="d-grid">
-                                        <input class="btn btn-primary" type="submit" value="{$LANG->getGlobal('loginsubmit')}">
+                                        <button class="btn btn-primary" type="submit">{$LANG->getGlobal('loginsubmit')} <i class="fa-solid fa-arrow-right"></i></button>
                                     </div>
                                     <div class="d-none" data-toggle="passkey-btn">
                                         <div class="d-flex align-items-center my-2">
@@ -185,23 +194,38 @@
                             </form>
                             {/if}
                         </div>
-                    </div>
-                    <div class="login-footer card-footer bg-body-tertiary d-flex gap-2">
-                        {if not empty($GCONFIG.lang_multi)}
-                        <select id="langinterface" name="langinterface" data-toggle="changeLang" class="form-select form-select-sm w-auto mw-100">
-                            {foreach from=$LANGS item=lmuti}
-                            <option value="{$smarty.const.NV_BASE_ADMINURL}index.php?langinterface={$lmuti.lang}"{if $lmuti.lang eq $smarty.const.NV_LANG_INTERFACE} selected{/if}>{$lmuti.name}</option>
-                            {/foreach}
-                        </select>
-                        {/if}
-                        <a id="adm-redirect" class="btn btn-secondary btn-sm d-none" href="#"><i class="fa-solid fa-star"></i> {$LANG->getGlobal('acp')}</a>
-                        <a class="btn btn-secondary btn-sm ms-auto" href="{$GCONFIG.site_url}"><i class="fa-solid fa-house"></i> {$LANG->getGlobal('go_clientsector')}</a>
-                    </div>
-                </div>
+            <div class="vl-foot">
+                {if not empty($GCONFIG.lang_multi)}
+                <select id="langinterface" name="langinterface" data-toggle="changeLang" class="form-select form-select-sm w-auto mw-100">
+                    {foreach from=$LANGS item=lmuti}
+                    <option value="{$smarty.const.NV_BASE_ADMINURL}index.php?langinterface={$lmuti.lang}"{if $lmuti.lang eq $smarty.const.NV_LANG_INTERFACE} selected{/if}>{$lmuti.name}</option>
+                    {/foreach}
+                </select>
+                {/if}
+                <a class="ms-auto" href="{$GCONFIG.site_url}"><i class="fa-solid fa-house"></i> {$LANG->getGlobal('go_clientsector')}</a>
             </div>
+            <div class="vl-copy">{$LANG->getGlobal('vin_login_support')}: <a href="https://vincms.com/" target="_blank" rel="noopener">vincms.com</a> &bull; VinCMS v{$smarty.const.VINCMS_VERSION}</div>
         </div>
-        <div class="text-center p-3">
-            Copyright &copy; <a href="{$GCONFIG.site_url}">{$GCONFIG.site_name}</a>. All rights reserved.
+    </main>
+    <div class="vl-overlay d-none" id="vl-success" role="dialog" aria-modal="true" aria-labelledby="vl-success-title">
+        <div class="vl-card">
+            <div class="vl-card-top"><span class="vl-badge">&#9679; {$LANG->getGlobal('vin_login_safe')}</span><span>VinCMS v{$smarty.const.VINCMS_VERSION}</span></div>
+            <span class="vl-check"><i class="fa-solid fa-check"></i></span>
+            <h2 id="vl-success-title">{$LANG->getGlobal('vin_login_ok')}</h2>
+            <p>{$LANG->getGlobal('vin_login_welcome')} <strong data-info="name"></strong></p>
+            <div class="vl-role" data-info="level"></div>
+            <dl class="vl-info">
+                <dt><i class="fa-regular fa-user"></i> {$LANG->getGlobal('vin_login_account')}</dt><dd data-info="account"></dd>
+                <dt><i class="fa-solid fa-location-dot"></i> {$LANG->getGlobal('vin_login_ip')}</dt><dd data-info="ip"></dd>
+                <dt><i class="fa-regular fa-clock"></i> {$LANG->getGlobal('vin_login_time')}</dt><dd data-info="time"></dd>
+                <dt><i class="fa-solid fa-shield-halved"></i> {$LANG->getGlobal('vin_login_method')}</dt><dd data-info="method"></dd>
+            </dl>
+            <div class="vl-wait">{$LANG->getGlobal('vin_login_redirecting')}</div>
+            <div class="vl-bar"><span></span></div>
+            <div class="vl-actions">
+                <a class="btn vl-btn-light" href="{$GCONFIG.site_url}"><i class="fa-solid fa-house"></i> {$LANG->getGlobal('go_clientsector')}</a>
+                <a id="adm-redirect" class="btn btn-primary" href="#">{$LANG->getGlobal('vin_login_enter')} <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </div>
     </div>
 </div>

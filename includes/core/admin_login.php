@@ -993,10 +993,26 @@ if ($admin_login_success === true) {
         $nv_Request->isset_request('submit2spasskey', 'post') or
         $nv_Request->isset_request('login_assertion', 'post')
     ) {
+        // Họ tên hiển thị ở bảng đăng nhập thành công
+        $stmt = $db->prepare('SELECT first_name, last_name, username FROM ' . NV_USERS_GLOBALTABLE . ' WHERE userid = :userid');
+        $stmt->bindValue(':userid', (int) $row['userid'], PDO::PARAM_INT);
+        $stmt->execute();
+        $user_name = $stmt->fetch();
+        $stmt->closeCursor();
+
         nv_jsonOutput([
             'status' => 'success',
             'input' => '',
             'mess' => $nv_Lang->getGlobal('admin_loginsuccessfully'),
+            // Thông tin phiên để hiển thị ở bảng đăng nhập thành công
+            'info' => [
+                'name' => nv_show_name_user($user_name['first_name'], $user_name['last_name'], $user_name['username']),
+                'account' => $row['username'],
+                'level' => $nv_Lang->getGlobal('level' . (int) ($row['admin_lev'] ?? 3)),
+                'ip' => NV_CLIENT_IP,
+                'time' => date('d/m/Y H:i:s', NV_CURRENTTIME),
+                'method' => $nv_Lang->getGlobal($nv_Request->isset_request('login_assertion', 'post') ? 'vin_method_passkey' : ((!empty($admin_pre_data)) ? 'vin_method_2step' : 'vin_method_password'))
+            ],
             'redirect' => (!empty($admin_login_redirect) and str_starts_with($admin_login_redirect, NV_BASE_ADMINURL)) ? $admin_login_redirect : ''
         ]);
     }

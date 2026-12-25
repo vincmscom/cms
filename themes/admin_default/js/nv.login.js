@@ -9,7 +9,39 @@
 
 'use strict';
 
+/**
+ * Hiển thị bảng đăng nhập thành công rồi chuyển hướng sau 3 giây
+ *
+ * @param {Object} res Phản hồi của máy chủ
+ * @param {jQuery} form Form vừa gửi
+ */
+function vlLoginSuccess(res, form) {
+    const url = res.redirect != '' ? res.redirect : window.location.href;
+    const $box = $('#vl-success');
+
+    $('[data-toggle="form"]', form).addClass('d-none');
+    $('[data-toggle="message"]', form).html(res.mess).removeClass('border-danger text-danger mb-3').addClass('border-success text-success');
+    $('#langinterface').remove();
+
+    $.each(res.info || {}, function(key, value) {
+        $('[data-info="' + key + '"]', $box).text(value);
+    });
+    $('#adm-redirect').attr('href', url);
+    $box.removeClass('d-none');
+    $('#adm-redirect').trigger('focus');
+
+    setTimeout(() => {
+        window.location.href = url;
+    }, 3000);
+}
+
 $(function() {
+    // Hiện hoặc ẩn mật khẩu
+    $('[data-toggle="vlShowPass"]').on('click', function() {
+        const input = $(this).prev('input')[0];
+        input.type = input.type == 'password' ? 'text' : 'password';
+        $('i', this).toggleClass('fa-eye fa-eye-slash');
+    });
     // Đổi ngôn ngữ giao diện
     $('body').on('change', '[data-toggle=changeLang]', function(e) {
         e.preventDefault();
@@ -122,14 +154,7 @@ $(function() {
             dataType: 'json',
             success: function(e) {
                 if (e.status == 'success') {
-                    $('[data-toggle="form"]', form).addClass('d-none');
-                    $('[data-toggle="message"]', form).html(e.mess).removeClass('border-danger text-danger mb-3').addClass('border-success text-success');
-                    $('#langinterface').remove();
-                    var hr = e.redirect != '' ? e.redirect : window.location.href;
-                    $('#adm-redirect').attr('href', hr).toggleClass('d-none');
-                    setTimeout(() => {
-                        window.location.href = hr;
-                    }, 3000);
+                    vlLoginSuccess(e, form);
                     return;
                 }
 
@@ -197,14 +222,7 @@ $(function() {
             dataType: 'json',
             success: function(e) {
                 if (e.status == 'success') {
-                    $('[data-toggle="form"]', form).addClass('d-none');
-                    $('[data-toggle="message"]', form).html(e.mess).removeClass('border-danger text-danger mb-3').addClass('border-success text-success');
-                    $('#langinterface').remove();
-                    var hr = e.redirect != '' ? e.redirect : window.location.href;
-                    $('#adm-redirect').attr('href', hr).toggleClass('d-none');
-                    setTimeout(() => {
-                        window.location.href = hr;
-                    }, 3000);
+                    vlLoginSuccess(e, form);
                     return;
                 }
 
@@ -319,14 +337,7 @@ $(function() {
                                     nv_setCookie(nv_cookie_prefix + '_pkey', 1, 3650, true, 'Strict');
 
                                     // Đăng nhập passkey thành công
-                                    $('[data-toggle="form"]', preForm).addClass('d-none');
-                                    $('[data-toggle="message"]', preForm).html(response.mess).removeClass('border-danger text-danger mb-3').addClass('border-success text-success');
-                                    $('#langinterface').remove();
-                                    var hr = response.redirect != '' ? response.redirect : window.location.href;
-                                    $('#adm-redirect').attr('href', hr).toggleClass('d-none');
-                                    setTimeout(() => {
-                                        window.location.href = hr;
-                                    }, 3000);
+                                    vlLoginSuccess(response, preForm);
                                 },
                                 error: function (xhr, status, error) {
                                     console.log(xhr, status, error);
@@ -423,14 +434,7 @@ $(function() {
                                     }
 
                                     // Xác thực bằng passkey thành công
-                                    $('[data-toggle="form"]', authForm).addClass('d-none');
-                                    $('[data-toggle="message"]', authForm).html(response.mess).removeClass('border-danger text-danger mb-3').addClass('border-success text-success');
-                                    $('#langinterface').remove();
-                                    var hr = response.redirect != '' ? response.redirect : window.location.href;
-                                    $('#adm-redirect').attr('href', hr).toggleClass('d-none');
-                                    setTimeout(() => {
-                                        window.location.href = hr;
-                                    }, 3000);
+                                    vlLoginSuccess(response, authForm);
                                 },
                                 error: function (xhr, status, error) {
                                     console.log(xhr, status, error);

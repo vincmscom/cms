@@ -47,6 +47,7 @@ $tpl->assign('JSDATE_GET', nv_region_config('jsdate_get'));
 $tpl->assign('JSDATE_POST', nv_region_config('jsdate_post'));
 
 $tpl->assign('PRE_DATA', $admin_pre_data);
+$tpl->assign('SV_HTTPS', $nv_Server->getOriginalProtocol() == 'https');
 
 if (!empty($global_config['lang_multi'])) {
     $_language_array = nv_scandir(NV_ROOTDIR . '/includes/language', '/^[a-z]{2}$/');
