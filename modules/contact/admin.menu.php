@@ -1,23 +1,18 @@
 <?php
 
 /**
- * NukeViet Content Management System
- * @version 5.x
- * @author VINADES.,JSC <contact@vinades.vn>
- * @copyright (C) 2009-2026 VINADES.,JSC. All rights reserved
+ * VIN CMS Content Management System
+ * @version 1.x
+ * @author TMS Holdings <contact@tms.vn>
+ * @copyright (C) 2026-2036 TMS Holdings. All rights reserved
  * @license GNU/GPL version 2 or any later version
- * @see https://github.com/nukeviet The NukeViet CMS GitHub project
+ * @see https://github.com/vincmscom The VinCMS GitHub project
  */
 
 if (!defined('NV_ADMIN')) {
     exit('Stop!!!');
 }
 
-$submenu['department'] = $nv_Lang->getModule('departments');
-if (defined('NV_IS_SPADMIN')) {
-    $submenu['supporter'] = $nv_Lang->getModule('supporter');
-}
-$submenu['send'] = $nv_Lang->getModule('compose_mail');
-if (defined('NV_IS_SPADMIN')) {
-    $submenu['config'] = $nv_Lang->getModule('config');
-}
+$submenu['topics'] = $nv_Lang->getModule('topics');
+$submenu['branches'] = $nv_Lang->getModule('branches');
+$submenu['config'] = $nv_Lang->getModule('config');

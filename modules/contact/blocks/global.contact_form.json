@@ -1,25 +1,4 @@
 {
-    "info": {
-        "name": "Contact_form",
-        "author": "VINADES.,JSC",
-        "website": "https://vincms.com",
-        "description": ""
-    },
-    "i18n": {
-        "en": {
-            "info": {
-                "name": "Contact submission form"
-            }
-        },
-        "fr": {
-            "info": {
-                "name": "Formulaire d'envoi de contact"
-            }
-        },
-        "vi": {
-            "info": {
-                "name": "Biểu mẫu gửi liên hệ"
-            }
-        }
-    }
+    "info": {"name": "Contact_form", "author": "TMS Holdings", "website": "https://vincms.com", "description": ""},
+    "i18n": {"vi": {"info": {"name": "Biểu mẫu liên hệ nhanh"}}, "en": {"info": {"name": "Quick contact form"}}}
 }
