@@ -1,0 +1,17 @@
+# Cấu hình và dữ liệu riêng của web đang chạy
+/config.php
+/data/config/*
+/data/cache/**
+/data/logs/**
+/data/tmp/**
+/uploads/**
+!/data/cache/**/
+!/data/logs/**/
+!/data/tmp/**/
+!/uploads/**/
+!index.html
+!.htaccess
+
+# Khóa riêng và chữ ký gói cập nhật
+*khoa-rieng*
+*.sig

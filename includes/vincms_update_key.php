@@ -1,8 +1,14 @@
 <?php
 
-/**
- * Khóa công khai dùng để kiểm tra chữ ký gói cập nhật VinCMS.
- * Tạo bằng công cụ ký gói rồi chép đè file này. Để trống thì web không nhận bản cập nhật nào
- */
-
-return '';
+// Khóa công khai kiểm tra gói cập nhật VinCMS
+return '-----BEGIN PUBLIC KEY-----
+MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyi/axi84jV+d+k8Wothj
+oONdx7mYOf8GPlOB34Zw95r0by7BFm778g2BLt4BfC+P8EpYP8NpUS4l7qX7wCs3
+Zo+6Eyj86U2qzeahrlukXrvokDgOnYsNp8K+u2/3Y8Mv7zuF2Co0lvQqiZLowvsI
+CADxX6mdXT3sh4O6+3GZRzbuXIa9X5lJnSmaCKHjV5BEW/1obknQLqxXRcWKTKKl
+kAT/G6U2GlXqNf7d9jamRTES5rfmmQyrr+t6CC3izGWuVteeR54Cui1VRIwJRdvM
+h6rQD0YpSRUOxgABW/hS5HvZcpHJ+KHGDNnU1VdSVSieF5PDmhR6vAhMITPzrtoc
+yUjE5XI0zmXnzM/KDdCaLVA6TauFmIROt1y1zghWVuOXJCGKosixHyjV6Qp6ks/Q
+PVmaujSM0vr86VX0KmTVYcibH4+e1WSk8zgXR1bVal8E+T7FFJE8DJ5sS/2pIke4
+6x+X31T3RTBSK/UGP+/voYGqXgZDIu6XMykJHFqNlCGfAgMBAAE=
+-----END PUBLIC KEY-----';
