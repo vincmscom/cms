@@ -51,7 +51,11 @@ function vincms_report(): void
     if ($url === '' or !empty($state['off']) or ($state['next'] ?? 0) > NV_CURRENTTIME) {
         return;
     }
-    empty($state['token']) and $state['token'] = bin2hex(random_bytes(24));
+    // Mã riêng của từng web: tạo lại khi chưa có hoặc file trạng thái được chép từ web khác (gói cài đặt, bản sao)
+    if (empty($state['token']) or ($state['url'] ?? '') !== $url) {
+        $state['token'] = bin2hex(random_bytes(24));
+        $state['url'] = $url;
+    }
     $state['next'] = NV_CURRENTTIME + 21600;
     // Không ghi được thì không gửi, tránh gửi lại ở mỗi lượt truy cập
     if (!vincms_report_save($state)) {

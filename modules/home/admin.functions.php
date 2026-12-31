@@ -11,11 +11,13 @@ if (!defined('NV_ADMIN') or !defined('NV_MAINFILE') or !defined('NV_IS_MODADMIN'
 
 define('NV_IS_FILE_ADMIN', true);
 
-$allow_func = ['main', 'content', 'cat', 'info'];
-// Token bot và danh sách người nhận chỉ điều hành chung trở lên được sửa
-defined('NV_IS_SPADMIN') && $allow_func[] = 'notify';
+// addon tự kiểm tra quyền theo khai báo của từng addon
+$allow_func = ['main', 'content', 'cat', 'info', 'addon'];
+// Bật, tắt addon chỉ dành cho điều hành chung trở lên
+defined('NV_IS_SPADMIN') && $allow_func[] = 'addons';
 
 require_once NV_ROOTDIR . '/modules/' . $module_file . '/global.functions.php';
+require_once NV_ROOTDIR . '/modules/' . $module_file . '/addons.functions.php';
 
 $home_admin_url = NV_BASE_ADMINURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=' . $module_name;
 
@@ -48,6 +50,61 @@ function nv_home_upgrade()
     }
 }
 nv_home_upgrade();
+
+/**
+ * Gỡ phần đẩy thông báo Zalo có sẵn trong module từ bản 1.2.00 trở về trước, nay là addon.
+ * Giữ lại bảng cấu hình để addon dùng tiếp.
+ */
+function nv_home_remove_old_zalo()
+{
+    global $db, $db_config, $module_file;
+
+    $where = " WHERE plugin_file = 'zalo_push.php' AND plugin_module_file = " . $db->quote($module_file);
+    if ($db->query('SELECT COUNT(*) FROM ' . $db_config['prefix'] . '_plugins' . $where)->fetchColumn()) {
+        $db->query('DELETE FROM ' . $db_config['prefix'] . '_plugins' . $where);
+        nv_save_file_config_global();
+    }
+    foreach (['admin/notify.php', 'Shared/ZaloNotice.php'] as $file) {
+        $file = NV_ROOTDIR . '/modules/' . $module_file . '/' . $file;
+        is_file($file) and @unlink($file);
+    }
+}
+nv_home_remove_old_zalo();
+
+/**
+ * Đăng ký hook nạp addon (hooks/addons.php) nếu chưa có
+ */
+function nv_home_addon_loader()
+{
+    global $db, $db_config, $module_name, $module_file;
+
+    $table = $db_config['prefix'] . '_plugins';
+    $where = " plugin_file = 'addons.php' AND plugin_module_name = " . $db->quote($module_name) . ' AND plugin_lang = ' . $db->quote(NV_LANG_DATA);
+    if ($db->query('SELECT COUNT(*) FROM ' . $table . ' WHERE' . $where)->fetchColumn()) {
+        return true;
+    }
+    $weight = 1 + (int) $db->query('SELECT MAX(weight) FROM ' . $table . " WHERE plugin_area = 'sector2' AND hook_module = ''")->fetchColumn();
+    $db->query('INSERT INTO ' . $table . ' (plugin_lang, plugin_file, plugin_area, plugin_module_name, plugin_module_file, hook_module, weight)
+        VALUES (' . $db->quote(NV_LANG_DATA) . ", 'addons.php', 'sector2', " . $db->quote($module_name) . ', ' . $db->quote($module_file) . ", '', " . $weight . ')');
+    if (nv_save_file_config_global() === false) {
+        $db->query('DELETE FROM ' . $table . ' WHERE' . $where);
+
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * Nạp ngôn ngữ của addon, thiếu ngôn ngữ đang dùng thì lấy tiếng Anh
+ */
+function nv_home_addon_lang(array $addon)
+{
+    global $nv_Lang;
+
+    $file = $addon['dir'] . '/language/' . NV_LANG_INTERFACE . '.php';
+    $nv_Lang->loadFile(is_file($file) ? $file : $addon['dir'] . '/language/en.php');
+}
 
 /**
  * Trả kết quả cho form AJAX
@@ -148,15 +205,21 @@ function nv_home_sort($table, $where = '', $id = 0, $position = 0)
 }
 
 /**
- * Dựng trang quản trị từ file mẫu
+ * Dựng trang quản trị từ file mẫu, có $addon thì lấy file mẫu trong thư mục của addon
  */
-function nv_home_admin_page($file, array $data)
+function nv_home_admin_page($file, array $data, array $addon = [])
 {
     global $nv_Lang, $csrf_key, $home_admin_url;
 
     $tpl = new \NukeViet\Template\NVSmarty();
-    $tpl->setCompileId(NV_HOME_TPL_VERSION);
-    $tpl->setTemplateDir(get_module_tpl_dir($file));
+    if ($addon) {
+        // Theo thời gian sửa file để bản mới tải lên có hiệu lực ngay
+        $tpl->setCompileId('home_' . $addon['code'] . '_' . filemtime($addon['dir'] . '/' . $file));
+        $tpl->setTemplateDir($addon['dir']);
+    } else {
+        $tpl->setCompileId(NV_HOME_TPL_VERSION);
+        $tpl->setTemplateDir(get_module_tpl_dir($file));
+    }
     $tpl->assign('LANG', $nv_Lang);
     $tpl->assign('URL', str_replace('&', '&amp;', $home_admin_url));
     $tpl->assign('CHECKSS', csrf_create($csrf_key));

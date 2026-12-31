@@ -1,0 +1,32 @@
+{
+    "info": {
+        "name": "news_thongbao",
+        "author": "VinCMS",
+        "website": "https://vincms.com",
+        "description": "Block hiện thị thông báo"
+    },
+    "config": {
+        "numrow": 5,
+        "showimage": 1,
+        "gid": 0
+    },
+    "datafunction": "nv_block_config_news_thongbao",
+    "submitfunction": "nv_block_config_news_thongbao_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Bài theo nhóm tin"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Articles by group"
+            }
+        },
+        "fr": {
+            "info": {
+                "name": "Articles par groupe"
+            }
+        }
+    }
+}

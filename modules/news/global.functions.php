@@ -31,7 +31,7 @@ const NV_NEWS_RESERVED = ['tag', 'groups', 'sitemap', 'search', 'rss', 'detail',
 /**
  * Tên bảng của module
  */
-function nv_news_table($module_data, $suffix, $lang = NV_LANG_DATA)
+function nv_news_table($module_data, $suffix, $lang = NV_LANG_SOURCE)
 {
     global $db_config;
 
@@ -182,7 +182,7 @@ function nv_news_tags($keywords)
 /**
  * Ghi lại thẻ của một bài viết
  */
-function nv_news_save_tags($module_data, $id, $keywords, $lang = NV_LANG_DATA)
+function nv_news_save_tags($module_data, $id, $keywords, $lang = NV_LANG_SOURCE)
 {
     global $db;
 

@@ -23,7 +23,7 @@ $captcha = (string) $module_captcha;
 // Bình chọn, xem kết quả
 $action = $nv_Request->get_title('action', 'post', '');
 if ($action !== '') {
-    $poll = vote_poll($module_data, $nv_Request->get_absint('id', 'post', 0));
+    $poll = vote_poll($module_data, (int) $nv_Request->get_absint('id', 'post', 0));
     if (empty($poll)) {
         nv_jsonOutput(['status' => 'error', 'mess' => $nv_Lang->getModule('error_closed')]);
     }
@@ -63,8 +63,6 @@ if ($action !== '') {
 $page_title = $module_info['site_title'];
 $key_words = $module_info['keywords'];
 $description = strip_tags($mconfig['banner_intro']);
-// Bố cục không cột bên. Xóa dòng này nếu muốn chỉnh ở Giao diện > Bố cục
-$module_info['layout_funcs'][$op_file] = 'content';
 
 $assign = [
     'MCONFIG' => $mconfig,
@@ -93,7 +91,7 @@ if (!empty($array_op[0])) {
     $sort = $nv_Request->get_title('sort', 'get', '');
     in_array($sort, ['hot', 'ending'], true) or $sort = '';
     $q = $nv_Request->get_title('q', 'get', '', 100);
-    $page = max(1, $nv_Request->get_int('page', 'get', 1));
+    $page = $nv_Request->get_page('page', 'get', 1, 100000);
     $per_page = 9;
 
     $public = vote_public_where();

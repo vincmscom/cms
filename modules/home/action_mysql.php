@@ -11,7 +11,14 @@ if (!defined('NV_IS_FILE_MODULES')) {
 
 $prefix = $db_config['prefix'] . '_' . $lang . '_' . $module_data;
 $sql_drop_module = [];
-foreach (['cat', 'rows', 'info', 'zalo'] as $_t) {
+// Kèm các bảng riêng của addon. zalo có thể còn lại từ bản 1.2.00 dù chưa cài addon
+$_tables = ['cat', 'rows', 'info', 'zalo'];
+foreach (glob(__DIR__ . '/addons/*/addon.json') ?: [] as $_file) {
+    foreach ((array) (json_decode((string) file_get_contents($_file), true)['tables'] ?? []) as $_t) {
+        is_string($_t) && preg_match('/^[a-z0-9_]{1,30}$/', $_t) && $_tables[] = $_t;
+    }
+}
+foreach (array_unique($_tables) as $_t) {
     $sql_drop_module[] = 'DROP TABLE IF EXISTS ' . $prefix . '_' . $_t;
 }
 $sql_drop_module[] = 'DELETE FROM ' . $db_config['prefix'] . '_' . $lang . "_modblocks WHERE module_name = '" . $module_name . "'";
@@ -64,14 +71,16 @@ $sql_create_module[] = 'CREATE TABLE ' . $prefix . "_info (
 $_vi = $lang == 'vi';
 $_values = [];
 foreach ([
+    ['logo', 'Logo', 'image'],
+    ['hometext', $_vi ? 'Giới thiệu' : 'Giới thiệu', 'textarea'],
     ['company_name', $_vi ? 'Tên công ty' : 'Company name', 'text'],
     ['address', $_vi ? 'Địa chỉ' : 'Address', 'text'],
     ['tax_code', $_vi ? 'Mã số thuế' : 'Tax code', 'text'],
     ['email', 'Email', 'email'],
     ['phone', $_vi ? 'Điện thoại' : 'Phone', 'phone'],
     ['hotline', 'Hotline', 'phone'],
-    ['logo', 'Logo', 'image'],
     ['map', $_vi ? 'Bản đồ' : 'Map', 'link'],
+    ['coppyright', $_vi ? 'Bản quyền' : 'Coppyright', 'text'],
     ['facebook', 'Facebook', 'link'],
     ['zalo', 'Zalo', 'link']
 ] as $_i => $_row) {

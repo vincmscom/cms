@@ -293,11 +293,19 @@ function vin_api_dispatch(): array
     $token = vin_api_bearer();
     $account = [];
     $user_info = [];
+    $token_error = null;
     if ($token !== '') {
-        $account = vin_api_authenticate($token);
-        vin_api_needs_2fa_setup($account) && vin_api_fail('two_factor_setup_required', 'Tài khoản phải bật xác thực hai bước trên website trước khi dùng ứng dụng.', 403);
-        $user_info = vin_api_user_info($account);
-        define('NV_IS_USER', true);
+        try {
+            $account = vin_api_authenticate($token);
+        } catch (VinApiError $e) {
+            // Token hết hạn vẫn được gọi API không cần đăng nhập (login, refresh)
+            $token_error = $e;
+        }
+        if (!empty($account)) {
+            vin_api_needs_2fa_setup($account) && vin_api_fail('two_factor_setup_required', 'Tài khoản phải bật xác thực hai bước trên website trước khi dùng ứng dụng.', 403);
+            $user_info = vin_api_user_info($account);
+            define('NV_IS_USER', true);
+        }
     }
 
     // Quyền xem module theo nhóm của người gọi, giống trên web
@@ -330,6 +338,9 @@ function vin_api_dispatch(): array
         vin_api_fail('method_not_allowed', 'API này dùng phương thức ' . $def['method'] . '.', 405);
     }
     $auth = $def['auth'] ?? 'required';
+    if ($token_error !== null and $auth !== 'none') {
+        throw $token_error;
+    }
     if ($auth === 'required' and empty($account)) {
         vin_api_fail('unauthorized', 'Vui lòng đăng nhập.', 401);
     }

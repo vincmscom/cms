@@ -1,0 +1,28 @@
+{
+    "info": {
+        "name": "Shop promotions",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title": "Khuyến mãi đặc biệt",
+        "group": 0,
+        "num": 3,
+        "tag": ""
+    },
+    "datafunction": "nv_block_config_shop_promo",
+    "submitfunction": "nv_block_config_shop_promo_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: sản phẩm khuyến mãi (từ nhóm sản phẩm)"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop promotions"
+            }
+        }
+    }
+}

@@ -93,7 +93,7 @@ if (!function_exists('vote_table')) {
         if (defined('NV_IS_MODADMIN') or $mode === 0) {
             return true;
         }
-        $ended = !empty($poll['end_time']) and $poll['end_time'] <= NV_CURRENTTIME;
+        $ended = (!empty($poll['end_time']) and $poll['end_time'] <= NV_CURRENTTIME);
 
         return $ended or ($mode === 1 and $voted);
     }

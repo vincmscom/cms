@@ -1,5 +1,5 @@
 /* VinCMS - Module tin tức. Mọi lớp đều bắt đầu bằng vn- để không đụng giao diện khác */
-.vnews{--vn-c:#0b8a4b;--vn-soft:#eaf6ef;--vn-line:#dbe9e0;--vn-ratio:16/9;display:flex;flex-direction:column;gap:1.5rem}
+.vnews{--vn-c:#0066cc;--vn-soft:#eaf6ef;--vn-line:#dbe9e0;--vn-ratio:16/9;display:flex;flex-direction:column;gap:1.5rem}
 .vnews.vn-blue{--vn-c:#0757c2;--vn-soft:#e9f1fc;--vn-line:#d8e4f5}
 .vnews.vn-r4x3{--vn-ratio:4/3}
 .vnews.vn-r3x2{--vn-ratio:3/2}
@@ -18,7 +18,7 @@
 
 /* Khối chuyên mục */
 .vn-box{border:1px solid var(--vn-line);border-radius:.75rem;overflow:hidden;background:var(--bs-body-bg);container-type:inline-size}
-.vn-box-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;padding:.6rem 1rem;background:var(--vn-soft);border-bottom:2px solid var(--vn-c)}
+.vn-box-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;padding:.6rem 1rem;border-bottom:2px solid var(--vn-c)}
 .vnews .vn-box-head h2{font-size:1.1rem;text-transform:uppercase}
 .vnews .vn-box-head h2 a{color:var(--vn-c)}
 .vn-sub{display:flex;flex-wrap:wrap;gap:.25rem .9rem;font-size:.85rem}

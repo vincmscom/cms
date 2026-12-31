@@ -1,0 +1,26 @@
+{
+    "info": {
+        "name": "Shop cart",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title": "",
+        "num": 5
+    },
+    "datafunction": "nv_block_config_shop_cart",
+    "submitfunction": "nv_block_config_shop_cart_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: giỏ hàng"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop cart"
+            }
+        }
+    }
+}

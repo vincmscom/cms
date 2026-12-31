@@ -85,3 +85,7 @@ if (empty($global_config['lang_multi'])) {
     define('NV_LANG_DATA', $site_lang);
     unset($cookie, $site_lang, $langinterface);
 }
+
+// Ngôn ngữ của bộ bảng dữ liệu. Ngôn ngữ ảo (chế độ nội dung dùng chung) dùng bảng của ngôn ngữ gốc
+require_once NV_ROOTDIR . '/includes/i18n.php';
+define('NV_LANG_SOURCE', nv_i18n_data_lang(NV_LANG_DATA));

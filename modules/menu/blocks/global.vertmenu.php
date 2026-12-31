@@ -38,7 +38,7 @@ if (!nv_function_exists('nv_vertmenu')) {
         foreach ($list as $row) {
             if ($row['parentid'] == $parentid) {
                 if ((empty($row['module_name']) or (!empty($row['module_name']) and !empty($site_mods[$row['module_name']]))) and nv_user_in_groups($row['groups_view'])) {
-                    $row['link'] = nv_url_rewrite(str_replace($search, $replace, $row['link']), true);
+                    $row['link'] = nv_url_rewrite(nv_i18n_link(str_replace($search, $replace, $row['link'])), true);
                     switch ($row['target']) {
                         case 1:
                             $row['target'] = '';

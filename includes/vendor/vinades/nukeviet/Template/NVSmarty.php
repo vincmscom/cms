@@ -53,6 +53,10 @@ class NVSmarty extends Smarty
         }
 
         $this->registerFilter('post', [self::class, 'addScriptNonce']);
+        // {'Chuỗi tiếng gốc'|t} hoặc {'Chuỗi'|t:'ten_module'}: dịch chuỗi viết thẳng trong tpl (VinCMS i18n)
+        $this->registerPlugin('modifier', 't', static function ($text, $module = 'global') {
+            return function_exists('nv_t') ? nv_t((string) $text, (string) $module) : (string) $text;
+        });
         $this->enableSecurity();
         $this->merge_compiled_includes = true;
         $this->setCompileDir(NV_ROOTDIR . '/' . NV_CACHEDIR . '/' . self::COMPILEDIR);

@@ -34,7 +34,7 @@ $cats = nv_download_cat_tree(nv_download_categories($module_data, $module_name))
 $q = $nv_Request->get_title('q', 'get', '', 100);
 $catid = $nv_Request->get_int('catid', 'get', 0);
 $status = $nv_Request->get_int('status', 'get', -1);
-$page = max(1, $nv_Request->get_int('page', 'get', 1));
+$page = max(1, min(100000, $nv_Request->get_int('page', 'get', 1)));
 $per_page = 20;
 
 $where = [];

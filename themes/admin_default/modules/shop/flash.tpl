@@ -1,0 +1,1 @@
+{if not empty($FLASH)}<div class="alert alert-{$FLASH.type} alert-dismissible fade show" role="alert">{$FLASH.mess}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button></div>{/if}

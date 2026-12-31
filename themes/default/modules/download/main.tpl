@@ -10,7 +10,6 @@
             <li>{$LANG->getModule('stat_updated')}: <b>{$STATS.updated}</b></li>
         </ul>
         {/if}
-        {if not empty($UPLOAD_URL)}<a class="btn btn-light btn-sm dl-upload" href="{$UPLOAD_URL}"><i class="fa-solid fa-circle-plus"></i> {$LANG->getModule('upload_doc')}</a>{/if}
     </header>
 
     <div class="dl-toolbar">
@@ -32,8 +31,8 @@
         </div>
     </div>
 
-    <div class="dl-layout{if empty($SIDEBAR)} dl-full{/if}">
-        {if not empty($SIDEBAR)}<aside class="dl-side">{$SIDEBAR}</aside>{/if}
+    <div class="dl-layout dl-right">
+   
         <div class="dl-main">
             {if $SECTIONS !== null}
                 {foreach from=$SECTIONS item=sec}
@@ -55,5 +54,6 @@
             {/if}
             {if not empty($GENERATE_PAGE)}<div class="dl-paging">{$GENERATE_PAGE}</div>{/if}
         </div>
+             {if not empty($SIDEBAR)}<aside class="dl-side">{$SIDEBAR}</aside>{/if}
     </div>
 </div>

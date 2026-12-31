@@ -70,7 +70,7 @@ $search = [
     'status' => $nv_Request->get_int('status', 'get', -1)
 ];
 $per_page = 20;
-$page = max(1, $nv_Request->get_absint('page', 'get', 1));
+$page = max(1, min(100000, $nv_Request->get_absint('page', 'get', 1)));
 $base_url = str_replace('&', '&amp;', $video_admin_url);
 $where = ['1=1'];
 $params = [];

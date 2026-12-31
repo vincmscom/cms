@@ -40,7 +40,7 @@ if (!nv_function_exists('nv_menu_bootstrap')) {
                 continue;
             }
 
-            $row['link'] = nv_url_rewrite(str_replace($search, $replace, $row['link']), true);
+            $row['link'] = nv_url_rewrite(nv_i18n_link(str_replace($search, $replace, $row['link'])), true);
             switch ($row['target']) {
                 case 1:
                     $row['target'] = '';

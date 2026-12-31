@@ -1,0 +1,28 @@
+{
+    "info": {
+        "name": "Shop featured products",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title": "Sản phẩm nổi bật",
+        "group": 0,
+        "num": 3,
+        "tag": "Nổi bật"
+    },
+    "datafunction": "nv_block_config_shop_featured",
+    "submitfunction": "nv_block_config_shop_featured_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: sản phẩm nổi bật (từ nhóm sản phẩm)"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop featured products"
+            }
+        }
+    }
+}

@@ -236,7 +236,7 @@
         <div class="fw-medium text-truncate" title="{$LANG->getGlobal('copyright', $GCONFIG.site_name)}">{$LANG->getGlobal('copyright', $GCONFIG.site_name)}</div>
     </div>
     <div class="img-stat">
-        <a title="VinCMS" href="https://vincms.com" target="_blank" rel="noopener"><img alt="VinCMS" src="{$smarty.const.NV_BASE_SITEURL}{$smarty.const.NV_ASSETS_DIR}/images/banner_8x15.jpg" width="88" height="15" class="imgstatnkv"></a>
+        <a title="VinCMS" href="https://vincms.com" target="_blank" rel="noopener"><img alt="VinCMS" src="{$smarty.const.NV_BASE_SITEURL}{$smarty.const.NV_ASSETS_DIR}/images/banner_8x15.jpg" width="88" height="15" ></a>
     </div>
 </footer>
 </div>

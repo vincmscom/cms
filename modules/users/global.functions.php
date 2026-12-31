@@ -771,7 +771,7 @@ function nv_users_consent_published()
     return $nv_Cache->db('SELECT c.code, c.weight, v.id version_id, v.version, v.title, v.content, v.is_required, v.publish_time
         FROM ' . NV_MOD_TABLE . '_consent c
         INNER JOIN ' . NV_MOD_TABLE . '_consent_version v ON v.id = c.version_id
-        WHERE c.lang = ' . $db->quote(NV_LANG_DATA) . ' AND c.status = 1
+        WHERE c.lang = ' . $db->quote(NV_LANG_SOURCE) . ' AND c.status = 1
         ORDER BY c.weight ASC', 'code', $module_name);
 }
 

@@ -51,7 +51,8 @@ function vincms_release_info()
  */
 function vincms_update_target(string $path): string
 {
-    if (!preg_match('#^[A-Za-z0-9_\-\./ @]+$#', $path) or $path[0] === '/' or preg_match('#(^|/)\.{1,2}(/|$)#', $path) or preg_match(VINCMS_UPDATE_PROTECTED, $path)) {
+    // Không nhận đoạn rỗng (a//b) hay đoạn kết thúc bằng dấu chấm, khoảng trắng: hệ điều hành gộp chúng lại nên lách được danh sách bảo vệ
+    if (!preg_match('#^[A-Za-z0-9_\-\./ @]+$#', $path) or $path[0] === '/' or str_contains($path, '//') or preg_match('#[\. ](/|$)|(^|/) #', $path) or preg_match('#(^|/)\.{1,2}(/|$)#', $path) or preg_match(VINCMS_UPDATE_PROTECTED, $path)) {
         return '';
     }
 

@@ -640,6 +640,11 @@ function nv_html_links($html = true, $moduleCss = true)
         ];
     }
 
+    // hreflang: cùng trang ở các ngôn ngữ khác (chế độ nội dung dùng chung)
+    foreach (nv_i18n_hreflang_links() as $hreflang) {
+        $return[] = $hreflang;
+    }
+
     $nv_html_site_rss = nv_html_site_rss(false);
     if ($nv_html_site_rss) {
         $return = array_merge_recursive($return, $nv_html_site_rss);
@@ -1030,7 +1035,7 @@ function nv_groups_list_pub($mod_data = 'users')
 
     $query = "SELECT g.group_id, d.title, g.group_type, g.exp_time FROM " . $_mod_table . "_groups AS g LEFT JOIN " . $_mod_table . "_groups_detail d ON ( g.group_id = d.group_id AND d.lang = :lang ) WHERE g.act = 1 AND (g.idsite = :idsite OR (g.idsite = 0 AND g.siteus = 1)) ORDER BY g.idsite, g.weight";
     $stmt = $db->prepare($query);
-    $stmt->bindValue(':lang', NV_LANG_DATA, PDO::PARAM_STR);
+    $stmt->bindValue(':lang', NV_LANG_SOURCE, PDO::PARAM_STR);
     $stmt->bindValue(':idsite', $global_config['idsite'], PDO::PARAM_INT);
     $stmt->execute();
     $list = $stmt->fetchAll();

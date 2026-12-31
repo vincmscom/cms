@@ -64,7 +64,7 @@ if ($export) {
 }
 
 $page_title = $nv_Lang->getModule('polls');
-$page = max(1, $nv_Request->get_int('page', 'get', 1));
+$page = max(1, min(100000, $nv_Request->get_int('page', 'get', 1)));
 $total = (int) $db->query('SELECT COUNT(*) FROM ' . $table . '_poll')->fetchColumn();
 $rows = vote_polls($module_data, '1', 'p.id DESC', 20, ($page - 1) * 20);
 foreach ($rows as &$row) {

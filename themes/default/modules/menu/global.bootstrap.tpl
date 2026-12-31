@@ -1,61 +1,65 @@
 {function writeTrees menus=[] lev=1}
 {foreach from=$menus item=menu}
-{assign var="mClasses" value=[]}
-{if $menu.is_active} {append mClasses 'active'} {/if}
-{if not empty($menu.css)} {append mClasses $menu.css} {/if}
-<li data-toggle="item-lev-{$lev}"{if not empty($mClasses)} class="{$mClasses|join:' '}"{/if}>
-    <div class="menu-item{if not empty($menu.sub)} has-submenu{/if}">
-        <a class="item-link" href="{$menu.link}"{$menu.target} title="{$menu.note}" aria-label="{$menu.note}">
-            {if not empty($menu.icon) and not empty($CONFIG.show_icon)}
-            <span class="item-icon">
-                <img src="{$menu.icon}" alt="{$menu.title}">
-            </span>
+  {* Không hiển thị vượt quá 3 cấp *}
+        {if $lev <= 3}
+
+            {assign var="hasSub" value=false}
+
+            {if $lev < 3 and !empty($menu.sub)}
+                {assign var="hasSub" value=true}
             {/if}
-            <span class="item-name">{$menu.title_trim}</span>
-        </a>
-        {if not empty($menu.sub)}
-        <span class="item-arrow" role="button" tabindex="0" data-toggle="subtg" aria-label="{$LANG->getGlobal('toggle_submenu')}">
-            <i class="fa-solid fa-caret-down"></i>
-        </span>
-        {/if}
-    </div>
-    {if not empty($menu.sub)}
-    <ul data-toggle="submenu">
-        {writeTrees menus=$menu.sub lev=$lev+1}
-    </ul>
+ <li class="{if $lev == 1}vin-nav__item{else}vin-submenu__item{/if}{if $menu.is_active} is-active{/if}{if !empty($menu.css)} {$menu.css}{/if} {if not empty($menu.sub)} has-sub{/if} ">
+
+                <a href="{$menu.link}"
+                   class="{if $lev == 1}vin-nav__link{else}vin-submenu__link{/if}{if $menu.is_active} is-active{/if}"
+                   {$menu.target}
+                   title="{$menu.note}"
+                   aria-label="{$menu.note}"
+                   {if $hasSub}data-sub-toggle aria-expanded="false"{/if}>
+                                <span>{$menu.title_trim}</span>
+                                 {if not empty($menu.sub)}
+                                <svg class="vin-nav__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>{/if}
+                            </a>
+                             {if not empty($menu.sub)}
+                            <ul class="vin-submenu">
+                             
+                        {call name=writeTrees
+                            menus=$menu.sub
+                            lev=$lev+1
+                        }
+
+                                   
+                                
+                            </ul>{/if}
+                        </li>
+                      
     {/if}
-</li>
-{/foreach}
+
+    {/foreach}
+
 {/function}
-<div class="main-nav" data-toggle="main-nav">
-    <ul>
-        {if not empty($CONFIG.show_home)}
-        <li class="main-nav-home{if not empty($HOME)} active{/if}" data-toggle="item-lev-1">
-            <div class="menu-item">
-                <a class="item-link" href="{$smarty.const.NV_BASE_SITEURL}index.php?{$smarty.const.NV_LANG_VARIABLE}={$smarty.const.NV_LANG_DATA}" aria-label="{$LANG->getGlobal('Home')}">
-                    <span class="item-icon"><i class="fa-solid fa-house"></i></span>
-                    <span class="item-name">{$LANG->getGlobal('Home')}</span>
-                </a>
-            </div>
-        </li>
-        {/if}
-        {writeTrees menus=$MENUS lev=1}
-        <li class="nav-expanded" data-toggle="item-expanded">
-            <div class="menu-item">
-                <a class="item-link" href="#" aria-label="{$LANG->getGlobal('expand')}">
-                    <span class="item-icon">
-                        <i class="fa-solid fa-bars"></i>
-                    </span>
-                </a>
-            </div>
-        </li>
-    </ul>
-    <div class="nav-loader">
-        <div class="loader-mask h-100"></div>
-        <div class="loader-icon h-100 px-2 d-flex justify-content-center align-items-center">
-            <div class="spinner-grow spinner-grow-sm" role="status">
-                <span class="visually-hidden">{$LANG->getGlobal('wait_page_load')}</span>
-            </div>
-        </div>
-    </div>
-</div>
+
+                <nav class="vin-nav" id="vinNav" aria-label="Điều hướng chính">
+                    <div class="vin-nav__mobile-head">
+                        <a href="{$VS_HOME}" class="vin-logo" aria-label="VINCMS">
+                            <svg viewBox="0 0 360 88" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:34px; width:auto;">
+                                <rect x="64" y="16" width="12" height="10" rx="1.5" fill="#00A89E"/>
+                                <rect x="76" y="8" width="12" height="10" rx="1.5" fill="#00B489"/>
+                                <rect x="88" y="0" width="12" height="10" rx="1.5" fill="#00C46B"/>
+                                <path d="M4 20H28C33 20 37 23 39 28L55 68L42 82L4 20Z" fill="#0052CC"/>
+                                <path d="M55 68L82 28H102L60 82H42L55 68Z" fill="#00B8B0"/>
+                                <text x="110" y="64" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="50" fill="#0A2240" letter-spacing="-1">IN</text>
+                                <text x="172" y="64" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="50" fill="#00A8C6" letter-spacing="-1">CMS</text>
+                                <text x="112" y="83" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11.2" fill="#0A2240" letter-spacing="1.6">TURBO MANAGEMENT SYSTEM</text>
+                            </svg>
+                        </a>
+                        <button type="button" class="vin-icon-btn" id="vinCloseNav" aria-label="Đóng menu">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <ul class="vin-nav__list">
+                        <li class="vin-nav__item"><a href="{$VS_HOME}" class="vin-nav__link{if $HOME} is-active{/if}">Trang chủ</a></li>
+                       {writeTrees menus=$MENUS lev=1}
+                      
+                    </ul>
+                </nav>

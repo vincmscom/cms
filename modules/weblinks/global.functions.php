@@ -35,7 +35,7 @@ require_once __DIR__ . '/http.php';
 /**
  * Tên bảng của module
  */
-function nv_weblinks_table($module_data, $suffix, $lang = NV_LANG_DATA)
+function nv_weblinks_table($module_data, $suffix, $lang = NV_LANG_SOURCE)
 {
     global $db_config;
 
@@ -71,7 +71,7 @@ function nv_weblinks_upgrade($module_data, $module_name)
      KEY day (day)
     ) ENGINE=InnoDB");
     $sth = $db->prepare('REPLACE INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES (:lang, :module, 'db_ver', '" . NV_WEBLINKS_DB . "')");
-    $sth->execute([':lang' => NV_LANG_DATA, ':module' => $module_name]);
+    $sth->execute([':lang' => NV_LANG_SOURCE, ':module' => $module_name]);
     $module_config[$module_name]['db_ver'] = NV_WEBLINKS_DB;
     $nv_Cache->delMod('settings');
     $nv_Cache->delMod($module_name);

@@ -718,7 +718,7 @@ function nv_user_groups($in_groups, $res_2step = false, $manual_groups = [])
     $_2step_require = false;
 
     if (!empty($in_groups) or !empty($manual_groups)) {
-        $query = 'SELECT g.group_id, d.title, g.require_2step_admin, g.require_2step_site, g.exp_time FROM ' . NV_GROUPS_GLOBALTABLE . ' AS g LEFT JOIN ' . NV_GROUPSDETAIL_GLOBALTABLE . " d ON ( g.group_id = d.group_id AND d.lang='" . NV_LANG_DATA . "' ) WHERE g.act=1 AND (g.idsite = " . (int) $global_config['idsite'] . ' OR (g.idsite =0 AND g.siteus = 1)) ORDER BY g.idsite, g.weight';
+        $query = 'SELECT g.group_id, d.title, g.require_2step_admin, g.require_2step_site, g.exp_time FROM ' . NV_GROUPS_GLOBALTABLE . ' AS g LEFT JOIN ' . NV_GROUPSDETAIL_GLOBALTABLE . " d ON ( g.group_id = d.group_id AND d.lang='" . NV_LANG_SOURCE . "' ) WHERE g.act=1 AND (g.idsite = " . (int) $global_config['idsite'] . ' OR (g.idsite =0 AND g.siteus = 1)) ORDER BY g.idsite, g.weight';
         $list = $nv_Cache->db($query, '', 'users');
         if (!empty($list)) {
             $reload = [];
@@ -2811,13 +2811,15 @@ function nv_url_rewrite_callback($matches)
         $op_rewrite_count = 0;
         $query_array_keys = array_keys($query_array);
         if (defined('NV_IS_GODADMIN') or defined('NV_IS_SPADMIN')) {
-            $allow_langkeys = $global_config['setup_langs'];
+            $allow_langkeys = array_merge($global_config['setup_langs'], $global_config['i18n_langs_array'] ?? []);
         } else {
             $allow_langkeys = $global_config['allow_sitelangs'];
         }
         if (!in_array($query_array[NV_LANG_VARIABLE], $allow_langkeys, true) or (isset($query_array[NV_NAME_VARIABLE]) and (!isset($query_array_keys[1]) or $query_array_keys[1] != NV_NAME_VARIABLE)) or (isset($query_array[NV_OP_VARIABLE]) and (!isset($query_array_keys[2]) or $query_array_keys[2] != NV_OP_VARIABLE))) {
             return $matches[0];
         }
+        $rewrite_lang = $query_array[NV_LANG_VARIABLE];
+        $i18n_module = null;
         if (!$global_config['rewrite_optional'] or $is_acp) {
             $op_rewrite[] = $query_array[NV_LANG_VARIABLE];
             ++$op_rewrite_count;
@@ -2833,6 +2835,7 @@ function nv_url_rewrite_callback($matches)
                 unset($name_variable[0]);
                 $query_array[NV_OP_VARIABLE] = implode('/', $name_variable);
             }
+            $i18n_module = $query_array[NV_NAME_VARIABLE];
             if ($global_config['rewrite_op_mod'] != $query_array[NV_NAME_VARIABLE] or $is_acp) {
                 $op_rewrite[] = $query_array[NV_NAME_VARIABLE];
                 ++$op_rewrite_count;
@@ -2855,6 +2858,10 @@ function nv_url_rewrite_callback($matches)
                 }
             } else {
                 return $matches[0];
+            }
+            // Ngôn ngữ ảo: đổi alias gốc sang alias đã dịch
+            if (!$is_acp and !empty($global_config['i18n_shared']) and nv_i18n_is_virtual($rewrite_lang)) {
+                $query_array[NV_OP_VARIABLE] = \NukeViet\I18n\Store::mapOpOut($i18n_module ?? (string) $global_config['rewrite_op_mod'], $rewrite_lang, $query_array[NV_OP_VARIABLE]);
             }
             $op_rewrite[] = $query_array[NV_OP_VARIABLE];
             ++$op_rewrite_count;
@@ -3302,6 +3309,8 @@ function nv_sys_mods($lang = '')
     global $nv_Cache, $db, $db_config;
 
     empty($lang) && $lang = NV_LANG_DATA;
+    // Ngôn ngữ ảo đọc danh sách module của ngôn ngữ gốc
+    $tlang = nv_i18n_data_lang($lang);
 
     $cache_file = 'smods_' . NV_CACHE_PREFIX . '.cache';
     if (($cache = $nv_Cache->getItem('modules', $cache_file, $lang)) != false) {
@@ -3310,7 +3319,7 @@ function nv_sys_mods($lang = '')
 
     $sys_mods = [];
     try {
-        $result = $db->query('SELECT m.*, f.func_id, f.func_name, f.alias, f.func_custom_name, f.func_site_title, f.description AS func_description, f.in_submenu, f.show_func FROM ' . $db_config['prefix'] . '_' . $lang . '_modules m LEFT JOIN ' . $db_config['prefix'] . '_' . $lang . '_modfuncs f ON m.title=f.in_module WHERE m.act = 1 ORDER BY m.weight, f.subweight');
+        $result = $db->query('SELECT m.*, f.func_id, f.func_name, f.alias, f.func_custom_name, f.func_site_title, f.description AS func_description, f.in_submenu, f.show_func FROM ' . $db_config['prefix'] . '_' . $tlang . '_modules m LEFT JOIN ' . $db_config['prefix'] . '_' . $tlang . '_modfuncs f ON m.title=f.in_module WHERE m.act = 1 ORDER BY m.weight, f.subweight');
         while ($row = $result->fetch()) {
             $m_title = $row['title'];
             $f_name = $row['func_name'] ?? '';

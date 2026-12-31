@@ -31,6 +31,11 @@ $(function() {
         send($(this), {action: 'weight', id: $(this).data('home-weight'), weight: $(this).val()});
     });
 
+    // Hỏi lại trước khi xoá addon
+    $('[data-home-confirm]').on('submit', function() {
+        return window.confirm($(this).data('home-confirm'));
+    });
+
     // Xem trước ảnh đã chọn. Cửa sổ chọn ảnh gán thẳng giá trị nên cần kiểm tra lại định kỳ
     const preview = () => $('[data-home-preview]').each(function() {
         const ipt = document.getElementById(this.dataset.homePreview);

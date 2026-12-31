@@ -1,0 +1,27 @@
+{
+    "info": {
+        "name": "Shop group tabs (list)",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title": "",
+        "groups": [],
+        "num": 3
+    },
+    "datafunction": "nv_block_config_shop_group_tabs",
+    "submitfunction": "nv_block_config_shop_group_tabs_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: chọn nhóm sản phẩm dạng danh sách"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop group tabs (list)"
+            }
+        }
+    }
+}

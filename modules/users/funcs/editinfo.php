@@ -294,7 +294,7 @@ function nv_groups_list_pub2($edit_userid)
         LEFT JOIN ' . NV_MOD_TABLE . '_groups_detail d ON ( g.group_id = d.group_id AND d.lang = :lang )
         LEFT JOIN ' . NV_MOD_TABLE . '_groups_users u ON ( g.group_id = u.group_id AND u.userid = :userid )
         WHERE g.act=1 AND (g.idsite = :idsite OR (g.idsite = 0 AND g.siteus = 1)) ORDER BY g.idsite, g.weight');
-    $sth->bindValue(':lang', NV_LANG_DATA, PDO::PARAM_STR);
+    $sth->bindValue(':lang', NV_LANG_SOURCE, PDO::PARAM_STR);
     $sth->bindValue(':userid', $edit_userid, PDO::PARAM_INT);
     $sth->bindValue(':idsite', $global_config['idsite'], PDO::PARAM_INT);
     $sth->execute();
@@ -1537,7 +1537,7 @@ $array_data['view_mail'] = $row['view_mail'] ? ' checked="checked"' : '';
 $array_data['langinterface'] = $row['language'];
 
 $data_questions = [];
-$sql = 'SELECT qid, title FROM ' . NV_MOD_TABLE . "_question WHERE lang='" . NV_LANG_DATA . "' ORDER BY weight ASC";
+$sql = 'SELECT qid, title FROM ' . NV_MOD_TABLE . "_question WHERE lang='" . NV_LANG_SOURCE . "' ORDER BY weight ASC";
 $result = $db->query($sql);
 while ($row2 = $result->fetch()) {
     $data_questions[$row2['qid']] = [

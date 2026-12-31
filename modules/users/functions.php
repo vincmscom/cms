@@ -509,7 +509,7 @@ $group_id = 0;
 // Xử lý cho trường hợp trưởng nhóm tạo và sửa thông tin tài khoản nhóm mình quản lý
 if (defined('NV_IS_USER') and isset($array_op[1]) and ($array_op[0] == 'register' or $array_op[0] == 'editinfo')) {
     $sql = 'SELECT g.group_id, d.title, g.config FROM ' . NV_MOD_TABLE . '_groups g
-    LEFT JOIN ' . NV_MOD_TABLE . "_groups_detail d ON ( g.group_id = d.group_id AND d.lang='" . NV_LANG_DATA . "' )";
+    LEFT JOIN ' . NV_MOD_TABLE . "_groups_detail d ON ( g.group_id = d.group_id AND d.lang='" . NV_LANG_SOURCE . "' )";
     $_query = $db->query($sql);
     $group_lists = [];
     while ($_row = $_query->fetch()) {

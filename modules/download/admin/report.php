@@ -28,7 +28,7 @@ if ($nv_Request->isset_request('checkss', 'post')) {
 }
 
 $status = $nv_Request->get_int('status', 'get', 0) ? 1 : 0;
-$page = max(1, $nv_Request->get_int('page', 'get', 1));
+$page = max(1, min(100000, $nv_Request->get_int('page', 'get', 1)));
 $per_page = 20;
 $total = (int) $db->query('SELECT COUNT(*) FROM ' . $table . ' WHERE status = ' . $status)->fetchColumn();
 

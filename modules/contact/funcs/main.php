@@ -126,8 +126,6 @@ $description = strip_tags($mconfig['form_intro']);
 $page_url = $base_url;
 $canonicalUrl = getCanonicalUrl($page_url);
 
-// Trang liên hệ dùng bố cục không cột bên. Xóa dòng này nếu muốn chỉnh ở Giao diện > Bố cục
-$module_info['layout_funcs'][$op_file] = 'content';
 
 $contents = contact_main_theme($user, $topics, $selected, contact_branches($module_name, $module_data), $base_url, csrf_create($csrf_key));
 

@@ -1,0 +1,25 @@
+{
+    "info": {
+        "name": "Shop search",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title": ""
+    },
+    "datafunction": "nv_block_config_shop_search",
+    "submitfunction": "nv_block_config_shop_search_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: tìm kiếm"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop search"
+            }
+        }
+    }
+}

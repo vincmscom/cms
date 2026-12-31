@@ -437,12 +437,15 @@ function nv_xmlSitemap_generate($url, $changefreq = 'daily', $priority = '0.8')
             }
             $row = $xml->addChild('url');
             $row->addChild('loc', $values['link']);
-            $row->addChild('lastmod', date('c', $values['publtime']));
+            // Trang không có ngày cập nhật thật thì bỏ lastmod, không ghi năm 1970 hay giờ hiện tại
+            if (!empty($values['publtime'])) {
+                $row->addChild('lastmod', date('c', (int) $values['publtime']));
+            }
             $row->addChild('changefreq', !empty($values['changefreq']) ? $values['changefreq'] : $changefreq);
             $row->addChild('priority', !empty($values['priority']) ? $values['priority'] : $priority);
 
-            if ($key == 0) {
-                $lastModified = $values['publtime'];
+            if ($key == 0 and !empty($values['publtime'])) {
+                $lastModified = (int) $values['publtime'];
             }
         }
     }
@@ -503,7 +506,8 @@ function nv_xmlSitemapIndex_generate()
 
     if ($global_config['lang_multi']) {
         foreach ($global_config['allow_sitelangs'] as $lang) {
-            $sql = 'SELECT m.title, m.module_file FROM ' . $db_config['prefix'] . '_' . $lang . '_modules m LEFT JOIN ' . $db_config['prefix'] . '_' . $lang . "_modfuncs f ON m.title=f.in_module WHERE m.act = 1 AND m.groups_view='6' AND m.sitemap=1 AND f.func_name = 'sitemap' ORDER BY m.weight, f.subweight";
+            $tlang = nv_i18n_data_lang($lang);
+            $sql = 'SELECT m.title, m.module_file FROM ' . $db_config['prefix'] . '_' . $tlang . '_modules m LEFT JOIN ' . $db_config['prefix'] . '_' . $tlang . "_modfuncs f ON m.title=f.in_module WHERE m.act = 1 AND m.groups_view='6' AND m.sitemap=1 AND f.func_name = 'sitemap' ORDER BY m.weight, f.subweight";
             $result = $db->query($sql);
             while ($_scratch = $result->fetch()) {
                 $modname = $_scratch['title'];

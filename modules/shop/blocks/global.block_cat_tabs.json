@@ -1,0 +1,28 @@
+{
+    "info": {
+        "name": "Shop category tabs (grid)",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title": "",
+        "cats": [],
+        "num": 4,
+        "all_tab": 1
+    },
+    "datafunction": "nv_block_config_shop_cat_tabs",
+    "submitfunction": "nv_block_config_shop_cat_tabs_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: chọn chuyên mục dạng lưới"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop category tabs (grid)"
+            }
+        }
+    }
+}

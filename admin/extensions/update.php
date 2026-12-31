@@ -56,6 +56,15 @@ if (csrf_check($nv_Request->get_string('checkss', 'get', ''), $csrf_key . '_unzi
     }
     unset($totalUncompressedSize, $lf, $zipFileSize);
 
+    // Kiểm tra lại đường dẫn ở bước giải nén, không chỉ dựa vào bước hiển thị
+    $pkg_mode = in_array('config.ini', array_column($ziplistContent, 'filename'), true);
+    foreach ($ziplistContent as $zipContent) {
+        $path = (string) $zipContent['filename'];
+        if (str_contains($path, '..') or str_contains($path, '\\') or ($pkg_mode and !preg_match('#^(config\.ini$|(modules|themes|assets|uploads|vendor)/)#', $path))) {
+            nv_htmlOutput(nv_theme_alert($page_title, $nv_Lang->getModule('extUpdInvalid'), 'danger'));
+        }
+    }
+
     $temp_extract_dir = NV_TEMP_DIR . '/' . md5($filename . NV_CHECK_SESSION);
 
     $no_extract = [];
@@ -190,8 +199,8 @@ if (csrf_check($nv_Request->get_string('checkss', 'get', ''), $csrf_key . '_unzi
                 // Gói ứng dụng thường: ghi phiên bản mới, không qua trình nâng cấp
                 $ini = is_file(NV_ROOTDIR . '/config.ini') ? parse_ini_file(NV_ROOTDIR . '/config.ini', true, INI_SCANNER_RAW) : false;
                 if (in_array('config.ini', array_column($ziplistContent, 'filename'), true) and !empty($ini['extension']['name'])) {
-                    $name = trim($ini['extension']['name'], " \t\"'");
-                    $version = trim($ini['extension']['version'], " \t\"'");
+                    $name = trim((string) $ini['extension']['name'], " \t\"'");
+                    $version = trim((string) ($ini['extension']['version'] ?? ''), " \t\"'");
                     $stmt = $db->prepare('UPDATE ' . $db_config['prefix'] . '_setup_extensions SET version = :version WHERE basename = :basename');
                     $stmt->execute([':version' => $version . ' ' . NV_CURRENTTIME, ':basename' => $name]);
                     @unlink(NV_ROOTDIR . '/config.ini');

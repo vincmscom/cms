@@ -21,6 +21,7 @@ if (empty($global_config['idsite'])) {
         $submenu['countries'] = $nv_Lang->getModule('countries');
     }
     $submenu['interface'] = $nv_Lang->getModule('nv_lang_interface');
+    $submenu['translate'] = $nv_Lang->getModule('i18n');
     $submenu['check'] = $nv_Lang->getModule('nv_lang_check');
     if (defined('NV_IS_GODADMIN')) {
         $submenu['setting'] = $nv_Lang->getGlobal('mod_settings');

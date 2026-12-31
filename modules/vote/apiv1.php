@@ -60,7 +60,7 @@ return [
     'detail' => ['method' => 'GET', 'auth' => 'optional', 'handler' => function (array $u) {
         global $nv_Request, $module_data;
 
-        $poll = vote_poll($module_data, $nv_Request->get_absint('id', 'get', 0));
+        $poll = vote_poll($module_data, (int) $nv_Request->get_absint('id', 'get', 0));
         $poll or vin_api_fail('not_found', 'Không tìm thấy cuộc thăm dò.', 404);
 
         return vin_api_vote_item($poll, (int) ($u['userid'] ?? 0));

@@ -145,6 +145,10 @@ $client_info['ip'] = NV_CLIENT_IP;
 // Mui gio
 require NV_ROOTDIR . '/includes/timezone.php';
 
+// Đa ngôn ngữ kiểu nội dung dùng chung (VinCMS i18n)
+require_once NV_ROOTDIR . '/includes/i18n.php';
+nv_i18n_setup_global_config();
+
 if (empty($global_config['allow_sitelangs'])) {
     throw new \NukeViet\Http\HttpException('Error! Language variables is empty!', 500);
 }
@@ -360,7 +364,8 @@ define('NV_UPLOAD_GLOBALTABLE', $db_config['prefix'] . '_upload');
 define('NV_BANNERS_GLOBALTABLE', $db_config['prefix'] . '_banners');
 define('NV_COUNTER_GLOBALTABLE', $db_config['prefix'] . '_counter');
 
-define('NV_PREFIXLANG', $db_config['prefix'] . '_' . NV_LANG_DATA);
+// Ngôn ngữ ảo (chế độ nội dung dùng chung) đọc bảng của ngôn ngữ gốc
+define('NV_PREFIXLANG', $db_config['prefix'] . '_' . NV_LANG_SOURCE);
 define('NV_MODULES_TABLE', NV_PREFIXLANG . '_modules');
 define('NV_BLOCKS_TABLE', NV_PREFIXLANG . '_blocks');
 define('NV_MODFUNCS_TABLE', NV_PREFIXLANG . '_modfuncs');
@@ -375,11 +380,11 @@ if (defined('NV_SYS_LOAD')) {
     }
 }
 
-$sql = 'SELECT lang, module, config_name, config_value FROM ' . NV_CONFIG_GLOBALTABLE . " WHERE lang='" . NV_LANG_DATA . "' or (lang='sys' AND (module='site' OR module='banners')) ORDER BY module ASC";
+$sql = 'SELECT lang, module, config_name, config_value FROM ' . NV_CONFIG_GLOBALTABLE . " WHERE lang='" . NV_LANG_SOURCE . "' or (lang='sys' AND (module='site' OR module='banners')) ORDER BY module ASC";
 $list = $nv_Cache->db($sql, '', 'settings');
 
 foreach ($list as $row) {
-    if (($row['lang'] == NV_LANG_DATA and $row['module'] == 'global') or ($row['lang'] == 'sys' and $row['module'] == 'site')) {
+    if (($row['lang'] == NV_LANG_SOURCE and $row['module'] == 'global') or ($row['lang'] == 'sys' and $row['module'] == 'site')) {
         $global_config[$row['config_name']] = $row['config_value'];
     } else {
         $module_config[$row['module']][$row['config_name']] = $row['config_value'];
@@ -528,7 +533,7 @@ if ($nv_check_update and !defined('NV_IS_UPDATE')) {
             // Chuyển hướng nếu ngôn ngữ chưa được kích hoạt ngoài site cho người dùng
             nv_redirect_location(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . $global_config['site_lang']);
         }
-    } elseif (!in_array(NV_LANG_DATA, $global_config['setup_langs'], true)) {
+    } elseif (!in_array(NV_LANG_DATA, $global_config['setup_langs'], true) and !nv_i18n_is_virtual(NV_LANG_DATA)) {
         // Admin được xem ngôn ngữ chưa kích hoạt nhưng phải đã cài dữ liệu
         nv_redirect_location(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . $global_config['site_lang']);
     }
@@ -541,6 +546,11 @@ unset($nv_check_update);
 nv_apply_hook('', 'modify_global_config');
 
 $sys_mods = nv_sys_mods();
+
+// Khởi động lớp dịch: thay bản dịch khi đọc dữ liệu, đổi alias dịch trên URL về alias gốc
+nv_i18n_boot();
+// Trang quản trị: ngôn ngữ đã bật mà thiếu file ngôn ngữ của thư viện JS thì tạo bản tạm từ tiếng Anh
+defined('NV_ADMIN') && nv_i18n_lang_assets();
 
 define('PCLZIP_TEMPORARY_DIR', NV_ROOTDIR . '/' . NV_TEMP_DIR . '/');
 /**

@@ -28,7 +28,7 @@ $sql = "SELECT g.*, d.* FROM " . NV_MOD_TABLE . "_groups AS g
     AND (u.userid = :userid AND u.is_leader = 1 AND u.approved = 1)
     ORDER BY g.idsite, g.weight";
 $stmt = $db->prepare($sql);
-$stmt->bindValue(':lang', NV_LANG_DATA, PDO::PARAM_STR);
+$stmt->bindValue(':lang', NV_LANG_SOURCE, PDO::PARAM_STR);
 $stmt->bindValue(':idsite', $global_config['idsite'], PDO::PARAM_INT);
 $stmt->bindValue(':userid', $user_info['userid'], PDO::PARAM_INT);
 $stmt->execute();
@@ -820,7 +820,7 @@ if (count($array_op) == 3 and $array_op[0] == 'groups' and $array_op[1] and $arr
         $stmt->bindValue(':description', $rowcontent['group_desc'], PDO::PARAM_STR);
         $stmt->bindValue(':content', $rowcontent['group_content'], PDO::PARAM_STR);
         $stmt->bindValue(':group_id', $group_id, PDO::PARAM_INT);
-        $stmt->bindValue(':lang', NV_LANG_DATA, PDO::PARAM_STR);
+        $stmt->bindValue(':lang', NV_LANG_SOURCE, PDO::PARAM_STR);
         $stmt->execute();
         $stmt->closeCursor();
 

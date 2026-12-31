@@ -86,6 +86,8 @@ function nv_site_theme($contents, $full = true)
     $tpl = new \NukeViet\Template\NVSmarty();
     $tpl->setTemplateDir(NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/layout');
     $tpl->assign('LANG', $nv_Lang);
+    // Thông tin liên hệ do module home nạp (hook); site chưa cấu hình thì để trống, tránh cảnh báo khóa không tồn tại ở header/footer
+    $global_config['home_info'] = array_merge(array_fill_keys(['address', 'company_name', 'coppyright', 'email', 'hometext', 'hotline', 'logo', 'phone'], ''), (array) ($global_config['home_info'] ?? []));
     $tpl->assign('GCONFIG', $global_config);
     $tpl->assign('TCONFIG', Config::class);
     $tpl->assign('THEME_PAGE_TITLE', nv_html_page_title(false));
@@ -93,20 +95,13 @@ function nv_site_theme($contents, $full = true)
     $tpl->assign('OUTDATED_BROWSER', nv_outdated_browser());
     $tpl->assign('SITE_MODS', $site_mods);
 
-    $tpl->assign('HOME', $home);
-    // VinCMS: trang chủ dạng giới thiệu cần thêm bài viết mới
-    if ($layout_file === 'layout.landing.tpl' or $layout_file === 'layout.portal.tpl') {
-        $tpl->assign('LANDING_NEWS', $home ? nv_theme_landing_news(4) : []);
-    }
-    // VinCMS: form trên trang chủ portal gửi về module Liên hệ
-    if ($layout_file === 'layout.portal.tpl' and $home) {
-        $has_contact = isset($site_mods['contact']);
-        $has_contact && addition_module_assets('contact', 'both');
-        $tpl->assign('CHECKSS', $has_contact ? csrf_create('contact_request_form') : '');
-        $tpl->assign('CAPTCHA_ATTRS', $has_contact ? nv_captcha_form_attrs('fcode', nv_module_captcha('contact')) : '');
-    }
+   $tpl->assign('HOME', $home);
+    
     $tpl->assign('MODULE_NAME', $module_name);
     $tpl->assign('OP', $op);
+    // Nút chuyển ngôn ngữ: ở chế độ nội dung dùng chung đưa sang đúng trang đang xem
+    $lang_switch = function_exists('nv_i18n_language_links') ? nv_i18n_language_links() : [];
+    $tpl->assign('LANG_SWITCH', count($lang_switch) > 1 ? $lang_switch : []);
     $tpl->assign('MODULE_CONTENT', $contents);
     $tpl->assign('H1_EXISTS', preg_match("/<h1[^\>]*\>/i", $contents));
 
@@ -192,6 +187,11 @@ function nv_site_theme($contents, $full = true)
         'href' => NV_STATIC_URL . NV_ASSETS_DIR . '/css/vin-ui.css?t=' . $global_config['timestamp']
     ];
 
+        $html_links[] = [
+        'rel' => 'stylesheet',
+        'href' => NV_STATIC_URL . 'themes/' . $global_config['module_theme'] . '/css/vinsmart.css?t=' . filemtime(NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/css/vinsmart.css')
+    ];
+
     $html_links = array_merge_recursive($html_links, nv_html_links(false));
 
     // Tùy chỉnh giao diện
@@ -265,6 +265,11 @@ function nv_site_theme($contents, $full = true)
     $html_js[] = [
         'ext' => 1,
         'content' => NV_STATIC_URL . 'themes/' . $global_config['module_theme'] . '/js/nv.custom.js'
+    ];
+
+    $html_js[] = [
+        'ext' => 1,
+        'content' => NV_STATIC_URL . 'themes/' . $global_config['module_theme'] . '/js/vinsmart.js?t=' . filemtime(NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/js/vinsmart.js')
     ];
 
     // JS của nút ẩn/hiện mật khẩu

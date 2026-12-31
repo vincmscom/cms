@@ -1,0 +1,30 @@
+{
+    "info": {
+        "name": "Shop categories",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "title": "",
+        "cats": [],
+        "extra_title": "",
+        "extra_note": "",
+        "extra_icon": "fa-solid fa-percent",
+        "extra_link": ""
+    },
+    "datafunction": "nv_block_config_shop_cats",
+    "submitfunction": "nv_block_config_shop_cats_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: danh mục"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop categories"
+            }
+        }
+    }
+}

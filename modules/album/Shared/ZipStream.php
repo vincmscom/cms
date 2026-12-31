@@ -36,7 +36,8 @@ class ZipStream
 
         // Trả kết nối CSDL và khóa phiên sớm để khách vẫn xem được trang khác trong lúc tải
         session_status() === PHP_SESSION_ACTIVE && session_write_close();
-        set_time_limit(0);
+        // Host tắt set_time_limit() thì gọi trực tiếp sẽ lỗi nghiêm trọng
+        !empty($GLOBALS['sys_info']['allowed_set_time_limit']) && set_time_limit(0);
         while (ob_get_level()) {
             ob_end_clean();
         }

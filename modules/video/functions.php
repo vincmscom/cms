@@ -44,7 +44,7 @@ isset(Videos::TIMES[$video_filter['time']]) || $video_filter['time'] = 'all';
 isset($global_array_cat[$video_filter['cat']]) || $video_filter['cat'] = 0;
 in_array($video_filter['show'], ['cat', 'all'], true) || $video_filter['show'] = '';
 if (nv_video_filtering() or $video_filter['show'] !== '') {
-    $page = max(1, $nv_Request->get_absint('page', 'get', 1));
+    $page = $nv_Request->get_page('page', 'get', 1, 100000);
 }
 
 // Dạng lưới hoặc danh sách người xem đã chọn, do video.js ghi. Đọc ở máy chủ để trang không bị nhảy khi tải
@@ -60,7 +60,7 @@ if ($op == 'main' and !empty($array_op)) {
         }
     } elseif ($array_op[0] === 'saved' and count($array_op) == 1) {
         $video_page = 'saved';
-        $page = max(1, $nv_Request->get_absint('page', 'get', 1));
+        $page = $nv_Request->get_page('page', 'get', 1, 100000);
     } else {
         foreach ($global_array_cat as $_cat) {
             if ($_cat['alias'] === $array_op[0]) {

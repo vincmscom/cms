@@ -31,6 +31,7 @@ if (empty($global_config['idsite'])) {
     $allow_func[] = 'interface';
     $allow_func[] = 'check';
     $allow_func[] = 'countries';
+    $allow_func[] = 'translate';
     if (defined('NV_IS_GODADMIN')) {
         $allow_func[] = 'setting';
         $allow_func[] = 'write';

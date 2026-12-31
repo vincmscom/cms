@@ -706,4 +706,64 @@ class NukeVietPDOStatement extends PDOStatement
 
         return $result;
     }
+
+    /**
+     * Khai báo dịch (VinCMS i18n) của câu truy vấn, tính một lần cho mỗi statement
+     *
+     * @var array|false|null
+     */
+    private $i18nSpec = null;
+
+    private function i18nSpec()
+    {
+        if ($this->i18nSpec === null) {
+            $this->i18nSpec = (\NukeViet\I18n\Store::$active ? \NukeViet\I18n\Store::matchQuery((string) $this->queryString) : null) ?? false;
+        }
+
+        return $this->i18nSpec;
+    }
+
+    /**
+     * fetch(): khi khách xem ngôn ngữ ảo, thay các trường đã khai báo bằng bản dịch
+     */
+    #[\ReturnTypeWillChange]
+    public function fetch(int $mode = PDO::FETCH_DEFAULT, int $cursorOrientation = PDO::FETCH_ORI_NEXT, int $cursorOffset = 0): mixed
+    {
+        $row = parent::fetch($mode, $cursorOrientation, $cursorOffset);
+        if (is_array($row) and \NukeViet\I18n\Store::$active and ($mode === PDO::FETCH_DEFAULT or $mode === PDO::FETCH_ASSOC) and ($spec = $this->i18nSpec())) {
+            $row = \NukeViet\I18n\Store::translateFetched($spec, $row);
+        }
+
+        return $row;
+    }
+
+    /**
+     * foreach ($db->query(...) as $row): đi qua fetch() để cũng được thay bản dịch
+     */
+    public function getIterator(): \Iterator
+    {
+        if (!\NukeViet\I18n\Store::$active or !$this->i18nSpec()) {
+            return parent::getIterator();
+        }
+
+        return (function () {
+            while (($row = $this->fetch()) !== false) {
+                yield $row;
+            }
+        })();
+    }
+
+    /**
+     * fetchAll(): như fetch(), đọc bản dịch của cả danh sách một lần
+     */
+    #[\ReturnTypeWillChange]
+    public function fetchAll(int $mode = PDO::FETCH_DEFAULT, mixed ...$args): array
+    {
+        $rows = parent::fetchAll($mode, ...$args);
+        if (!empty($rows) and \NukeViet\I18n\Store::$active and ($mode === PDO::FETCH_DEFAULT or $mode === PDO::FETCH_ASSOC) and empty($args) and ($spec = $this->i18nSpec())) {
+            $rows = \NukeViet\I18n\Store::translateFetchedAll($spec, $rows);
+        }
+
+        return $rows;
+    }
 }

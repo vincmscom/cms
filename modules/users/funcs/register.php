@@ -104,7 +104,7 @@ function reg_result($array)
 // Cau hoi lay lai mat khau
 $data_questions = [];
 $sth = $db->prepare('SELECT qid, title FROM ' . NV_MOD_TABLE . '_question WHERE lang = :lang ORDER BY weight ASC');
-$sth->bindValue(':lang', NV_LANG_DATA, PDO::PARAM_STR);
+$sth->bindValue(':lang', NV_LANG_SOURCE, PDO::PARAM_STR);
 $sth->execute();
 
 while ($row = $sth->fetch()) {

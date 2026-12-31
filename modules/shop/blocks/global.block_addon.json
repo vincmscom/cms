@@ -1,0 +1,25 @@
+{
+    "info": {
+        "name": "Shop add-on",
+        "author": "TMS Holdings",
+        "website": "https://vincms.com",
+        "description": ""
+    },
+    "config": {
+        "addon": ""
+    },
+    "datafunction": "nv_block_config_shop_addon",
+    "submitfunction": "nv_block_config_shop_addon_submit",
+    "i18n": {
+        "vi": {
+            "info": {
+                "name": "Cửa hàng: gói mở rộng (ô chat AI...)"
+            }
+        },
+        "en": {
+            "info": {
+                "name": "Shop add-on"
+            }
+        }
+    }
+}

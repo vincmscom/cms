@@ -1,0 +1,9 @@
+/* VinCMS - module cửa hàng (shop), trang quản trị */
+.vsa-stat .card-body { padding: .9rem 1rem; }
+.vsa-stat small { display: block; color: var(--bs-secondary-color); }
+.vsa-stat b { font-size: 1.35rem; }
+.vsa .table td, .vsa .table th { vertical-align: middle; }
+/* Báo cáo doanh thu */
+.vsa-bar { height: .55rem; background: var(--bs-secondary-bg, #eef0f3); border-radius: 4px; overflow: hidden; }
+.vsa-bar i { display: block; height: 100%; background: var(--bs-success, #0e9f6e); border-radius: 4px; }
+.vsa-report td, .vsa-report th { white-space: nowrap; }
